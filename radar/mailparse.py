@@ -1,0 +1,79 @@
+import json,re,glob,html as H
+from bs4 import BeautifulSoup, NavigableString, Tag
+SIMILAR=re.compile(r'vergelijkbare|ähnliche|similar|Das könnte dich auch',re.I)
+def events(h):
+    soup=BeautifulSoup(h,'html.parser')
+    for s in soup(['style','script','head']): s.decompose()
+    ev=[]
+    for el in soup.descendants:
+        if isinstance(el,Tag) and el.name=='img':
+            src=el.get('src','')
+            a=el.find_parent('a'); href=a.get('href') if a else None
+            ev.append(('img',src,href,int(el.get('width') or 0) if str(el.get('width','')).isdigit() else 0))
+        elif isinstance(el,NavigableString) and el.parent.name not in ('style','script'):
+            t=' '.join(str(el).replace('\ufeff','').replace('\u00a0',' ').split())
+            if t: ev.append(('txt',t,el.find_parent('a').get('href') if el.find_parent('a') else None))
+    return ev
+def is_listing_img(src):
+    return ('listing-images' in src) or ('img.classistatic.de' in src) or ('mobile.de' in src and re.search(r'\.(jpe?g|webp)',src,re.I) and 'logo' not in src.lower()) or ('i.ebayimg' in src)
+PRICE=re.compile(r'(?:€\s*([\d\.]+)|([\d\.]+)\s*€)')
+REG=re.compile(r'\b(0?[1-9]|1[0-2])/((?:19|20)\d\d)\b')
+KM=re.compile(r'([\d\.]+)\s*km\b')
+KW=re.compile(r'(\d+)\s*kW')
+PS=re.compile(r'(\d+)\s*PS')
+def parse(path):
+    m=json.load(open(path)); h=m.get('htmlBody') or ''
+    site='autoscout24' if 'autoscout24' in m['sender'] else 'mobile.de' if 'mobile.de' in m['sender'] else m['sender']
+    ev=events(h); out=[]; similar=False; cur=None
+    if any(e[0]=='txt' and e[1]=='AD - START' for e in ev):
+        segs=[];seg=None
+        for e in ev:
+            if e[0]=='txt' and e[1]=='AD - START':
+                if seg: segs.append(seg)
+                seg=[]; continue
+            if seg is not None:
+                if e[0]=='txt' and e[1].startswith('Benachrichtigungseinstellung'): segs.append(seg); seg=None; continue
+                seg.append(e)
+        if seg: segs.append(seg)
+        for sg in segs:
+            imgs=[e for e in sg if e[0]=='img' and is_listing_img(e[1])]
+            txt=[e[1] for e in sg if e[0]=='txt' and not e[1].startswith(('Loop through','Fetch listing','AD - '))]
+            href=next((e[2] for e in sg if e[2]),None)
+            out.append({'img':imgs[0][1] if imgs else None,'href':href,'txt':txt,'similar':False})
+        ev=[]
+    for e in ev:
+        if e[0]=='txt' and SIMILAR.search(e[1]): similar=True
+        if e[0]=='img' and is_listing_img(e[1]):
+            if cur: out.append(cur)
+            cur={'img':e[1],'href':e[2],'txt':[],'similar':similar}
+        elif e[0]=='txt' and cur is not None:
+            cur['txt'].append(e[1]);
+            if not cur['href'] and e[2] and 'Details' not in e[1]: cur['href']=e[2]
+            if e[2] and cur.get('href') is None: cur['href']=e[2]
+    if cur: out.append(cur)
+    res=[]
+    for c in out:
+        T=[t.replace('\u00ad','') for t in c['txt']]; joined=' | '.join(T)
+        p=PRICE.search(joined); r=REG.search(joined); k=KM.search(joined); w=KW.search(joined)
+        if not p or not r: continue
+        price=int((p.group(1) or p.group(2)).replace('.',''))
+        # title: texts before the price token
+        tt=[]
+        for t in T:
+            if PRICE.search(t): break
+            tt.append(t)
+        title=' '.join(x for x in tt if x.lower() not in ('details','details anzeigen'))
+        res.append({'site':site,'msg':m['id'],'date':m['date'],'title':title.strip(),'price':price,
+                    'reg_m':int(r.group(1)),'year':int(r.group(2)),'km':int(k.group(1).replace('.','')) if k else None,
+                    'kw':int(w.group(1)) if w else (round(int(PS.search(joined).group(1))*0.7355) if PS.search(joined) else None),'img':c['img'],'url':c['href'],'similar':c['similar'],
+                    'loc':next((t for t in T if re.match(r'^[A-Z]{2}[ -]\d{4,5}\b',t)),None),
+                    'seller':('private' if any(re.search(r'^(Particulier|Privé|Privat|Private)',t,re.I) for t in T) else 'dealer' if any(re.search(r'^(Dealer|Händler|Handelaar|Professionnel|Gewerblich)',t,re.I) for t in T) else None),
+                    'pricedrop':'voordeliger' in m.get('subject','').lower() or 'günstiger' in m.get('subject','').lower()})
+    return res
+if __name__=='__main__':
+    allr=[]
+    for f in sorted(glob.glob('mails/*.txt')):
+        r=parse(f); allr+=r
+        print(f[-20:], len(r))
+    for x in allr: print(x['site'][:6], 'SIM' if x['similar'] else '   ', x['year'], x['km'], x['price'], x['title'][:50], '|', (x['img'] or '-')[:60], (x['url'] or '-')[:50])
+    json.dump(allr,open('mail_listings_raw.json','w'),ensure_ascii=False,indent=0)

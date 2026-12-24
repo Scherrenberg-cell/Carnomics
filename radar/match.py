@@ -1,0 +1,89 @@
+import json,re,unicodedata,sys
+t=json.load(open('table.json')); L=json.load(open(sys.argv[1])) if (len(sys.argv)>1 and sys.argv[1].endswith('.json')) else []
+def norm(s): return unicodedata.normalize('NFKD',s or '').encode('ascii','ignore').decode().lower()
+ALIAS={'mercedes':'mercedes-benz','vw':'volkswagen','citroen':'citroen','range rover':'land rover'}
+def toks(s):
+    s=norm(s); s=re.sub(r'[^a-z0-9]+',' ',s)
+    out=[]
+    for x in s.split():
+        out.append(x)
+        parts=re.findall(r'[a-z]+|\d+',x)
+        if len(parts)>1 and not re.fullmatch(r'[a-z]\d{2,3}',x): out+= [p for p in parts if len(p)>=2]
+    return [x for x in out if len(x)>=2 or x in ('e','c','s')]
+SUF=set('sl slc se sel sec ce te cl clk slk sls gt gti gtd rs amg turbo csi ci c e s g ml'.split())
+STOP=set('the and with lhd rhd original restored saloon sedan klasse class series serie gen 1st 2nd new only km mi'.split())
+BODY={'convertible':'open','cabrio':'open','cabriolet':'open','roadster':'open','spider':'open','spyder':'open','volante':'open','coupe':'coupe','coupé':'coupe','targa':'targa','estate':'estate','touring':'estate','avant':'estate','kombi':'estate'}
+bymake={}
+for r in t: bymake.setdefault(norm(r['mk']),[]).append(r)
+def yr(r):
+    m=re.findall(r'(\d{4})',r['y']); 
+    return (int(m[0]), int(m[-1]) if len(m)>1 else int(m[0])+8) if m else (0,9999)
+def best(l):
+    mk=norm(l.get('ocd_make_name') or l.get('listing_make')); mk=ALIAS.get(mk,mk)
+    cands=bymake.get(mk,[])
+    if mk=='land rover': cands=cands+bymake.get('range rover',[])
+    if not cands: return None,0,'make not in Carnomics'
+    lt=set(toks(' '.join([l.get('ocd_model_name') or '',l.get('listing_model') or '',l.get('title') or ''])))-STOP-set(toks(mk))
+    raw=toks(' '.join([l.get('listing_model') or '',l.get('title') or '']))
+    lt|={raw[k]+raw[k+1] for k in range(len(raw)-1)}
+    lt={x for x in lt if not re.fullmatch(r'(19|20)\d\d',x)}
+    lnum={x for x in lt if re.fullmatch(r'\d{2,3}',x)}
+    PERF={'amg','rs','m3','m5','turbo','gti','cosworth','integrale','evo','gtr'}
+    y=l.get('year') or 0; out=[]
+    lbody={BODY[x] for x in lt if x in BODY}
+    for r in cands:
+      core_all=re.sub(r'\([^)]*\)','',r['md'])
+      variants=[v for v in core_all.split('/')] if '/' in core_all else [r['md']]
+      for vname in variants:
+        mt=[x for x in toks(vname) if x not in STOP and x not in BODY]
+        mbody={BODY[x] for x in toks(r['md']) if x in BODY}
+        if not mt: continue
+        CH=re.compile(r'^(e|w|r|c|f|x|z|g|r)\d{2,3}$|^\d{3}$')
+        paren=set(toks(' '.join(re.findall(r'\(([^)]*)\)',r['md']))))
+        hit=[x for x in mt if x in lt and not re.fullmatch(r'\d',x)]
+        if not hit: continue
+        if all((x in paren and CH.match(x)) or re.fullmatch(r'(e|w|r)\d{2,3}',x) for x in hit): continue
+        pen=0
+        core=vname
+        mnum={x for x in toks(core) if re.fullmatch(r'\d{2,3}',x)}
+        if mnum and lnum and not (mnum & lnum): pen-=1.0
+        for x in (lt & PERF):
+            if x not in mt: pen-=0.5
+        msuf={x for x in mt if x in SUF}; lsuf={x for x in lt if x in SUF}
+        if msuf and lsuf and not (msuf & lsuf): pen-=1.0
+        for x in mt:
+            if x not in lt and re.search(r'\d',x) and re.search(r'[a-z]',x) and not CH.match(x) and x not in paren: pen-=0.4
+            if x in ('m3','m5','m6','amg','rs','gti','gtr','integrale','turbo','cosworth','evo','type') and x not in lt: pen-=0.4
+        a,b=yr(r); yok= a-1<=y<=b+1
+        if mbody and lbody and not (mbody & lbody): pen-=1.0
+        elif mbody and not lbody: pen-=0.3
+        s=len(hit)/len(mt) + (0.5 if yok else -0.6) + 0.05*len(hit) + pen
+        # numeric model tokens (e.g. 911, 500, 450) weigh more
+        if any(re.search(r'\d',x) for x in hit): s+=0.2
+        out.append((s,r,hit,yok))
+    if not out: return None,0,'model not matched'
+    out.sort(key=lambda x:-x[0]); s,r,hit,yok=out[0]
+    conf='high' if s>=1.4 and yok else 'medium' if s>=1.0 and yok else 'low'
+    return r,round(s,2),conf
+FX={'EUR':1,'GBP':1.17,'USD':0.86}
+res=[]
+for l in L:
+    price=l.get('asking_price') or l.get('price')
+    if not price: continue
+    r,s,conf=best(l)
+    km=l.get('mileage')
+    if km is not None and (l.get('mileage_unit') or 'km')=='mi': km=round(km*1.609)
+    hist=l.get('asking_price_history') or []
+    drop=None
+    if len(hist)>1 and hist[0]['price'] and hist[-1]['price']!=hist[0]['price']: drop=hist[0]['price']-hist[-1]['price']
+    res.append({'id':l['id'],'src':l.get('source'),'type':l.get('sale_type','auction'),'url':l['url'],'title':l['title'],'year':l.get('year'),
+      'km':km if km else None,'price':price,'cur':l.get('currency','EUR'),'eur':round(price*FX.get(l.get('currency','EUR'),1)),
+      'cc':l.get('country_code'),'loc':l.get('location') or l.get('city'),'seller':l.get('seller_type'),'img':l.get('featured_image_url') or l.get('image_url'),
+      'listed':l.get('listed_on'),'end':l.get('auction_end_at'),'bids':(l.get('stats') or {}).get('bids'),'drop':drop,
+      'm':None if not r else {'mk':r['mk'],'md':r['md'],'y':r['y'],'by':r['by'],'b':r['b'],'ca':r['ca'],'cf':r['cf'],'mf':r['mf'],'tr':r['tr'],'c':r['c']},
+      'conf':conf if r else None,'why':None if r else conf})
+json.dump(res,open('scored.json','w'),ensure_ascii=False)
+import collections
+print(len(res),collections.Counter(x['conf'] for x in res))
+for x in res:
+    print((x['conf'] or '-').ljust(6), x['title'][:55].ljust(56),'->', (x['m']['mk']+' '+x['m']['md']+' '+x['m']['y']) if x['m'] else x['why'])
