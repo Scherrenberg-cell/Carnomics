@@ -21,6 +21,22 @@ REG=re.compile(r'\b(0?[1-9]|1[0-2])/((?:19|20)\d\d)\b')
 KM=re.compile(r'([\d\.]+)\s*km\b')
 KW=re.compile(r'(\d+)\s*kW')
 PS=re.compile(r'(\d+)\s*PS')
+FUEL=re.compile(r'\b(Benzin|Benzine|Diesel|Petrol|Essence|Gasoline|LPG|Elektro|Electric|Hybrid|Autogas)\b',re.I)
+GEAR=re.compile(r'\b(Automatik|Schaltgetriebe|Automaat|Handgeschakeld|Automatic|Manual|Manuell|Automatique|Manuelle)\b',re.I)
+CONS=re.compile(r'(\d+[,\.]\d+)\s*l/100\s*km')
+CO2=re.compile(r'(\d{2,3})\s*g\s*CO.?\s*/km|(\d{2,3})\s*\(g/km\)|(\d{2,3})\s*g/km')
+FUELMAP={'benzin':'Petrol','benzine':'Petrol','petrol':'Petrol','essence':'Petrol','gasoline':'Petrol','diesel':'Diesel','lpg':'LPG','autogas':'LPG','elektro':'Electric','electric':'Electric','hybrid':'Hybrid'}
+def extras(joined):
+    e={}
+    m=FUEL.search(joined); 
+    if m: e['fu']=FUELMAP.get(m.group(1).lower(),m.group(1))
+    m=GEAR.search(joined)
+    if m: e['tr']='Automatic' if m.group(1).lower().startswith('auto') else 'Manual'
+    m=CONS.search(joined)
+    if m: e['cons']=float(m.group(1).replace(',','.'))
+    m=CO2.search(joined)
+    if m: e['co2']=int(next(g for g in m.groups() if g))
+    return e
 def parse_classicdriver(m):
     ev=events(m.get('htmlBody') or ''); res=[]; cur=None
     for e in ev:
@@ -43,7 +59,7 @@ def parse_classicdriver(m):
         title=re.sub(r'^(19|20)\d\d\s+','',T[0]).replace(' - ',' ').strip()
         out.append({'site':'classicdriver','msg':m['id'],'date':m['date'],'title':title,'price':price,'reg_m':None,
                     'year':int(yc.group(1)),'km':(int(re.search(r'([\d\.]+)\s*kms?\b',T[0]).group(1).replace('.','')) if re.search(r'([\d\.]+)\s*kms?\b',T[0]) else None),'kw':None,'img':c['img'],'url':(c['href'] or '').split('?')[0],
-                    'similar':False,'loc':yc.group(2),'seller':None,'pricedrop':False,'range':len(nums)>1})
+                    'similar':False,'loc':yc.group(2),'seller':None,'pricedrop':False,'range':len(nums)>1,'extra':extras(' | '.join(T))})
     return out
 
 def parse(path):
@@ -94,6 +110,7 @@ def parse(path):
                     'kw':int(w.group(1)) if w else (round(int(PS.search(joined).group(1))*0.7355) if PS.search(joined) else None),'img':c['img'],'url':c['href'],'similar':c['similar'],
                     'loc':next((t for t in T if re.match(r'^[A-Z]{2}[ -]\d{4,5}\b',t)),None),
                     'seller':('private' if any(re.search(r'^(Particulier|Privé|Privat|Private)',t,re.I) for t in T) else 'dealer' if any(re.search(r'^(Dealer|Händler|Handelaar|Professionnel|Gewerblich)',t,re.I) for t in T) else None),
+                    'extra':extras(joined),
                     'pricedrop':'voordeliger' in m.get('subject','').lower() or 'günstiger' in m.get('subject','').lower()})
     return res
 if __name__=='__main__':

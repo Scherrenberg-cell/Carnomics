@@ -7,3 +7,10 @@
 - `table.json` — Carnomics model table (make, model, years, base value) used for matching. Regenerate it when the app's database changes.
 
 Listings point to a model with the key `make|model|years|base value`, so they stay valid if database rows are added.
+
+## History and market analysis
+
+- `history.json` — every advert ever seen, with first and last seen date and price history. `update_radar.py` maintains it; `radar.json` is the part seen in the last 45 days.
+- `analysis.py` — builds `../market.json`: asking-price median and spread per model, asking price relative to the Carnomics value, car types not yet in the database (with a rough value estimate), and Carnomics-database models whose values may need review. Nothing in the app database is changed automatically; Classic-Analytics data is never changed.
+
+Daily order: `python3 radar/update_radar.py MAIL_DIR` then `python3 radar/analysis.py`.
