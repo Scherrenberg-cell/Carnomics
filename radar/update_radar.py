@@ -16,6 +16,11 @@ best, norm = ns['best'], ns['norm']
 T = json.load(open('table.json'))
 makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
 MAX_AGE_DAYS = 45
+# AutoScout24 adds 'similar cars' under each alert. Keep those only when they fit the radar's
+# selection (wide bounds; the app's own filters narrow further).
+SUGGEST_MIN_YEAR, SUGGEST_MAX_YEAR = 1980, 2000
+SUGGEST_MIN_PRICE, SUGGEST_MAX_PRICE = 10000, 100000
+SUGGEST_MAX_KM = 150000
 SRC = {'autoscout24': 'AutoScout24', 'mobile.de': 'mobile.de', 'classicdriver': 'Classic Driver'}
 EU_CC = {'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','EU'}
 
@@ -35,7 +40,11 @@ def main(mail_dir):
         try: items = parse(f)
         except Exception as e: print('skip', f, e); continue
         for l in items:
-            if l['similar']: continue
+            if l['similar']:
+                ok = (SUGGEST_MIN_YEAR <= (l['year'] or 0) <= SUGGEST_MAX_YEAR and
+                      SUGGEST_MIN_PRICE <= l['price'] <= SUGGEST_MAX_PRICE and
+                      (l['km'] is None or l['km'] <= SUGGEST_MAX_KM))
+                if not ok: continue
             k = key_of(l['url'], l['img'], l['title'])
             if k in seen: continue
             seen.add(k)
@@ -50,7 +59,8 @@ def main(mail_dir):
                       'loc': l.get('loc'), 'sl': l.get('seller'), 'dr': None, 'pc': l['pricedrop'],
                       'src': SRC.get(l['site'], l['site']),
                       'i': r['i'] if r else None, 'k': mkey(r), 'cf': conf if r else None,
-                      'img': l['img'], 'seen': l['date'][:10], 'rg': l.get('range', False)})
+                      'img': l['img'], 'seen': l['date'][:10], 'rg': l.get('range', False),
+                      'sg': bool(l['similar'])})
             added += 1
     cutoff = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
     before = len(L)
