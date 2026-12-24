@@ -16,6 +16,8 @@ best, norm = ns['best'], ns['norm']
 T = json.load(open('table.json'))
 makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
 MAX_AGE_DAYS = 45
+SRC = {'autoscout24': 'AutoScout24', 'mobile.de': 'mobile.de', 'classicdriver': 'Classic Driver'}
+EU_CC = {'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','EU'}
 
 def key_of(url, img, title):
     k = (img or url or title or '').split('?')[0]
@@ -43,11 +45,12 @@ def main(mail_dir):
                    'title': title, 'year': l['year']}
             r, s, conf = best(rec)
             cc = (l.get('loc') or '')[:2] or ('DE' if l['site'] == 'mobile.de' else 'EU')
+            if cc not in EU_CC: continue        # radar is EU-only
             L.append({'u': l['url'], 't': title, 'y': l['year'], 'km': l['km'], 'p': l['price'], 'cc': cc,
                       'loc': l.get('loc'), 'sl': l.get('seller'), 'dr': None, 'pc': l['pricedrop'],
-                      'src': 'AutoScout24' if l['site'] == 'autoscout24' else 'mobile.de',
+                      'src': SRC.get(l['site'], l['site']),
                       'i': r['i'] if r else None, 'k': mkey(r), 'cf': conf if r else None,
-                      'img': l['img'], 'seen': l['date'][:10]})
+                      'img': l['img'], 'seen': l['date'][:10], 'rg': l.get('range', False)})
             added += 1
     cutoff = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
     before = len(L)

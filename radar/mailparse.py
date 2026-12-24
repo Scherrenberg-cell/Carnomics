@@ -21,8 +21,34 @@ REG=re.compile(r'\b(0?[1-9]|1[0-2])/((?:19|20)\d\d)\b')
 KM=re.compile(r'([\d\.]+)\s*km\b')
 KW=re.compile(r'(\d+)\s*kW')
 PS=re.compile(r'(\d+)\s*PS')
+def parse_classicdriver(m):
+    ev=events(m.get('htmlBody') or ''); res=[]; cur=None
+    for e in ev:
+        if e[0]=='img' and 'cars_images' in e[1]:
+            if cur: res.append(cur)
+            cur={'img':e[1],'href':e[2],'txt':[]}
+        elif e[0]=='txt' and cur is not None:
+            if e[1].startswith(('and ','View all')): res.append(cur); cur=None; continue
+            cur['txt'].append(e[1])
+    if cur: res.append(cur)
+    out=[]
+    for c in res:
+        T=c['txt']
+        yc=next((re.match(r'^((?:19|20)\d\d)\s*·\s*([A-Z]{2})$',t) for t in T if re.match(r'^((?:19|20)\d\d)\s*·\s*([A-Z]{2})$',t)),None)
+        pr=next((t for t in T if re.match(r'^(EUR|€)\s*[\d ]',t)),None)
+        if not yc or not pr: continue
+        nums=[int(x.replace(' ','').replace('\u202f','')) for x in re.findall(r'\d[\d \u202f]*\d',pr)]
+        if not nums: continue
+        price=nums[0] if len(nums)==1 else round(sum(nums[:2])/2)
+        title=re.sub(r'^(19|20)\d\d\s+','',T[0]).replace(' - ',' ').strip()
+        out.append({'site':'classicdriver','msg':m['id'],'date':m['date'],'title':title,'price':price,'reg_m':None,
+                    'year':int(yc.group(1)),'km':(int(re.search(r'([\d\.]+)\s*kms?\b',T[0]).group(1).replace('.','')) if re.search(r'([\d\.]+)\s*kms?\b',T[0]) else None),'kw':None,'img':c['img'],'url':(c['href'] or '').split('?')[0],
+                    'similar':False,'loc':yc.group(2),'seller':None,'pricedrop':False,'range':len(nums)>1})
+    return out
+
 def parse(path):
     m=json.load(open(path)); h=m.get('htmlBody') or ''
+    if 'classicdriver' in m.get('sender',''): return parse_classicdriver(m)
     site='autoscout24' if 'autoscout24' in m['sender'] else 'mobile.de' if 'mobile.de' in m['sender'] else m['sender']
     ev=events(h); out=[]; similar=False; cur=None
     if any(e[0]=='txt' and e[1]=='AD - START' for e in ev):
