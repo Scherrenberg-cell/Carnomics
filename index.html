@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v295 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v296 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2423,6 +2423,10 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
   .mk-sum b{color:var(--ink)}
   #mkCand a{color:var(--green);font-weight:600}
   .radar-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:14px}
+  .radar-defs dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:8px 0 12px}
+  .radar-defs dt{font-weight:600;color:var(--text,inherit)}
+  .radar-defs dd{margin:0}
+  @media(max-width:600px){.radar-defs dl{grid-template-columns:1fr}.radar-defs dd{margin-bottom:6px}}
   @media(max-width:760px){#radarTable thead{display:none}#radarTable tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line)}#radarTable td{border:0;padding:3px 4px;text-align:left!important}#radarTable td:first-child{grid-column:1/-1}}
   </style>
   <div class="page" id="page-radar">
@@ -2442,7 +2446,7 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
         <div class="field"><label for="radarKm">Max mileage (km)</label><input id="radarKm" type="number" value="100000" step="10000" inputmode="numeric"></div>
         <div class="field"><label for="radarPMin">Asking price (&euro;)</label><div class="radar-pair"><input id="radarPMin" type="number" value="15000" step="1000" inputmode="numeric"><input id="radarPMax" type="number" value="75000" step="1000" inputmode="numeric" aria-label="Asking price to"></div></div>
         <div class="field"><label for="radarCond">Assumed condition</label><select id="radarCond"><option value="auto" selected>Auto: dealer 2.5 &middot; private 3</option><option value="2">2 &ndash; excellent</option><option value="2.5">2.5</option><option value="3">3 &ndash; good (reference)</option><option value="3.5">3.5</option></select></div>
-        <div class="field"><label for="radarSort">Sort by</label><select id="radarSort"><option value="deal">Discount to value</option><option value="ask">Below usual asking price</option><option value="net">5-year net position</option><option value="price">Asking price</option><option value="year">Build year</option></select></div>
+        <div class="field"><label for="radarSort">Sort by</label><select id="radarSort"><option value="az" selected>Make &amp; model (A&ndash;Z)</option><option value="deal">Discount to value</option><option value="ask">Below usual asking price</option><option value="net">5-year net position</option><option value="price">Asking price</option><option value="year">Build year</option></select></div>
         <div class="field"><label for="radarConf">Model match</label><select id="radarConf"><option value="hm" selected>Confident only</option><option value="all">Include uncertain</option><option value="none">Also unmatched</option></select></div>
       </div>
       <div class="radar-cc" id="radarCc"></div>
@@ -2451,24 +2455,42 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
     </section>
     <div class="pf-section" style="margin-top:22px">
       <h3 id="radarHead">Listings</h3>
+      <p class="radar-note" style="margin-top:2px"><a href="#radarDefs">What the numbers mean &darr;</a> &middot; hover a column heading for a short definition</p>
       <div style="overflow-x:auto"><table class="garage-table" id="radarTable"><thead><tr>
-        <th>Car</th><th class="num">Asking</th><th class="num">Landed</th><th class="num">Carnomics value</th>
-        <th class="num">vs value</th><th class="num">Usual asking</th><th class="num">Cost/yr</th><th class="num">5-yr net</th><th></th></tr></thead>
+        <th>Car</th><th class="num" title="Price in the advert">Asking</th><th class="num" title="Asking + transport + inspection + registration tax">Landed</th><th class="num" title="Base value x condition factor x mileage factor">Carnomics value</th>
+        <th class="num" title="(Carnomics value - Landed) / Carnomics value">vs value</th><th class="num" title="What sellers typically ask for a car like this">Usual asking</th><th class="num" title="Maintenance + insurance + road tax per year at 3,000 km">Cost/yr</th><th class="num" title="Value after 5 years - Landed - 5 x Cost/yr">5-yr net</th><th></th></tr></thead>
         <tbody id="radarBody"><tr><td colspan="9">Loading&hellip;</td></tr></tbody></table></div>
-      <p class="radar-note"><b>How it is calculated.</b> Carnomics value = base value of the matched model &times; condition factor &times;
-      mileage factor, exactly as on the Dashboard. With <i>Auto</i>, dealer cars are valued at condition 2.5 and private cars at 3,
-      because dealers mostly offer prepared, better-than-average cars. <i>Usual asking</i> is what sellers typically ask for a
-      car like this: the median of other adverts&rsquo; asking price relative to their Carnomics value, for the same model if there
-      are at least three, otherwise the same make, otherwise the same source, applied to this car. It grows more precise as the
-      radar collects adverts. Landed = asking price + transport (same country &euro;0, neighbouring countries
-      about &euro;600, further &euro;1,000) + &euro;250 inspection for a car from another country + the one-time registration tax
-      of your Current Country. Cost/yr = maintenance, insurance and road tax at 3,000 km a year, as in Ownership.
-      5-yr net = expected value after five years at the model&rsquo;s trend &minus; landed price &minus; five years of costs.
+      <div class="radar-note radar-defs" id="radarDefs"><b>What the numbers mean</b> (all amounts in euros; costs are for your <b>Current Country</b>)
+      <dl>
+        <dt>Asking</dt><dd>The price in the advert. For an advert that gives a price range, the midpoint.</dd>
+        <dt>Landed</dt><dd>What the car costs you once it is home: asking price + transport (same country &euro;0, neighbouring
+        country about &euro;600, further away or location not given &euro;1,000) + &euro;250 inspection for a car from another
+        country + the one-time registration tax of your Current Country. The small line shows the parts.</dd>
+        <dt>Carnomics value</dt><dd>Base value of the matched model &times; condition factor &times; mileage factor, exactly as on
+        the Dashboard. The small line shows the condition used: with <i>Auto</i>, dealer cars at 2.5 and private cars at 3 (2.75
+        when the seller type is unknown), because dealers mostly offer prepared, better-than-average cars. Without a mileage
+        in the advert, no mileage correction is applied.</dd>
+        <dt>vs value</dt><dd>(Carnomics value &minus; Landed) &divide; Carnomics value. &ldquo;20% below&rdquo; means the landed
+        price is 20% under the Carnomics value. From 15% below, the advert is tagged <i>Strong deal</i> and counted in the
+        figure at the top.</dd>
+        <dt>Usual asking</dt><dd>What sellers typically ask for a car like this: this car&rsquo;s Carnomics value at condition 3 &times;
+        the median ratio of asking price to Carnomics value in other adverts of the same model (at least 3), otherwise the same
+        make (at least 5), otherwise the same source, otherwise all adverts. The small line shows how far this car&rsquo;s asking
+        price is below or above it, and how many adverts it is based on. From 20% below, the advert is tagged
+        <i>Cheap for its kind</i>. It grows more precise as the radar collects adverts.</dd>
+        <dt>Cost/yr</dt><dd>Maintenance + insurance + annual road tax, at 3,000 km a year, as in Ownership.</dd>
+        <dt>5-yr net</dt><dd>Expected Carnomics value after five years (today&rsquo;s value growing at the model&rsquo;s yearly trend,
+        shown in the small line; 2% a year when no trend is known) &minus; Landed &minus; five years of Cost/yr. A positive
+        number means the car is expected to earn back more than it costs.</dd>
+        <dt>Price cut</dt><dd>A price reduction reported by the advertising site.</dd>
+      </dl>
+      <b>Sorting.</b> <i>Make &amp; model (A&ndash;Z)</i> sorts by the matched Carnomics model (or the advert title when no
+      model is found), then by build year and asking price. The other options put the best scores first.<br>
       Models are matched to adverts automatically from make, title and year: check the matched model on each row, because a
       wrong variant gives a wrong value. Source: <span id="radarSrc"></span>. Listings come from Car &amp; Classic
       (via Old Cars Data) and from the saved-search alerts of AutoScout24, mobile.de and Classic Driver (Classic Driver alerts give no mileage). Cars that AutoScout24 suggests under its alerts are included when built 1980&ndash;2000, priced &euro;10,000&ndash;100,000 and under 150,000 km, and are tagged as a suggestion; Marktplaats, 2dehands and Catawiki
       follow. Photos are loaded from the advertising site and may disappear once an advert is removed. Adverts without a
-      location are costed as coming from elsewhere in the EU (&euro;1,000 transport).</p>
+      location are costed as coming from elsewhere in the EU (&euro;1,000 transport).</div>
     </div>
     <div class="pf-section" style="margin-top:22px">
       <h3>Market analysis</h3>
@@ -18274,7 +18296,7 @@ var MARKET_DATA = {"updated":"24 Dec 2026","adverts":157,"matched":113,"ratio_al
   var CCN={EU:'Location not given',AT:'Austria',BE:'Belgium',DE:'Germany',FR:'France',IT:'Italy',LU:'Luxembourg',NL:'Netherlands',ES:'Spain',PT:'Portugal',DK:'Denmark',SE:'Sweden',PL:'Poland',CZ:'Czechia',IE:'Ireland'};
   var HOMECC={'Germany':'DE','Belgium (Flanders)':'BE','Belgium (Wallonia)':'BE','Belgium (Brussels)':'BE','Netherlands':'NL','France':'FR','Austria':'AT','Luxembourg':'LU','Italy':'IT'};
   var NEAR={BE:['NL','DE','FR','LU'],NL:['BE','DE'],DE:['NL','BE','FR','LU','AT','DK','PL','CZ'],FR:['BE','DE','LU','IT','ES'],LU:['BE','DE','FR'],AT:['DE','IT','CZ'],IT:['FR','AT']};
-  var DEF={radarYMin:1980,radarYMax:1997,radarKm:100000,radarPMin:15000,radarPMax:75000,radarCond:'auto',radarSort:'deal',radarConf:'hm'};
+  var DEF={radarYMin:1980,radarYMax:1997,radarKm:100000,radarPMin:15000,radarPMax:75000,radarCond:'auto',radarSort:'az',radarConf:'hm'};
   function home(){var e=$('countryUsageSel');var v=e?e.value:'Belgium (Flanders)';return HOMECC[v]?v:'Belgium (Flanders)';}
   function condFor(x,c){ if(c!=='auto') return Number(c); return x.sl==='private'?3:(x.sl==='dealer'?2.5:2.75); }
   /* Gebruikelijke vraagprijs: vraagprijs t.o.v. de Carnomics-waarde bij conditie 3 (met km-correctie),
@@ -18340,7 +18362,7 @@ var MARKET_DATA = {"updated":"24 Dec 2026","adverts":157,"matched":113,"ratio_al
   function read(){
     return {yMin:+$('radarYMin').value||0,yMax:+$('radarYMax').value||9999,km:+$('radarKm').value||1e9,
       pMin:+$('radarPMin').value||0,pMax:+$('radarPMax').value||1e9,cond:$('radarCond').value,sort:$('radarSort').value,
-      conf:$('radarConf').value,kmUnk:$('radarKmUnk').checked,
+      conf:$('radarConf').value,kmUnk:$('radarKmUnk').checked,sv:2,
       cc:Array.prototype.map.call(document.querySelectorAll('#radarCc input:checked'),function(e){return e.value;}),
       src:Array.prototype.map.call(document.querySelectorAll('#radarSrcBox input:checked'),function(e){return e.value;}),
       ccAll:Array.prototype.map.call(document.querySelectorAll('#radarCc input'),function(e){return e.value;}),
@@ -18360,8 +18382,12 @@ var MARKET_DATA = {"updated":"24 Dec 2026","adverts":157,"matched":113,"ratio_al
     }).map(function(x){var s=score(x,f.cond,hc);var a=ASK(RADAR_DATA.listings.indexOf(x));if(a){s.usual=a.usual;s.un=a.n;s.ul=a.lvl;s.vsAsk=(a.usual-x.p)/a.usual;}s.cond=condFor(x,f.cond);return {x:x,s:s};});
     var key={deal:function(r){return -(r.s.deal!=null?r.s.deal:-9);},net:function(r){return -(r.s.net!=null?r.s.net:-1e9);},
              ask:function(r){return -(r.s.vsAsk!=null?r.s.vsAsk:-9);},
-             price:function(r){return r.x.p;},year:function(r){return r.x.y||0;}}[f.sort];
-    rows.sort(function(a,b){return key(a)-key(b);});
+             price:function(r){return r.x.p;},year:function(r){return r.x.y||0;},az:function(){return 0;}}[f.sort];
+    /* Stap 496: alfabetisch op merk en model (gekoppeld Carnomics-model, anders de advertentietitel zonder bouwjaar),
+       daarbinnen op bouwjaar en vraagprijs. */
+    function azName(r){ var m=r.s.row; return (m?(m[0]+' '+m[1]):String(r.x.t||'').replace(/^\s*(19|20)\d\d\s+/,'')).toLowerCase(); }
+    if(f.sort==='az') rows.sort(function(a,b){ return azName(a).localeCompare(azName(b),'en')||((a.x.y||0)-(b.x.y||0))||(a.x.p-b.x.p); });
+    else rows.sort(function(a,b){return key(a)-key(b);});
     var good=rows.filter(function(r){return r.s.deal>=0.15;}).length;
     $('radarShown').textContent=rows.length; $('radarGood').textContent=good;
     $('radarHome').textContent=hc; $('radarUpd').textContent=RADAR_DATA.updated; $('radarSrc').textContent=RADAR_DATA.source;
@@ -18452,6 +18478,7 @@ var MARKET_DATA = {"updated":"24 Dec 2026","adverts":157,"matched":113,"ratio_al
   }
   buildBoxes();
   var map={radarYMin:'yMin',radarYMax:'yMax',radarKm:'km',radarPMin:'pMin',radarPMax:'pMax',radarCond:'cond',radarSort:'sort',radarConf:'conf'};
+  if(saved.sv!==2) delete saved.sort;
   Object.keys(map).forEach(function(id){ if(saved[map[id]]!=null && saved[map[id]]!==0) $(id).value=saved[map[id]]; });
   if(saved.kmUnk!=null) $('radarKmUnk').checked=saved.kmUnk;
   var pg=$('page-radar');
