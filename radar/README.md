@@ -11,6 +11,6 @@ Listings point to a model with the key `make|model|years|base value`, so they st
 ## History and market analysis
 
 - `history.json` — every advert ever seen, with first and last seen date and price history. `update_radar.py` maintains it; `radar.json` is the part seen in the last 45 days.
-- `analysis.py` — builds `../market.json`: asking-price median and spread per model, asking price relative to the Carnomics value, car types not yet in the database (with a rough value estimate), and Carnomics-database models whose values may need review. Nothing in the app database is changed automatically; Classic-Analytics data is never changed.
+- `analysis.py` — builds `../market.json`: asking-price median and spread per model, asking price relative to the Carnomics value, car types not yet in the database (with a rough value estimate), and Carnomics-database models whose values may need review. It also lists adverts with a large price gap (asking ÷ value 2× the typical ratio or more, or half or less) with possible reasons read from the advert; the app highlights them in the Deal Radar and in Market analysis. Nothing in the app database is changed automatically; Classic-Analytics data is never changed.
 
 Daily order: `python3 radar/update_radar.py MAIL_DIR` then `python3 radar/analysis.py`.
