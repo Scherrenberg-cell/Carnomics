@@ -35,6 +35,28 @@ def key_of(x):
 
 def mkey(m): return (m['mk'] + '|' + m['md'] + '|' + m['y'] + '|' + str(m['b'])) if m else None
 
+# Per listing, also the best match in each database separately, so the app can show the
+# Classic-Analytics value and the Carnomics estimate side by side (kca/cfca and kcn/cfcn).
+BYMAKE_ALL = ns['bymake']
+KEYS = {mkey(r): r for r in T}
+BYMAKE_DB = {flag: {m: [r for r in rs if bool(r.get('ca')) == flag] for m, rs in BYMAKE_ALL.items()} for flag in (True, False)}
+
+def match_per_db(x):
+    title = x.get('t') or ''
+    mk = x.get('mk') or next((m for m in makes if norm(title).startswith(norm(m))), None)
+    q = {'listing_make': mk or title.split(' ')[0], 'listing_model': title[len(mk):].strip() if mk else title,
+         'title': title, 'year': x.get('y')}
+    for flag, kf, cf in ((True, 'kca', 'cfca'), (False, 'kcn', 'cfcn')):
+        ns['bymake'] = BYMAKE_DB[flag]
+        try: r, s, conf = best(q)
+        finally: ns['bymake'] = BYMAKE_ALL
+        x[kf] = mkey(r); x[cf] = conf if r else None
+    # The listing's main match (k/cf, used everywhere else in the app) stays leading for its own database.
+    p = KEYS.get(x.get('k'))
+    if p is not None:
+        kf, cf = ('kca', 'cfca') if p.get('ca') else ('kcn', 'cfcn')
+        x[kf] = x['k']; x[cf] = x.get('cf')
+
 def load(path, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
@@ -85,6 +107,7 @@ def main(mail_dir):
                  'kw': l.get('kw'), 'fu': ex.get('fu'), 'tr': ex.get('tr'), 'cons': ex.get('cons'), 'co2': ex.get('co2'),
                  'mk': mk}
             H.append(x); byk[k] = x; added += 1
+    for x in H: match_per_db(x)
     json.dump(hist, open(hist_path, 'w'), ensure_ascii=False, separators=(',', ':'))
     cutoff = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
     live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff]

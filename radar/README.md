@@ -7,6 +7,9 @@
 - `table.json` — Carnomics model table (make, model, years, base value) used for matching. Regenerate it when the app's database changes.
 
 Listings point to a model with the key `make|model|years|base value`, so they stay valid if database rows are added.
+`k`/`cf` is the main match (used for scoring). `kca`/`cfca` and `kcn`/`cfcn` are the best match in the Classic-Analytics and in the Carnomics database separately; `update_radar.py` recomputes them for every listing on each run, and the app shows both values side by side, with a remark when a match is missing or doubtful.
+
+Comments that the user adds in the Deal Radar are kept in the browser and can be emailed (subject starts with `[Carnomics comment]`) to carnomics.analytics@gmail.com.
 
 ## History and market analysis
 

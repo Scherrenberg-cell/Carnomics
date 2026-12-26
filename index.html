@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v297 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v298 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2415,6 +2415,14 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
   .radar-tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;border:1px solid var(--line);margin:3px 4px 0 0;color:var(--muted)}
   .radar-tag.deal{background:var(--green);border-color:var(--green);color:#fff}
   .radar-tag.warn{border-color:#d9a400;color:#8a6a00}
+  .rn-add{display:inline-block;font-size:12px;color:var(--green);font-weight:600;cursor:pointer;margin-top:5px;text-decoration:none}
+  .rn-box{font-size:12.5px;line-height:1.45;margin-top:6px;padding:6px 9px;border-left:3px solid var(--green);background:rgba(0,0,0,.03);border-radius:4px;text-align:left}
+  .rn-box .rn-act{font-size:12px;margin-top:3px}
+  .rn-box .rn-act a,.rn-bar a{color:var(--green);font-weight:600;cursor:pointer;text-decoration:none}
+  .rn-edit textarea{width:100%;min-height:70px;font:inherit;font-size:13px;padding:6px;box-sizing:border-box;border:1px solid var(--line);border-radius:6px}
+  .rn-edit button{font-size:12px;margin:4px 6px 0 0;padding:3px 10px;cursor:pointer}
+  .rn-bar{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+  .rs.warn{color:#8a6a00}
   .radar-det{font-size:12px;color:var(--ink);opacity:.8;line-height:1.4;margin-top:2px}
   .mk-bar{position:relative;height:10px;background:var(--line);border-radius:5px;min-width:120px;margin:4px 0}
   .mk-bar i{position:absolute;top:0;bottom:0;background:var(--green);opacity:.55;border-radius:5px}
@@ -2462,21 +2470,30 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
     <div class="pf-section" style="margin-top:22px">
       <h3 id="radarHead">Listings</h3>
       <p class="radar-note" style="margin-top:2px"><a href="#radarDefs">What the numbers mean &darr;</a> &middot; hover a column heading for a short definition</p>
+      <div class="rn-bar" id="radarNotesBar"></div>
       <div style="overflow-x:auto"><table class="garage-table" id="radarTable"><thead><tr>
-        <th>Car</th><th class="num" title="Price in the advert">Asking</th><th class="num" title="Asking + transport + inspection + registration tax">Landed</th><th class="num" title="Base value x condition factor x mileage factor">Carnomics value</th>
+        <th>Car</th><th class="num" title="Price in the advert">Asking</th><th class="num" title="Asking + transport + inspection + registration tax">Landed</th><th class="num" title="Value of the matching Classic-Analytics model: base value x condition factor x mileage factor">Classic-Analytics</th><th class="num" title="Value of the matching model in Carnomics' own database: base value x condition factor x mileage factor">Carnomics estimate</th>
         <th class="num" title="(Carnomics value - Landed) / Carnomics value">vs value</th><th class="num" title="What sellers typically ask for a car like this">Usual asking</th><th class="num" title="Maintenance + insurance + road tax per year at 3,000 km">Cost/yr</th><th class="num" title="Value after 5 years - Landed - 5 x Cost/yr">5-yr net</th><th></th></tr></thead>
-        <tbody id="radarBody"><tr><td colspan="9">Loading&hellip;</td></tr></tbody></table></div>
+        <tbody id="radarBody"><tr><td colspan="10">Loading&hellip;</td></tr></tbody></table></div>
       <div class="radar-note radar-defs" id="radarDefs"><b>What the numbers mean</b> (all amounts in euros; costs are for your <b>Current Country</b>)
       <dl>
         <dt>Asking</dt><dd>The price in the advert. For an advert that gives a price range, the midpoint.</dd>
         <dt>Landed</dt><dd>What the car costs you once it is home: asking price + transport (same country &euro;0, neighbouring
         country about &euro;600, further away or location not given &euro;1,000) + &euro;250 inspection for a car from another
         country + the one-time registration tax of your Current Country. The small line shows the parts.</dd>
-        <dt>Carnomics value</dt><dd>Base value of the matched model &times; condition factor &times; mileage factor, exactly as on
+        <dt>Classic-Analytics</dt><dd>The value from the best-matching model in the Classic-Analytics database (published
+        figures), at the same condition and mileage as below. When there is no model, or only a doubtful one, the cell shows a
+        remark instead of a number: <i>not in the database</i>, <i>no reliable match</i> (with the closest model), or
+        <i>check match</i> when the value is shown but the model may be a different variant.</dd>
+        <dt>Carnomics estimate</dt><dd>The same for the best-matching model in Carnomics&rsquo; own researched database, with the
+        same remarks. When both values exist and differ by 30% or more, this is noted: the two sources then disagree about the car,
+        or they matched different variants.</dd>
+        <dt>Value used for scoring</dt><dd>Base value of the matched model &times; condition factor &times; mileage factor, exactly as on
         the Dashboard. The small line shows the condition used: with <i>Auto</i>, dealer cars at 2.5 and private cars at 3 (2.75
         when the seller type is unknown), because dealers mostly offer prepared, better-than-average cars. Without a mileage
         in the advert, no mileage correction is applied.</dd>
-        <dt>vs value</dt><dd>(Carnomics value &minus; Landed) &divide; Carnomics value. &ldquo;20% below&rdquo; means the landed
+        <dt>vs value</dt><dd>(Value &minus; Landed) &divide; Value, where Value is the value of the main model match (the
+        &ldquo;Matched to&rdquo; line; the small line says which source). &ldquo;20% below&rdquo; means the landed
         price is 20% under the Carnomics value. From 15% below, the advert is tagged <i>Strong deal</i> and counted in the
         figure at the top.</dd>
         <dt>Usual asking</dt><dd>What sellers typically ask for a car like this: this car&rsquo;s Carnomics value at condition 3 &times;
@@ -2488,6 +2505,10 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
         <dt>5-yr net</dt><dd>Expected Carnomics value after five years (today&rsquo;s value growing at the model&rsquo;s yearly trend,
         shown in the small line; 2% a year when no trend is known) &minus; Landed &minus; five years of Cost/yr. A positive
         number means the car is expected to earn back more than it costs.</dd>
+        <dt>Your comments</dt><dd>Use <i>Add comment</i> under a car to note what is wrong or right: a wrong model match, a
+        value that looks too high or low, a detail the advert shows. Comments are saved in this browser. <i>Email to Carnomics</i>
+        sends the comment, with the advert and both values, to carnomics.analytics@gmail.com, so it can be used to refine
+        the matching and the values.</dd>
         <dt>Price cut</dt><dd>A price reduction reported by the advertising site.</dd>
         <dt>Price gap</dt><dd>Asking price &divide; Carnomics value at condition 3 is 2&times; the typical ratio of all adverts or more,
         or half of it or less. Possible reasons (a rarer version than the matched model, a doubtful model match, build year outside
@@ -18314,9 +18335,83 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
      anders van dezelfde bron. De advertentie zelf telt niet mee. */
   /* Stap 495 (24 dec 2026): advertenties verwijzen naar een model via sleutel merk|model|jaren,
      zodat radar.json ook klopt als de database later rijen krijgt. */
+  var KIDX={};
   function prepListings(){
-    var km={}; DB.rows.forEach(function(r,k){ km[r[0]+'|'+r[1]+'|'+r[2]+'|'+r[F.baseValue]]=k; });
+    var km={}; DB.rows.forEach(function(r,k){ km[r[0]+'|'+r[1]+'|'+r[2]+'|'+r[F.baseValue]]=k; }); KIDX=km;
     RADAR_DATA.listings.forEach(function(x){ if(x.k){ x.i=(km[x.k]!=null)?km[x.k]:null; } });
+  }
+  /* Stap 498 (26 dec 2026): waarde volgens elk van beide databases apart (Classic-Analytics en Carnomics),
+     met een opmerking als er geen of geen volledige match is. radar.json levert per advertentie kca/cfca en kcn/cfcn;
+     ontbreken die (ingebouwde momentopname), dan geldt alleen de hoofdmatch voor zijn eigen database. */
+  function dbMatch(x,ca){
+    var k=ca?x.kca:x.kcn, cf=ca?x.cfca:x.cfcn;
+    if(x.kca===undefined&&x.kcn===undefined){ k=null; cf=null;
+      if(x.i!=null&&DB.rows[x.i]&&((DB.rows[x.i][F.caSegment]!=null)===ca)){ k=x.k; cf=x.cf; } }
+    if(!k) return {none:true};
+    var i=KIDX[k]; if(i==null||!DB.rows[i]) return {gone:true};
+    return {i:i,r:DB.rows[i],cf:cf};
+  }
+  function valueOf(r,x,cond){
+    try{ var b=Number(r[F.baseValue]); var by=x.y||buildYearFromYearsStr(r[F.years]);
+      var v=b*getConditionFactorUnified(r,cond,r[F.tier]||'Solid Collector',b)*((x.km!=null)?mileageFactor(x.km,by,r):1);
+      return (v>0&&isFinite(v))?v:null; }catch(e){ return null; }
+  }
+  function yearsOk(r,y){ var m=String(r[F.years]||'').match(/\d{4}/g); if(!m||!y) return true;
+    var a=+m[0], b=m.length>1?+m[m.length-1]:a; return y>=a-1&&y<=b+1; }
+  function dbCellHTML(x,ca,cond,other){
+    var nm=ca?'Classic-Analytics':'Carnomics', m=dbMatch(x,ca);
+    if(m.none) return {v:null,h:'&ndash;<div class="rs">Not in the '+nm+' database</div>'};
+    if(m.gone) return {v:null,h:'&ndash;<div class="rs">Matched model is no longer in the '+nm+' database</div>'};
+    var r=m.r, lbl=esc(r[1])+' ('+esc(r[2])+')';
+    if(m.cf==='low') return {v:null,h:'&ndash;<div class="rs warn">No reliable match. Closest: '+lbl+'</div>'};
+    var v=valueOf(r,x,cond); if(v==null) return {v:null,h:'&ndash;<div class="rs">No value for '+lbl+'</div>'};
+    var notes=[];
+    if(m.cf==='medium') notes.push('<span class="warn">check match:</span> '+lbl); else notes.push(lbl);
+    if(!yearsOk(r,x.y)) notes.push('<span class="warn">build year outside model years</span>');
+    if(other!=null){ var dd=(v-other)/other; if(Math.abs(dd)>=0.30) notes.push('<span class="warn">'+Math.abs(Math.round(dd*100))+'% '+(dd>0?'above':'below')+' Classic-Analytics</span>'); }
+    return {v:v,h:eur(v)+'<div class="rs">'+notes.join('<br>')+'</div>'};
+  }
+  /* Eigen opmerkingen per advertentie: bewaard in deze browser, te mailen naar carnomics.analytics@gmail.com. */
+  var NOTES={}; try{NOTES=JSON.parse(localStorage.getItem('carnomicsRadarNotes')||'{}')||{};}catch(e){NOTES={};}
+  var EDITING=null;
+  function saveNotes(){ try{localStorage.setItem('carnomicsRadarNotes',JSON.stringify(NOTES));}catch(e){} }
+  function noteText(x){
+    var n=NOTES[x.u]; if(!n) return '';
+    var cond=condFor(x,(($('radarCond')||{}).value)||'auto');
+    function side(ca){ var m=dbMatch(x,ca), nm=ca?'Classic-Analytics':'Carnomics';
+      if(m.none) return nm+': not in database'; if(m.gone) return nm+': model no longer in database';
+      var v=valueOf(m.r,x,cond); return nm+': '+m.r[0]+' '+m.r[1]+' ('+m.r[2]+'), match '+(m.cf||'?')+(v!=null&&m.cf!=='low'?', value EUR '+Math.round(v):''); }
+    var main=(x.i!=null&&DB.rows[x.i])?(DB.rows[x.i][0]+' '+DB.rows[x.i][1]+' ('+DB.rows[x.i][2]+'), match '+(x.cf||'?')):'none';
+    return 'Advert: '+x.t+'\n'+[x.y,(x.km!=null?Math.round(x.km)+' km':'mileage not given'),'asking EUR '+x.p,x.src,x.cc].filter(Boolean).join(' | ')+
+      '\nLink: '+x.u+'\nMain match: '+main+'\n'+side(true)+'\n'+side(false)+' (condition '+cond+')'+
+      '\nComment ('+n.d+'): '+n.t+'\n';
+  }
+  function mailNotes(list){
+    var body=list.map(noteText).join('\n----\n'), subj='[Carnomics comment] Deal Radar'+(list.length===1?': '+list[0].t:' ('+list.length+' comments)');
+    var href='mailto:carnomics.analytics@gmail.com?subject='+encodeURIComponent(subj.slice(0,120))+'&body=';
+    if(encodeURIComponent(body).length>1800){
+      try{ navigator.clipboard.writeText(body); }catch(e){}
+      alert('These comments are too long for an email link. They have been copied: paste them into the email that opens now.');
+      body='(Paste the copied comments here.)';
+    }
+    list.forEach(function(x){ if(NOTES[x.u]) NOTES[x.u].sent=1; }); saveNotes();
+    window.location.href=href+encodeURIComponent(body);
+  }
+  function noteHTML(x){
+    var n=NOTES[x.u], u=esc(x.u);
+    if(EDITING===x.u) return '<div class="rn-edit" data-u="'+u+'"><textarea placeholder="E.g. wrong model: this is the 3.6 version; value looks too low; rust visible on photos">'+esc(n?n.t:'')+'</textarea>'+
+      '<div><button type="button" data-act="save" data-u="'+u+'">Save</button><button type="button" data-act="cancel" data-u="'+u+'">Cancel</button>'+
+      (n?'<button type="button" data-act="del" data-u="'+u+'">Delete</button>':'')+'</div></div>';
+    if(!n) return x.u?'<a class="rn-add" data-act="edit" data-u="'+u+'">&#128172; Add comment</a>':'';
+    return '<div class="rn-box"><b>Your comment</b> <span class="rs">'+esc(n.d)+'</span><br>'+esc(n.t).replace(/\n/g,'<br>')+
+      '<div class="rn-act"><a data-act="edit" data-u="'+u+'">Edit</a> &middot; <a data-act="mail" data-u="'+u+'">Email to Carnomics</a>'+(n.sent?' <span class="rs">(emailed)</span>':'')+'</div></div>';
+  }
+  function notesBar(){
+    var el=$('radarNotesBar'); if(!el) return;
+    var all=RADAR_DATA.listings.filter(function(x){return NOTES[x.u];}), un=all.filter(function(x){return !NOTES[x.u].sent;});
+    el.innerHTML=all.length?('&#128172; <b>'+all.length+'</b> comment'+(all.length>1?'s':'')+' of yours'+
+      (un.length?' &middot; <a data-act="mailall">Email '+(un.length<all.length?'the '+un.length+' new':'all')+' to Carnomics</a>':' &middot; all emailed')):
+      'Spot a wrong match or value? Use <i>Add comment</i> under a car to help refine the model.';
   }
   prepListings();
   function buildAsk(){ return (function(){
@@ -18389,7 +18484,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
       if(f.conf==='hm') return x.i!=null && x.cf!=='low';
       if(f.conf==='all') return x.i!=null;
       return true;
-    }).map(function(x){var s=score(x,f.cond,hc);var a=ASK(RADAR_DATA.listings.indexOf(x));if(a){s.usual=a.usual;s.un=a.n;s.ul=a.lvl;s.vsAsk=(a.usual-x.p)/a.usual;}s.cond=condFor(x,f.cond);return {x:x,s:s};});
+    }).map(function(x){var s=score(x,f.cond,hc);var a=ASK(RADAR_DATA.listings.indexOf(x));if(a){s.usual=a.usual;s.un=a.n;s.ul=a.lvl;s.vsAsk=(a.usual-x.p)/a.usual;}s.cond=condFor(x,f.cond);s.ca1=dbCellHTML(x,true,s.cond,null);s.cn1=dbCellHTML(x,false,s.cond,s.ca1.v);return {x:x,s:s};});
     var key={deal:function(r){return -(r.s.deal!=null?r.s.deal:-9);},net:function(r){return -(r.s.net!=null?r.s.net:-1e9);},
              ask:function(r){return -(r.s.vsAsk!=null?r.s.vsAsk:-9);},
              price:function(r){return r.x.p;},year:function(r){return r.x.y||0;},az:function(){return 0;}}[f.sort];
@@ -18402,8 +18497,9 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     $('radarShown').textContent=rows.length; $('radarGood').textContent=good;
     $('radarHome').textContent=hc; $('radarUpd').textContent=RADAR_DATA.updated; $('radarSrc').textContent=RADAR_DATA.source;
     $('radarHead').textContent=good?(good+' listing'+(good>1?'s':'')+' priced well below the Carnomics value'):'Listings';
+    notesBar();
     $('radarBody').innerHTML=rows.length?rows.map(rowHTML).join(''):
-      '<tr><td colspan="9">Nothing matches these filters. Widen the year, mileage or price range.</td></tr>';
+      '<tr><td colspan="10">Nothing matches these filters. Widen the year, mileage or price range.</td></tr>';
   }
   function detHTML(x){
     var d=[];
@@ -18484,12 +18580,12 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     return '<tr><td><div class="radar-car">'+pic+'<div><div class="rt">'+esc(x.t)+'</div><div class="rs">'+esc(x.y)+' &middot; '+
       (x.km!=null?Math.round(x.km).toLocaleString('en-GB')+' km':'mileage not given')+' &middot; '+esc(x.loc||CCN[x.cc]||x.cc)+'</div>'+
       '<div class="rs">'+esc(x.src)+(x.seen?' &middot; seen '+esc(x.seen):'')+'</div>'+
-      '<div class="rs">'+m+'</div>'+detHTML(x)+'<div>'+tags.join('')+'</div>'+
+      '<div class="rs">'+m+'</div>'+detHTML(x)+'<div>'+tags.join('')+'</div>'+noteHTML(x)+
       (gp?'<div class="gap-why">Possible reasons for the price gap:<ul>'+(gp.why||[]).map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul></div>':'')+'</div></div></td>'+
       '<td class="num">'+eur(x.p)+'</td>'+
       '<td class="num">'+eur(s.landed)+'<div class="rs">'+cost+'</div></td>'+
-      '<td class="num">'+(s.fair!=null?eur(s.fair)+'<div class="rs">at condition '+s.cond+'</div>':'&ndash;')+'</td>'+
-      '<td class="num">'+(d!=null?'<span class="'+(d>=0?'radar-pos':'radar-neg')+'">'+Math.abs(Math.round(d*100))+'% '+(d>=0?'below':'above')+'</span>':'&ndash;')+'</td>'+
+      '<td class="num">'+s.ca1.h+'</td><td class="num">'+s.cn1.h+'</td>'+
+      '<td class="num">'+(d!=null?'<span class="'+(d>=0?'radar-pos':'radar-neg')+'">'+Math.abs(Math.round(d*100))+'% '+(d>=0?'below':'above')+'</span><div class="rs">'+eur(s.fair)+' '+(s.ca?'Classic-Analytics':'Carnomics')+', cond. '+s.cond+'</div>':'&ndash;')+'</td>'+
       '<td class="num">'+(s.usual!=null?eur(s.usual)+'<div class="rs"><span class="'+(s.vsAsk>=0?'radar-pos':'radar-neg')+'">'+Math.abs(Math.round(s.vsAsk*100))+'% '+(s.vsAsk>=0?'below':'above')+'</span><br>'+s.un+' adverts, '+esc(s.ul)+'</div>':'&ndash;')+'</td>'+
       '<td class="num">'+(s.ann!=null?eur(s.ann):'&ndash;')+'</td>'+
       '<td class="num">'+(s.net!=null?(s.net>=0?'+':'')+eur(s.net)+'<div class="rs">trend '+(s.tnd*100).toFixed(1)+'%/yr</div>':'&ndash;')+'</td>'+
@@ -18511,7 +18607,22 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   Object.keys(map).forEach(function(id){ if(saved[map[id]]!=null && saved[map[id]]!==0) $(id).value=saved[map[id]]; });
   if(saved.kmUnk!=null) $('radarKmUnk').checked=saved.kmUnk;
   var pg=$('page-radar');
-  pg.addEventListener('input',render); pg.addEventListener('change',render);
+  function onPg(e){ if(e.target&&e.target.closest&&e.target.closest('.rn-edit')) return; render(); }
+  pg.addEventListener('input',onPg); pg.addEventListener('change',onPg);
+  pg.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('[data-act]'); if(!a||!pg.contains(a)) return;
+    var act=a.getAttribute('data-act'), u=a.getAttribute('data-u');
+    var x=RADAR_DATA.listings.filter(function(l){return l.u===u;})[0];
+    if(act==='mailall'){ e.preventDefault(); var l=RADAR_DATA.listings.filter(function(l){return NOTES[l.u]&&!NOTES[l.u].sent;}); if(l.length) mailNotes(l); render(); return; }
+    if(!x) return; e.preventDefault();
+    if(act==='edit'){ EDITING=u; render(); var t=pg.querySelector('.rn-edit textarea'); if(t) t.focus(); }
+    else if(act==='cancel'){ EDITING=null; render(); }
+    else if(act==='save'){ var ta=a.closest('.rn-edit').querySelector('textarea'), v=(ta.value||'').trim();
+      if(v) NOTES[u]={t:v,d:(new Date()).toISOString().slice(0,10),sent:0}; else delete NOTES[u];
+      saveNotes(); EDITING=null; render(); }
+    else if(act==='del'){ if(confirm('Delete this comment?')){ delete NOTES[u]; saveNotes(); EDITING=null; render(); } }
+    else if(act==='mail'){ mailNotes([x]); render(); }
+  });
   var cu=$('countryUsageSel'); if(cu) cu.addEventListener('change',function(){ if(pg.classList.contains('active')) render(); });
   document.querySelectorAll('.tab-btn[data-tab="radar"]').forEach(function(b){b.addEventListener('click',render);});
   window.renderDealRadar=render;
