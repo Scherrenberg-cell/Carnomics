@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v298 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v299 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2423,6 +2423,22 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
   .rn-edit button{font-size:12px;margin:4px 6px 0 0;padding:3px 10px;cursor:pointer}
   .rn-bar{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
   .rs.warn{color:#8a6a00}
+  .rv{margin:10px 0 2px;font-size:12px;max-width:520px}
+  .rv-r{display:grid;grid-template-columns:96px minmax(80px,1fr) 106px;align-items:center;gap:8px;margin:4px 0}
+  .rv-l{color:var(--muted);white-space:nowrap}
+  .rv-t{position:relative;height:12px;background:var(--line-soft);border-radius:3px}
+  .rv-b{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+  .rv-b.ask{background:#454e4a}
+  .rv-b.land{background:repeating-linear-gradient(135deg,var(--muted-dim) 0 3px,transparent 3px 6px)}
+  .rv-b.ca{background:var(--blue)}
+  .rv-b.cn{background:var(--green-bright)}
+  .rv-m{position:absolute;top:-3px;bottom:-3px;width:2px;background:#b3261e;border-radius:1px}
+  .rv-v{font-weight:700;color:var(--ink);white-space:nowrap;text-align:right}
+  .rv-d{font-weight:700;margin-left:5px;display:inline-block;min-width:40px}
+  .rv-d.pos{color:var(--green-bright)}.rv-d.neg{color:#b3261e}
+  .rv-x{color:var(--muted);font-weight:400}
+  .rv-n{color:var(--muted);font-size:11.5px;margin-top:3px}
+  @media(max-width:760px){.rv-r{grid-template-columns:92px 1fr 104px}}
   .radar-det{font-size:12px;color:var(--ink);opacity:.8;line-height:1.4;margin-top:2px}
   .mk-bar{position:relative;height:10px;background:var(--line);border-radius:5px;min-width:120px;margin:4px 0}
   .mk-bar i{position:absolute;top:0;bottom:0;background:var(--green);opacity:.55;border-radius:5px}
@@ -2456,10 +2472,10 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
     <section class="deck">
       <div class="deck-label">Search</div>
       <div class="controls radar">
-        <div class="field"><label for="radarYMin">Build year</label><div class="radar-pair"><input id="radarYMin" type="number" value="1980" inputmode="numeric"><input id="radarYMax" type="number" value="1997" inputmode="numeric" aria-label="Build year to"></div></div>
+        <div class="field"><label for="radarYMin">Build year</label><div class="radar-pair"><input id="radarYMin" type="number" value="1980" inputmode="numeric"><input id="radarYMax" type="number" value="1998" inputmode="numeric" aria-label="Build year to"></div></div>
         <div class="field"><label for="radarKm">Max mileage (km)</label><input id="radarKm" type="number" value="100000" step="10000" inputmode="numeric"></div>
-        <div class="field"><label for="radarPMin">Asking price (&euro;)</label><div class="radar-pair"><input id="radarPMin" type="number" value="15000" step="1000" inputmode="numeric"><input id="radarPMax" type="number" value="75000" step="1000" inputmode="numeric" aria-label="Asking price to"></div></div>
-        <div class="field"><label for="radarCond">Assumed condition</label><select id="radarCond"><option value="auto" selected>Auto: dealer 2.5 &middot; private 3</option><option value="2">2 &ndash; excellent</option><option value="2.5">2.5</option><option value="3">3 &ndash; good (reference)</option><option value="3.5">3.5</option></select></div>
+        <div class="field"><label for="radarPMin">Asking price (&euro;)</label><div class="radar-pair"><input id="radarPMin" type="number" value="10000" step="1000" inputmode="numeric"><input id="radarPMax" type="number" value="100000" step="1000" inputmode="numeric" aria-label="Asking price to"></div></div>
+        <div class="field"><label for="radarCond">Assumed condition</label><select id="radarCond"><option value="auto" selected>Auto: dealer 2 &middot; private 2.5</option><option value="2">2 &ndash; excellent</option><option value="2.5">2.5</option><option value="3">3 &ndash; good (reference)</option><option value="3.5">3.5</option></select></div>
         <div class="field"><label for="radarSort">Sort by</label><select id="radarSort"><option value="az" selected>Make &amp; model (A&ndash;Z)</option><option value="deal">Discount to value</option><option value="ask">Below usual asking price</option><option value="net">5-year net position</option><option value="price">Asking price</option><option value="year">Build year</option></select></div>
         <div class="field"><label for="radarConf">Model match</label><select id="radarConf"><option value="hm" selected>Confident only</option><option value="all">Include uncertain</option><option value="none">Also unmatched</option></select></div>
       </div>
@@ -2478,6 +2494,10 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
       <div class="radar-note radar-defs" id="radarDefs"><b>What the numbers mean</b> (all amounts in euros; costs are for your <b>Current Country</b>)
       <dl>
         <dt>Asking</dt><dd>The price in the advert. For an advert that gives a price range, the midpoint.</dd>
+        <dt>Price bars</dt><dd>Under each car, the asking price and the Classic-Analytics and Carnomics values as bars on one scale. The red
+        line marks the asking price, so a value bar that reaches past it means the car is offered below that value. The percentage is
+        how far the value lies above (green) or below (red) the asking price. The hatched part of the asking bar is what it costs to
+        bring the car home (see Landed).</dd>
         <dt>Landed</dt><dd>What the car costs you once it is home: asking price + transport (same country &euro;0, neighbouring
         country about &euro;600, further away or location not given &euro;1,000) + &euro;250 inspection for a car from another
         country + the one-time registration tax of your Current Country. The small line shows the parts.</dd>
@@ -2489,7 +2509,7 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
         same remarks. When both values exist and differ by 30% or more, this is noted: the two sources then disagree about the car,
         or they matched different variants.</dd>
         <dt>Value used for scoring</dt><dd>Base value of the matched model &times; condition factor &times; mileage factor, exactly as on
-        the Dashboard. The small line shows the condition used: with <i>Auto</i>, dealer cars at 2.5 and private cars at 3 (2.75
+        the Dashboard. The small line shows the condition used: with <i>Auto</i>, dealer cars at 2 and private cars at 2.5 (2.25
         when the seller type is unknown), because dealers mostly offer prepared, better-than-average cars. Without a mileage
         in the advert, no mileage correction is applied.</dd>
         <dt>vs value</dt><dd>(Value &minus; Landed) &divide; Value, where Value is the value of the main model match (the
@@ -18327,9 +18347,9 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   var CCN={EU:'Location not given',AT:'Austria',BE:'Belgium',DE:'Germany',FR:'France',IT:'Italy',LU:'Luxembourg',NL:'Netherlands',ES:'Spain',PT:'Portugal',DK:'Denmark',SE:'Sweden',PL:'Poland',CZ:'Czechia',IE:'Ireland'};
   var HOMECC={'Germany':'DE','Belgium (Flanders)':'BE','Belgium (Wallonia)':'BE','Belgium (Brussels)':'BE','Netherlands':'NL','France':'FR','Austria':'AT','Luxembourg':'LU','Italy':'IT'};
   var NEAR={BE:['NL','DE','FR','LU'],NL:['BE','DE'],DE:['NL','BE','FR','LU','AT','DK','PL','CZ'],FR:['BE','DE','LU','IT','ES'],LU:['BE','DE','FR'],AT:['DE','IT','CZ'],IT:['FR','AT']};
-  var DEF={radarYMin:1980,radarYMax:1997,radarKm:100000,radarPMin:15000,radarPMax:75000,radarCond:'auto',radarSort:'az',radarConf:'hm'};
+  var DEF={radarYMin:1980,radarYMax:1998,radarKm:100000,radarPMin:10000,radarPMax:100000,radarCond:'auto',radarSort:'az',radarConf:'hm'};
   function home(){var e=$('countryUsageSel');var v=e?e.value:'Belgium (Flanders)';return HOMECC[v]?v:'Belgium (Flanders)';}
-  function condFor(x,c){ if(c!=='auto') return Number(c); return x.sl==='private'?3:(x.sl==='dealer'?2.5:2.75); }
+  function condFor(x,c){ if(c!=='auto') return Number(c); return x.sl==='private'?2.5:(x.sl==='dealer'?2:2.25); }
   /* Gebruikelijke vraagprijs: vraagprijs t.o.v. de Carnomics-waarde bij conditie 3 (met km-correctie),
      als mediaan over andere advertenties van hetzelfde model (min. 3), anders van hetzelfde merk (min. 5),
      anders van dezelfde bron. De advertentie zelf telt niet mee. */
@@ -18467,7 +18487,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   function read(){
     return {yMin:+$('radarYMin').value||0,yMax:+$('radarYMax').value||9999,km:+$('radarKm').value||1e9,
       pMin:+$('radarPMin').value||0,pMax:+$('radarPMax').value||1e9,cond:$('radarCond').value,sort:$('radarSort').value,
-      conf:$('radarConf').value,kmUnk:$('radarKmUnk').checked,sv:2,
+      conf:$('radarConf').value,kmUnk:$('radarKmUnk').checked,sv:3,
       cc:Array.prototype.map.call(document.querySelectorAll('#radarCc input:checked'),function(e){return e.value;}),
       src:Array.prototype.map.call(document.querySelectorAll('#radarSrcBox input:checked'),function(e){return e.value;}),
       ccAll:Array.prototype.map.call(document.querySelectorAll('#radarCc input'),function(e){return e.value;}),
@@ -18560,6 +18580,26 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     $('mkReview').innerHTML=(M.review||[]).length?'<h3 style="font-size:15px;margin-top:22px">Carnomics values to review</h3><p class="radar-note">Carnomics-database models whose adverts ask far more or less than usual. Nothing is changed automatically.</p><ul class="radar-note">'+
       M.review.map(function(r){return '<li>'+esc(r.mk)+' '+esc(r.md)+' ('+esc(r.y)+'): '+r.n+' adverts suggest a base value near '+eur(r.implied_base)+' instead of '+eur(r.base)+'</li>';}).join('')+'</ul>':'';
   }
+  /* Stap 499 (27 dec 2026): vraagprijs naast de Classic-Analytics- en Carnomics-waarde als balken op dezelfde schaal.
+     De verticale lijn markeert de vraagprijs; het percentage zegt hoeveel de waarde boven (groen) of onder (rood) de vraagprijs ligt. */
+  function cmpHTML(x,s){
+    var ca=s.ca1&&s.ca1.v, cn=s.cn1&&s.cn1.v;
+    var mx=Math.max(x.p,s.landed||0,ca||0,cn||0); if(!(mx>0)) return '';
+    var pc=function(v){return Math.max(0.5,Math.min(100,v/mx*100));}, ap=pc(x.p);
+    var mark='<i class="rv-m" style="left:calc('+ap+'% - 1px)"></i>';
+    function val(v,lbl,cls){
+      if(!v) return '<div class="rv-r"><span class="rv-l">'+lbl+'</span><div class="rv-t">'+mark+'</div><span class="rv-v rv-x">no value</span></div>';
+      var d=(v-x.p)/x.p;
+      return '<div class="rv-r"><span class="rv-l">'+lbl+'</span><div class="rv-t"><i class="rv-b '+cls+'" style="width:'+pc(v)+'%"></i>'+mark+'</div>'+
+        '<span class="rv-v">'+eur(v)+'<span class="rv-d '+(d>=0?'pos':'neg')+'">'+(d>=0?'+':'\u2212')+Math.abs(Math.round(d*100))+'%</span></span></div>';
+    }
+    return '<div class="rv" title="Bars on one scale. The red line marks the asking price; % = value above (green) or below (red) the asking price.">'+
+      '<div class="rv-r"><span class="rv-l">Asking</span><div class="rv-t">'+
+      (s.landed>x.p?'<i class="rv-b land" style="width:'+pc(s.landed)+'%"></i>':'')+'<i class="rv-b ask" style="width:'+ap+'%"></i>'+mark+'</div>'+
+      '<span class="rv-v">'+eur(x.p)+'<span class="rv-d"></span></span></div>'+
+      val(ca,'Classic-Analytics','ca')+val(cn,'Carnomics','cn')+
+      '<div class="rv-n">'+(s.landed>x.p?'Hatched = landed '+eur(s.landed)+' &middot; ':'')+'values at condition '+s.cond+'</div></div>';
+  }
   function rowHTML(o){
     var x=o.x,s=o.s,r=s.row,tags=[];
     if(s.deal>=0.15) tags.push('<span class="radar-tag deal">Strong deal</span>');
@@ -18581,7 +18621,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
       (x.km!=null?Math.round(x.km).toLocaleString('en-GB')+' km':'mileage not given')+' &middot; '+esc(x.loc||CCN[x.cc]||x.cc)+'</div>'+
       '<div class="rs">'+esc(x.src)+(x.seen?' &middot; seen '+esc(x.seen):'')+'</div>'+
       '<div class="rs">'+m+'</div>'+detHTML(x)+'<div>'+tags.join('')+'</div>'+noteHTML(x)+
-      (gp?'<div class="gap-why">Possible reasons for the price gap:<ul>'+(gp.why||[]).map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul></div>':'')+'</div></div></td>'+
+      (gp?'<div class="gap-why">Possible reasons for the price gap:<ul>'+(gp.why||[]).map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>'+cmpHTML(x,s)+'</td>'+
       '<td class="num">'+eur(x.p)+'</td>'+
       '<td class="num">'+eur(s.landed)+'<div class="rs">'+cost+'</div></td>'+
       '<td class="num">'+s.ca1.h+'</td><td class="num">'+s.cn1.h+'</td>'+
@@ -18603,7 +18643,10 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   }
   buildBoxes();
   var map={radarYMin:'yMin',radarYMax:'yMax',radarKm:'km',radarPMin:'pMin',radarPMax:'pMax',radarCond:'cond',radarSort:'sort',radarConf:'conf'};
-  if(saved.sv!==2) delete saved.sort;
+  if(saved.sv!==2&&saved.sv!==3) delete saved.sort;
+  /* Stap 499 (27 dec 2026): nieuwe standaardfilters (1980-1998, EUR 10.000-100.000, Auto = handelaar 2 / particulier 2,5)
+     vervangen eenmalig de eerder bewaarde jaren, prijzen en conditie. */
+  if(saved.sv!==3){ delete saved.yMin; delete saved.yMax; delete saved.pMin; delete saved.pMax; delete saved.cond; }
   Object.keys(map).forEach(function(id){ if(saved[map[id]]!=null && saved[map[id]]!==0) $(id).value=saved[map[id]]; });
   if(saved.kmUnk!=null) $('radarKmUnk').checked=saved.kmUnk;
   var pg=$('page-radar');
