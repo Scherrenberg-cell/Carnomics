@@ -147,7 +147,20 @@ def parse(path):
                     'seller':('private' if any(re.search(r'^(Particulier|Privé|Privat|Private)',t,re.I) for t in T) else 'dealer' if any(re.search(r'^(Dealer|Händler|Handelaar|Professionnel|Gewerblich)',t,re.I) for t in T) else None),
                     'extra':extras(joined),
                     'pricedrop':'voordeliger' in m.get('subject','').lower() or 'günstiger' in m.get('subject','').lower()})
+    if site=='mobile.de':
+        cc=mobile_country(h)
+        if cc:
+            for l in res:
+                if not l['loc'] and not l['similar']: l['loc']=cc
     return res
+
+# mobile.de mails give no location. Since 27 Dec 2026 there is one saved search per country, each with its own
+# minimum price; the mail starts its search description with that price ("zu deiner Suche: ab 5.100 € ...").
+MOBILE_MIN_PRICE_CC={5000:'DE',5100:'NL',5200:'BE',5300:'FR',5400:'AT',5500:'LU'}
+def mobile_country(h):
+    t=' '.join(BeautifulSoup(h,'html.parser').get_text(' ').split())
+    mm=re.search(r'zu deiner Suche:\s*(?:von|ab)\s*([\d\.]+)\s*€',t)
+    return MOBILE_MIN_PRICE_CC.get(int(mm.group(1).replace('.',''))) if mm else None
 if __name__=='__main__':
     allr=[]
     for f in sorted(glob.glob('mails/*.txt')):
