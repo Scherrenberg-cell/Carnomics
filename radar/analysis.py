@@ -31,9 +31,15 @@ AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b
                      r'\bartcurial|\bdorotheum|\bcoys\b|\bsilverstone auctions|\broute ?66\b', re.I)
 
 PHOTOS = {}           # radar/photos.json: photo check per advert URL (see photos.py)
+REMARKS = {}          # radar/remarks.json: the user's remarks per advert URL or 'cand:make|type' (see remarks.py)
+REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stronger version', 'modified': 'modified, restomod or replica',
+          'auction': 'auction, no real asking price', 'condition_poor': 'project car or poor condition',
+          'condition_top': 'exceptional condition or very low mileage', 'price_off': 'unrealistic asking price',
+          'value_wrong': 'Carnomics value looks wrong', 'other': 'other'}
 
 def is_auction(x):
     if (PHOTOS.get(x.get('u')) or {}).get('a'): return True     # auction branding on the photo
+    if (REMARKS.get(x.get('u')) or {}).get('r') == 'auction': return True
     return bool(AUCTION.search(' '.join(str(x.get(k) or '') for k in ('t', 'sn', 'loc'))))
 
 def mf(m, km):
@@ -72,6 +78,9 @@ SPECIAL = ['restomod', 'replica', 'umbau', 'tuning', 'amg', 'alpina', 'brabus', 
 def gap_reasons(x, m, dev):
     """Possible reasons, read from the advert, why its asking price is far from the Carnomics value."""
     r, t = [], x.get('t') or ''
+    rm = REMARKS.get(x.get('u')) or {}
+    if rm.get('r') or rm.get('t'):
+        r.append('your remark: ' + ' – '.join(v for v in (REASON.get(rm.get('r'), ''), rm.get('t', '')) if v))
     nt, nmd = norm(t), norm(m['md'])
     ys = [int(v) for v in re.findall(r'(?:19|20)\d\d', m['y'])]
     if x.get('y') and ys and not (min(ys) <= x['y'] <= max(ys)):
@@ -112,9 +121,11 @@ def gap_reasons(x, m, dev):
     return r
 
 def main():
-    global PHOTOS
+    global PHOTOS, REMARKS
     try: PHOTOS = json.load(open(os.path.join(HERE, 'photos.json')))
     except Exception: PHOTOS = {}
+    try: REMARKS = json.load(open(os.path.join(HERE, 'remarks.json')))
+    except Exception: REMARKS = {}
     T = json.load(open(os.path.join(HERE, 'table.json')))
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
@@ -123,7 +134,7 @@ def main():
     for x in H:
         if is_auction(x):
             n_auc += 1; continue
-        if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model':
+        if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match':
             continue                                    # photo shows a different model: match is wrong, leave out
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
         f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
@@ -172,13 +183,15 @@ def main():
         if len(g['ex']) < 3: g['ex'].append({'t': x.get('t'), 'u': x.get('u'), 'p': x['p'], 'src': x['src']})
     out_c = []
     for g in cands.values():
+        rm = REMARKS.get('cand:' + g['mk'] + '|' + g['md']) or {}
+        if rm.get('r') == 'irrelevant': continue          # the user marked this type as not relevant
         n = len(g['p']); med = st.median(g['p'])
         out_c.append({'mk': g['mk'], 'md': g['md'], 'n': n, 'med': round(med),
                       'p25': round(q(g['p'], .25)), 'p75': round(q(g['p'], .75)),
                       'yr': [min(v for v in g['yrs'] if v), max(v for v in g['yrs'] if v)] if any(g['yrs']) else None,
                       'km': round(st.median(g['km'])) if g['km'] else None,
                       'est': round(med / gq / 100) * 100 if gq else None, 'ex': g['ex'],
-                      'ready': n >= MIN_CAND})
+                      'ready': n >= MIN_CAND or rm.get('r') == 'add', 'req': rm.get('r') == 'add'})
     out_c.sort(key=lambda r: (-r['n'], r['mk']))
     gaps = []
     for x, m, f3 in rows:
@@ -193,7 +206,7 @@ def main():
     ver = {}
     for x in H:
         kca, kcn = x.get('kca'), x.get('kcn')
-        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model': continue
+        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match': continue
         if not kca or not kcn or x.get('cfca') == 'low' or x.get('cfcn') == 'low': continue
         a, c = tab.get(kca), tab.get(kcn)
         if not a or not c: continue
@@ -237,7 +250,7 @@ def main():
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
-          f"auctions left out {n_auc}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at cond. {COND} {res['ratio_all']} "
+          f"auctions left out {n_auc}, remarks {len(REMARKS)}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at cond. {COND} {res['ratio_all']} "
           f"(Classic-Analytics {res['ratio_ca']}, Carnomics {res['ratio_cn']}, all values {res['ratio_raw']})")
 
 if __name__ == '__main__':

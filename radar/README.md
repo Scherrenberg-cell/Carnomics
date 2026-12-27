@@ -9,7 +9,7 @@
 Listings point to a model with the key `make|model|years|base value`, so they stay valid if database rows are added.
 `k`/`cf` is the main match (used for scoring). `kca`/`cfca` and `kcn`/`cfcn` are the best match in the Classic-Analytics and in the Carnomics database separately; `update_radar.py` recomputes them for every listing on each run, and the app shows both values side by side, with a remark when a match is missing or doubtful.
 
-Comments that the user adds in the Deal Radar are kept in the browser and can be emailed (subject starts with `[Carnomics comment]`) to carnomics.analytics@gmail.com.
+Remarks that the user adds in the Deal Radar (under a car, in Large price gaps and in Not in Carnomics database yet, each with a main reason) are kept in the browser and emailed (subject starts with `[Carnomics comment]`) to carnomics.analytics@gmail.com. `remarks.py MAIL_DIR` reads those mails into `remarks.json` (newest remark per advert URL or `cand:make|type`). `analysis.py` leaves adverts marked *wrong model match* or *auction* out of the ratios, adds other reasons to the price-gap reasons, hides types marked *not relevant* and marks types the user asked to add. The remarks are also the input for improving the matching, the values and the Carnomics database in work sessions.
 
 ## History and market analysis
 
