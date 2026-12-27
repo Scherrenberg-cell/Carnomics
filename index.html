@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v301 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v302 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2588,6 +2588,13 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
         a little above 1 is expected.</dd>
         <dt>Auction</dt><dd>Adverts from auction houses (for example Route 66 Auctions) show a starting bid or estimate, not an asking
         price. They are tagged, never counted as a deal, placed at the bottom of the list and left out of every ratio and of the market analysis.</dd>
+        <dt>Photo check</dt><dd>Every morning the main photo of each new advert is looked at (by Claude, Anthropic&rsquo;s AI) and compared with the
+        matched model. The line under the car says whether it <i>matches</i>, shows a <i>different model or generation</i>, or a
+        <i>special or modified version</i> (performance model, restomod, lifted or tuned car). A different model means the value is
+        not reliable: the advert is then never a deal and is left out of the market analysis. An auction house&rsquo;s banner on the
+        photo (such as Route 66 Auctions) marks the advert as an auction, also when the title does not say so. A photo shows body
+        style, generation and visible badges, not the engine or the real condition, and the check can be wrong: use <i>Add comment</i>
+        when it is.</dd>
         <dt>Carnomics values to verify</dt><dd>In Market analysis: Carnomics models whose value differs 25% or more from the
         Classic-Analytics value of the same adverts. The Carnomics database is still being built; these are the first models to check.</dd>
         <dt>Price gap</dt><dd>Asking price &divide; value at condition 2.5 is 2&times; the typical ratio or more,
@@ -18402,7 +18409,12 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   /* Stap 501 (27 dec 2026): veilingadvertenties (bijv. Route 66 Auctions) tonen een startbod of schatting, geen vraagprijs.
      Zelfde patroon als radar/analysis.py. */
   var AUCTION=/\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b|catawiki|bonhams|\bartcurial|\bdorotheum|\bcoys\b|\bsilverstone auctions|\broute ?66\b/i;
-  function isAuction(x){ return AUCTION.test([x.t,x.sn,x.loc].filter(Boolean).join(' ')); }
+  /* Stap 502 (27 dec 2026): fotocontrole per advertentie uit radar/photos.json (zie radar/photos.py):
+     c = ok / model (ander model) / special / type / unclear, a = veilingbanner op de foto, n = toelichting. */
+  var PH={};
+  function phOf(x){ return (x&&x.u&&PH[x.u])||null; }
+  function isAuction(x){ var p=phOf(x); return !!(p&&p.a) || AUCTION.test([x.t,x.sn,x.loc].filter(Boolean).join(' ')); }
+  function wrongModel(x){ var p=phOf(x); return !!(p&&p.c==='model'); }
   var KIDX={};
   function prepListings(){
     var km={}; DB.rows.forEach(function(r,k){ km[r[0]+'|'+r[1]+'|'+r[2]+'|'+r[F.baseValue]]=k; }); KIDX=km;
@@ -18486,7 +18498,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   function buildAsk(){ return (function(){
     var list=[];
     RADAR_DATA.listings.forEach(function(x,k){
-      if(x.i==null||x.cf==='low'||isAuction(x)) return; var r=DB.rows[x.i]; if(!r) return;
+      if(x.i==null||x.cf==='low'||isAuction(x)||wrongModel(x)) return; var r=DB.rows[x.i]; if(!r) return;
       try{ var b=Number(r[F.baseValue]); var by=x.y||buildYearFromYearsStr(r[F.years]);
         var f3=b*getConditionFactorUnified(r,2.5,r[F.tier]||'Solid Collector',b)*((x.km!=null)?mileageFactor(x.km,by,r):1);
         if(f3>0) list.push({k:k,i:x.i,mk:r[0],src:x.src,q:x.p/f3,f3:f3}); }catch(e){}
@@ -18555,10 +18567,10 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
       if(f.conf==='hm') return x.i!=null && x.cf!=='low';
       if(f.conf==='all') return x.i!=null;
       return true;
-    }).map(function(x){var s=score(x,f.cond,hc);var a=ASK(RADAR_DATA.listings.indexOf(x));if(a){s.usual=a.usual;s.un=a.n;s.ul=a.lvl;s.vsAsk=(a.usual-x.p)/a.usual;}s.auc=isAuction(x);if(s.auc){s.usual=null;}s.cond=condFor(x,f.cond);s.ca1=dbCellHTML(x,true,s.cond,null);s.cn1=dbCellHTML(x,false,s.cond,s.ca1.v);return {x:x,s:s};});
+    }).map(function(x){var s=score(x,f.cond,hc);var a=ASK(RADAR_DATA.listings.indexOf(x));if(a){s.usual=a.usual;s.un=a.n;s.ul=a.lvl;s.vsAsk=(a.usual-x.p)/a.usual;}s.auc=isAuction(x);s.wm=wrongModel(x);if(s.auc||s.wm){s.usual=null;}s.cond=condFor(x,f.cond);s.ca1=dbCellHTML(x,true,s.cond,null);s.cn1=dbCellHTML(x,false,s.cond,s.ca1.v);return {x:x,s:s};});
     var key={deal:function(r){return -(r.s.deal!=null?r.s.deal:-9);},net:function(r){return -(r.s.net!=null?r.s.net:-1e9);},
              ask:function(r){return -(r.s.vsAsk!=null?r.s.vsAsk:-9);},
-             val:function(r){return -(r.s.fair!=null?(r.s.fair-r.x.p)/r.x.p:-1e9);},
+             val:function(r){return -(r.s.fair!=null&&!r.s.wm?(r.s.fair-r.x.p)/r.x.p:-1e9);},
              grade:function(r){return r.s.gr?('ABCDE'.indexOf(r.s.gr)*10-(r.s.fair!=null?(r.s.fair-r.x.p)/r.x.p:-5)):1e9;},
              price:function(r){return r.x.p;},year:function(r){return r.x.y||0;},az:function(){return 0;}}[f.sort]||function(r){return -(r.s.fair!=null?(r.s.fair-r.x.p)/r.x.p:-1e9);};
     /* Stap 496: alfabetisch op merk en model (gekoppeld Carnomics-model, anders de advertentietitel zonder bouwjaar),
@@ -18568,7 +18580,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     else rows.sort(function(a,b){return key(a)-key(b);});
     /* Stap 501: veilingen onderaan, ongeacht de sortering */
     rows.sort(function(a,b){return (a.s.auc?1:0)-(b.s.auc?1:0);});
-    var good=rows.filter(function(r){return r.s.deal>=0.15&&!r.s.auc;}).length;
+    var good=rows.filter(function(r){return r.s.deal>=0.15&&!r.s.auc&&!r.s.wm;}).length;
     $('radarShown').textContent=rows.length; $('radarGood').textContent=good;
     $('radarHome').textContent=hc; $('radarUpd').textContent=RADAR_DATA.updated; $('radarSrc').textContent=RADAR_DATA.source;
     $('radarHead').textContent=good?(good+' listing'+(good>1?'s':'')+' priced well below the Carnomics value'):'Listings';
@@ -18676,8 +18688,11 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   function rowHTML(o){
     var x=o.x,s=o.s,r=s.row,tags=[];
     if(s.auc) tags.push('<span class="radar-tag warn">Auction: starting bid or estimate, not an asking price</span>');
-    if(s.deal>=0.15&&!s.auc) tags.push('<span class="radar-tag deal">Strong deal</span>');
-    if(s.vsAsk!=null&&s.vsAsk>=0.20) tags.push('<span class="radar-tag deal">Cheap for its kind</span>');
+    var ph=phOf(x);
+    if(ph&&ph.c==='model') tags.push('<span class="radar-tag warn">&#128247; Photo shows a different model: value not reliable</span>');
+    if(ph&&ph.c==='special') tags.push('<span class="radar-tag warn">&#128247; Special or modified version</span>');
+    if(s.deal>=0.15&&!s.auc&&!s.wm) tags.push('<span class="radar-tag deal">Strong deal</span>');
+    if(s.vsAsk!=null&&s.vsAsk>=0.20&&!s.wm) tags.push('<span class="radar-tag deal">Cheap for its kind</span>');
     if(x.dr) tags.push('<span class="radar-tag">Price cut '+eur(x.dr)+'</span>');
     if(x.pc) tags.push('<span class="radar-tag">Price reduced</span>');
     if(x.rg) tags.push('<span class="radar-tag">Price range, midpoint shown</span>');
@@ -18694,7 +18709,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     return '<tr><td><div class="radar-car">'+pic+'<div><div class="rt">'+esc(x.t)+'</div><div class="rs">'+esc(x.y)+' &middot; '+
       (x.km!=null?Math.round(x.km).toLocaleString('en-GB')+' km':'mileage not given')+' &middot; '+esc(x.loc||CCN[x.cc]||x.cc)+'</div>'+
       '<div class="rs">'+esc(x.src)+(x.seen?' &middot; seen '+esc(x.seen):'')+(x.u?' &middot; <a href="'+esc(x.u)+'" target="_blank" rel="noopener">Open advert&nbsp;&#8599;</a>':'')+'</div>'+
-      '<div class="rs">'+m+'</div>'+detHTML(x)+'<div>'+tags.join('')+'</div>'+noteHTML(x)+
+      '<div class="rs">'+m+'</div>'+(ph?'<div class="rs'+(ph.c==='ok'||ph.c==='unclear'?'':' warn')+'">&#128247; Photo check'+(ph.c==='ok'?' (matches)':ph.c==='unclear'?' (not conclusive)':'')+': '+esc(ph.n||'')+(ph.a?' &middot; auction banner on the photo':'')+'</div>':'')+detHTML(x)+'<div>'+tags.join('')+'</div>'+noteHTML(x)+
       (gp?'<div class="gap-why">Possible reasons for the price gap:<ul>'+(gp.why||[]).map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul></div>':'')+'</div></div></td>'+
       '<td class="rv-td">'+cmpHTML(x,s,cost)+'</td>'+
       '<td class="num">'+(d!=null?'<span class="'+(d>=0?'radar-pos':'radar-neg')+'">'+Math.abs(Math.round(d*100))+'% '+(d>=0?'below':'above')+'</span><div class="rs">'+eur(s.fair)+' '+(s.ca?'Classic-Analytics':'Carnomics')+', cond. '+s.cond+'</div>':'&ndash;')+'</td>'+
@@ -18757,6 +18772,9 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
       if(!j||!j.listings||!j.listings.length) return;
       RADAR_DATA.listings=j.listings; RADAR_DATA.updated=j.updated||RADAR_DATA.updated; RADAR_DATA.source=j.source||RADAR_DATA.source;
       prepListings(); ASK=buildAsk(); buildBoxes(); render();
+    }).catch(function(){});
+    fetch('radar/photos.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(j){ PH=j; ASK=buildAsk(); render(); }
     }).catch(function(){});
     fetch('market.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
       if(j&&j.models){ MARKET_DATA=j; renderMarket(); render(); }

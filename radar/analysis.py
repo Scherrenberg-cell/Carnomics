@@ -30,7 +30,10 @@ VERIFY_DEV = 0.25     # Carnomics vs Classic-Analytics difference from which a m
 AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b|catawiki|bonhams|'
                      r'\bartcurial|\bdorotheum|\bcoys\b|\bsilverstone auctions|\broute ?66\b', re.I)
 
+PHOTOS = {}           # radar/photos.json: photo check per advert URL (see photos.py)
+
 def is_auction(x):
+    if (PHOTOS.get(x.get('u')) or {}).get('a'): return True     # auction branding on the photo
     return bool(AUCTION.search(' '.join(str(x.get(k) or '') for k in ('t', 'sn', 'loc'))))
 
 def mf(m, km):
@@ -86,6 +89,9 @@ def gap_reasons(x, m, dev):
     kws = [k for k in SPECIAL if re.search(r'\b' + k + r'\b', nt) and not re.search(r'\b' + k + r'\b', nmd)]
     if kws and dev >= GAP_HI:
         r.append(f"the title mentions \u201c{kws[0]}\u201d: a special, faster or modified version is worth more")
+    ph = PHOTOS.get(x.get('u')) or {}
+    if ph.get('c') == 'special':
+        r.append('photo check: ' + ph.get('n', 'special or modified version'))
     if x.get('cf') == 'medium':
         r.append('the model match is uncertain')
     if x.get('km') is None:
@@ -106,6 +112,9 @@ def gap_reasons(x, m, dev):
     return r
 
 def main():
+    global PHOTOS
+    try: PHOTOS = json.load(open(os.path.join(HERE, 'photos.json')))
+    except Exception: PHOTOS = {}
     T = json.load(open(os.path.join(HERE, 'table.json')))
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
@@ -114,6 +123,8 @@ def main():
     for x in H:
         if is_auction(x):
             n_auc += 1; continue
+        if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model':
+            continue                                    # photo shows a different model: match is wrong, leave out
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
         f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
         if f3: x = dict(x, _v=f3)
@@ -182,6 +193,7 @@ def main():
     ver = {}
     for x in H:
         kca, kcn = x.get('kca'), x.get('kcn')
+        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model': continue
         if not kca or not kcn or x.get('cfca') == 'low' or x.get('cfcn') == 'low': continue
         a, c = tab.get(kca), tab.get(kcn)
         if not a or not c: continue
@@ -225,7 +237,7 @@ def main():
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
-          f"auctions left out {n_auc}, asking/value at cond. {COND} {res['ratio_all']} "
+          f"auctions left out {n_auc}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at cond. {COND} {res['ratio_all']} "
           f"(Classic-Analytics {res['ratio_ca']}, Carnomics {res['ratio_cn']}, all values {res['ratio_raw']})")
 
 if __name__ == '__main__':
