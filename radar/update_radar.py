@@ -25,9 +25,11 @@ EU_CC = {'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','
          'NL','PL','PT','RO','SK','SI','ES','SE','EU'}
 # AutoScout24 adds 'similar cars' under each alert. Keep those only when they fit the radar's
 # selection (wide bounds; the app's own filters narrow further).
-SUGGEST_MIN_YEAR, SUGGEST_MAX_YEAR = 1980, 2000
-SUGGEST_MIN_PRICE, SUGGEST_MAX_PRICE = 10000, 100000
-SUGGEST_MAX_KM = 150000
+# Same bounds as the saved searches (27 Dec 2026): wide enough that the market analysis is not biased
+# by cut-off prices or mileages; no mileage limit (the values correct for mileage).
+SUGGEST_MIN_YEAR, SUGGEST_MAX_YEAR = 1975, 2003
+SUGGEST_MIN_PRICE, SUGGEST_MAX_PRICE = 5000, 200000
+SUGGEST_MAX_KM = 10**9
 
 def key_of(x):
     k = (x.get('img') or x.get('u') or x.get('t') or '').split('?')[0]
