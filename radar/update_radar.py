@@ -81,7 +81,9 @@ def main(mail_dir):
                                      SUGGEST_MIN_PRICE <= l['price'] <= SUGGEST_MAX_PRICE and
                                      (l['km'] is None or l['km'] <= SUGGEST_MAX_KM)):
                 continue
-            cc = (l.get('loc') or '')[:2] or ('DE' if l['site'] == 'mobile.de' else 'EU')
+            # mobile.de alerts give no location; since 27 Dec 2026 they search all of Europe, so an unknown
+            # location is costed as elsewhere in the EU (listings seen before keep their stored country)
+            cc = (l.get('loc') or '')[:2] or 'EU'
             if cc not in EU_CC: continue              # radar is EU-only
             day = l['date'][:10]
             rec = {'u': l['url'], 'img': l['img'], 't': re.sub(r'\s+', ' ', l['title']).strip()}
