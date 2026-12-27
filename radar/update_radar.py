@@ -20,7 +20,7 @@ T = json.load(open('table.json'))
 makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
 
 MAX_AGE_DAYS = 45
-SRC = {'autoscout24': 'AutoScout24', 'mobile.de': 'mobile.de', 'classicdriver': 'Classic Driver'}
+SRC = {'autoscout24': 'AutoScout24', 'mobile.de': 'mobile.de', 'classicdriver': 'Classic Driver', 'classictrader': 'Classic Trader'}
 EU_CC = {'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT',
          'NL','PL','PT','RO','SK','SI','ES','SE','EU'}
 # AutoScout24 adds 'similar cars' under each alert. Keep those only when they fit the radar's

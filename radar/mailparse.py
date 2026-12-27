@@ -62,9 +62,44 @@ def parse_classicdriver(m):
                     'similar':False,'loc':yc.group(2),'seller':None,'pricedrop':False,'range':len(nums)>1,'extra':extras(' | '.join(T))})
     return out
 
+def parse_classictrader(m):
+    """Classic Trader saved-search mails: each car appears twice (640 and 960 px image); the 960 block has the full title and '(year)'."""
+    ev=events(m.get('htmlBody') or ''); segs=[]; cur=None
+    for e in ev:
+        if e[0]=='img' and 'vehicle_ad_standard_image' in e[1]:
+            cur={'img':e[1],'href':e[2],'txt':[]}; segs.append(cur)
+        elif e[0]=='txt' and cur is not None:
+            if e[1].startswith(('Verander en beheer','Zoekopdrachten beheren','Change and manage','Suchaufträge')): cur=None; continue
+            cur['txt'].append(e[1])
+    best={}
+    for sg in segs:
+        iid=re.search(r'vehicle_ad_standard_image_([0-9a-f]+)',sg['img']).group(1)
+        T=sg['txt']; yi=next((i for i,t in enumerate(T) if re.fullmatch(r'\(((?:19|20)\d\d)\)',t)),None)
+        if yi is None and iid in best: continue
+        if iid not in best or yi is not None:
+            small=best.get(iid,{}).get('small') or (sg['img'] if '/640_480/' in sg['img'] else None)
+            best[iid]=dict(sg,yi=yi,small=small or sg['img'])
+    out=[]
+    for iid,sg in best.items():
+        T=sg['txt']; yi=sg['yi']
+        if yi is None: continue
+        title=' '.join(T[:yi]).strip(); year=int(T[yi][1:5])
+        try: pi=T.index('EUR'); price=int(T[pi+1].replace('.','').replace(',','').replace(' ',''))
+        except Exception: continue
+        rest=T[yi+1:pi]; joined=' | '.join(T)
+        km=next((int(x.group(1).replace('.','')) for x in (re.fullmatch(r'([\d\.]+)\s*km',t) for t in rest) if x),None)
+        kw=next((int(x.group(1)) for x in (re.fullmatch(r'(\d+)/\d+\s*kW/(?:PK|PS|HP|CV|ch)',t) for t in rest) if x),None)
+        sl=' '.join(T[pi+2:pi+3]).lower()
+        seller='dealer' if re.search(r'handel|dealer|händler|professionnel',sl) else 'private' if re.search(r'particul|privat|private',sl) else None
+        out.append({'site':'classictrader','msg':m['id'],'date':m['date'],'title':title,'price':price,'reg_m':None,'year':year,
+                    'km':km,'kw':kw,'img':sg['small'],'url':sg['href'],'similar':False,'loc':None,'seller':seller,
+                    'pricedrop':False,'range':False,'extra':extras(joined)})
+    return out
+
 def parse(path):
     m=json.load(open(path)); h=m.get('htmlBody') or ''
     if 'classicdriver' in m.get('sender',''): return parse_classicdriver(m)
+    if 'classic-trader' in m.get('sender',''): return parse_classictrader(m)
     site='autoscout24' if 'autoscout24' in m['sender'] else 'mobile.de' if 'mobile.de' in m['sender'] else m['sender']
     ev=events(h); out=[]; similar=False; cur=None
     if any(e[0]=='txt' and e[1]=='AD - START' for e in ev):
