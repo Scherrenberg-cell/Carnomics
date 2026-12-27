@@ -3,20 +3,35 @@
 Reads radar/history.json (every listing ever seen) and radar/table.json (Carnomics models) and
 writes market.json in the repository root:
   models      per matched Carnomics model: number of adverts, asking-price median and spread,
-              median mileage, and asking price relative to the Carnomics value at condition 3
+              median mileage, and asking price relative to the value at condition 2.5 (COND)
   sources     per source: number of adverts and median asking/value ratio
   candidates  car types that are not in the Carnomics database yet, grouped by make and model,
               with a rough value estimate (median asking price / typical asking-to-value ratio)
   gaps        adverts whose asking price is far from the Carnomics value (2x the typical ratio or more, or half or
               less), with possible reasons read from the advert, so they can be checked
-  review      Carnomics-database models (never Classic-Analytics ones) whose adverts suggest the
-              base value may be off; listed for review only, nothing is changed automatically
+  review      Carnomics-database models (never Classic-Analytics ones) whose adverts ask far more or less
+              than the Classic-Analytics reference ratio; listed for review only, nothing is changed
+  verify      Carnomics-database models compared with the Classic-Analytics value of the SAME adverts
+              (where both databases have a confident match); a large difference suggests the Carnomics
+              base value needs checking
 Asking prices are not sale prices: treat all of this as market indication.
+Auction adverts (e.g. Route 66 Auctions) show a starting bid or estimate, not an asking price: they are
+left out of every ratio, the models, the gaps and the review.
+The reference ratio uses only adverts whose value is REF_MIN or more: the saved searches start at
+EUR 10,000, so for cheaper models only the dearest examples are seen and their ratio is biased upwards.
 """
 import json, os, re, statistics as st, datetime, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 KM = [10000, 30000, 50000, 70000, 100000, 130000, 170000]
 MIN_MODEL, MIN_CAND, MIN_REVIEW = 2, 2, 3
+COND = '2.5'          # condition used for every ratio (adverts are mostly better than average cars)
+REF_MIN = 15000       # value from which an advert counts for the reference ratio (see docstring)
+VERIFY_DEV = 0.25     # Carnomics vs Classic-Analytics difference from which a model is listed under verify
+AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b|catawiki|bonhams|'
+                     r'\bartcurial|\bdorotheum|\bcoys\b|\bsilverstone auctions|\broute ?66\b', re.I)
+
+def is_auction(x):
+    return bool(AUCTION.search(' '.join(str(x.get(k) or '') for k in ('t', 'sn', 'loc'))))
 
 def mf(m, km):
     if km is None: return 1.0
@@ -79,6 +94,9 @@ def gap_reasons(x, m, dev):
         r.append(f"very low mileage ({x['km']:,} km): collectors pay a premium")
     if x.get('rg'):
         r.append('the advert gives a price range; the midpoint is used')
+    if GAP_HI <= dev < 3.5 and x.get('_v', REF_MIN) < REF_MIN:
+        r.append('the value is low compared with the \u20ac10,000 lower limit of the saved searches: cheaper examples '
+                 'of this model are not seen, so the adverts seen are the upper end of the market')
     if x.get('src') == 'Classic Driver' and dev >= GAP_HI:
         r.append('Classic Driver is a premium dealer platform: cars there are often in top condition (1\u20132) and priced accordingly')
     if dev <= GAP_LO:
@@ -92,19 +110,27 @@ def main():
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
     H = json.load(open(os.path.join(HERE, 'history.json')))['listings']
-    rows = []
+    rows, n_auc = [], 0
     for x in H:
+        if is_auction(x):
+            n_auc += 1; continue
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
-        f3 = m['b'] * m['cf']['3'] * mf(m, x.get('km')) if m else None
+        f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
+        if f3: x = dict(x, _v=f3)
         rows.append((x, m, f3))
     allq = [x['p'] / f3 for x, m, f3 in rows if f3]
-    gq = st.median(allq) if allq else None
+    refq = [x['p'] / f3 for x, m, f3 in rows if f3 and f3 >= REF_MIN]
+    caq = [x['p'] / f3 for x, m, f3 in rows if f3 and f3 >= REF_MIN and m['ca']]
+    cnq = [x['p'] / f3 for x, m, f3 in rows if f3 and f3 >= REF_MIN and not m['ca']]
+    gq = st.median(refq) if len(refq) >= 10 else (st.median(allq) if allq else None)
+    gca = st.median(caq) if len(caq) >= 10 else gq
     models = {}
     for x, m, f3 in rows:
         if not m: continue
         g = models.setdefault(x['k'], {'mk': m['mk'], 'md': m['md'], 'y': m['y'], 'ca': m['ca'], 'b': m['b'],
-                                       'p': [], 'km': [], 'q': [], 'src': {}, 'yrs': []})
+                                       'p': [], 'km': [], 'q': [], 'qr': [], 'src': {}, 'yrs': []})
         g['p'].append(x['p']); g['q'].append(x['p'] / f3); g['yrs'].append(x.get('y'))
+        if f3 >= REF_MIN: g['qr'].append(x['p'] / f3)
         if x.get('km') is not None: g['km'].append(x['km'])
         g['src'][x['src']] = g['src'].get(x['src'], 0) + 1
     out_models, review = [], []
@@ -117,11 +143,12 @@ def main():
                'ratio': round(st.median(g['q']), 2), 'src': g['src'],
                'yr': [min(v for v in g['yrs'] if v), max(v for v in g['yrs'] if v)] if any(g['yrs']) else None}
         out_models.append(rec)
-        # review: Carnomics-db rows only, enough adverts, asking/value far from the market-wide norm
-        if not g['ca'] and n >= MIN_REVIEW and gq:
-            dev = rec['ratio'] / gq
-            if dev > 1.5 or dev < 0.67:
-                review.append({'k': k, 'mk': g['mk'], 'md': g['md'], 'y': g['y'], 'n': n, 'base': g['b'],
+        # review: Carnomics-db rows only, enough adverts above REF_MIN, asking/value far from the
+        # Classic-Analytics reference ratio (so the check does not lean on Carnomics values themselves)
+        if not g['ca'] and len(g['qr']) >= MIN_REVIEW and gca:
+            dev = st.median(g['qr']) / gca
+            if dev > 1.3 or dev < 0.77:
+                review.append({'k': k, 'mk': g['mk'], 'md': g['md'], 'y': g['y'], 'n': len(g['qr']), 'base': g['b'],
                                'implied_base': round(g['b'] * dev / 100) * 100, 'dev': round(dev, 2)})
     out_models.sort(key=lambda r: (-r['n'], r['mk'], r['md']))
     cands = {}
@@ -148,9 +175,38 @@ def main():
         dev = x['p'] / f3 / gq
         if dev >= GAP_HI or dev <= GAP_LO:
             gaps.append({'t': x.get('t'), 'u': x.get('u'), 'src': x['src'], 'p': x['p'], 'y': x.get('y'),
-                         'mk': m['mk'], 'md': m['md'], 'my': m['y'], 'val3': round(f3), 'ratio': round(x['p'] / f3, 2),
+                         'mk': m['mk'], 'md': m['md'], 'my': m['y'], 'val25': round(f3), 'ratio': round(x['p'] / f3, 2),
                          'dev': round(dev, 1), 'why': gap_reasons(x, m, dev)})
     gaps.sort(key=lambda g: -g['dev'])
+    # verify: same advert valued by both databases (confident matches only)
+    ver = {}
+    for x in H:
+        kca, kcn = x.get('kca'), x.get('kcn')
+        if not kca or not kcn or x.get('cfca') == 'low' or x.get('cfcn') == 'low': continue
+        a, c = tab.get(kca), tab.get(kcn)
+        if not a or not c: continue
+        va = a['b'] * a['cf'][COND] * mf(a, x.get('km')); vc = c['b'] * c['cf'][COND] * mf(c, x.get('km'))
+        if va <= 0 or vc <= 0: continue
+        g = ver.setdefault(kcn, {'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'base': c['b'], 'r': [], 'ca': {}, 'ex': []})
+        g['r'].append(vc / va); g['ca'][a['md'] + ' (' + a['y'] + ')'] = g['ca'].get(a['md'] + ' (' + a['y'] + ')', 0) + 1
+        if len(g['ex']) < 2: g['ex'].append({'t': x.get('t'), 'u': x.get('u'), 'vca': round(va), 'vcn': round(vc)})
+    def yrs(y):
+        v = [int(t) for t in re.findall(r'(?:19|20)\d\d', y)]; return (min(v), max(v)) if v else None
+    def same_model(cn_md, cn_y, ca_key):
+        ca_md, ca_y = ca_key.rsplit(' (', 1); ca_y = ca_y.rstrip(')')
+        a = norm(ca_md).split(); c = norm(cn_md).replace(' ', '')
+        ya, yc = yrs(ca_y), yrs(cn_y)
+        overlap = bool(ya and yc and ya[0] <= yc[1] and yc[0] <= ya[1])
+        return bool(a) and overlap and all(t in c for t in a)   # every word of the CA name occurs in the Carnomics name
+    verify = []
+    for k, g in ver.items():
+        r = st.median(g['r'])
+        if abs(r - 1) >= VERIFY_DEV:
+            verify.append({'k': k, 'mk': g['mk'], 'md': g['md'], 'y': g['y'], 'base': g['base'], 'n': len(g['r']),
+                           'ratio': round(r, 2), 'implied_base': round(g['base'] / r / 100) * 100,
+                           'ca_model': max(g['ca'], key=g['ca'].get), 'ex': g['ex']})
+            verify[-1]['same'] = same_model(g['md'], g['y'], verify[-1]['ca_model'])
+    verify.sort(key=lambda v: (not v['same'], -abs(v['ratio'] - 1)))
     srcs = {}
     for x, m, f3 in rows:
         s = srcs.setdefault(x['src'], {'n': 0, 'q': []}); s['n'] += 1
@@ -161,11 +217,16 @@ def main():
         out_s[k] = {'n': v['n'], 'ratio': ratio, 'gaps': sum(1 for g in gaps if g['src'] == k),
                     'flag': bool(ratio and gq and (ratio / gq > 1.3 or ratio / gq < 0.77))}
     res = {'updated': datetime.date.today().strftime('%d %b %Y'), 'adverts': len(H),
-           'matched': sum(1 for r in rows if r[1]), 'ratio_all': round(gq, 2) if gq else None,
-           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review}
+           'matched': sum(1 for r in rows if r[1]), 'ratio_all': round(gq, 2) if gq else None, 'cond': COND,
+           'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc,
+           'ratio_raw': round(st.median(allq), 2) if allq else None,
+           'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
+           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify}
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
-          f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, asking/value {res['ratio_all']}")
+          f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
+          f"auctions left out {n_auc}, asking/value at cond. {COND} {res['ratio_all']} "
+          f"(Classic-Analytics {res['ratio_ca']}, Carnomics {res['ratio_cn']}, all values {res['ratio_raw']})")
 
 if __name__ == '__main__':
     main()
