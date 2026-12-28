@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v306 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v307 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2109,8 +2109,17 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
             <option value="Drenthe">Drenthe (92.0)</option>
             <option value="Friesland">Friesland (92.1)</option>
             <option value="Groningen">Groningen (95.7)</option>
-            <option value="Zuid-Holland">Zuid-Holland (101.5)</option>
+            <option value="Zuid-Holland">Zuid-Holland (106.3 in 2027)</option>
             <option value="Gelderland">Gelderland (103.6)</option>
+          </select>
+        </div>
+          <div class="field" id="beRegimeField" style="display:none;">
+          <!-- Stap 508: keuze tussen het oude en het nieuwe Vlaamse stelsel van de jaarlijkse verkeersbelasting -->
+          <label for="beRegimeSel">Flemish road tax</label>
+          <div class="cond-hint">from 2027 every registration (also used cars and imports) uses the new formula</div>
+          <select id="beRegimeSel">
+            <option value="new" selected>New 2027 calculation</option>
+            <option value="old">Old calculation (car already in your name before 2027)</option>
           </select>
         </div>
           <div class="field" id="countrySalesField" style="display:none;">
@@ -4966,6 +4975,60 @@ window.maintPartsOnly = maintPartsOnly;
 const KM_PER_YEAR_ASSUMPTION = 15000;
 const FUEL_PRICE_EUR_PER_LITER = 1.75;
 const BE_BIV_MIN_2026 = 58.16, BE_BIV_MAX_2026 = 14539.31;
+/* ══ Stap 508 (28 dec 2026): fiscaliteit 2027 ═══════════════════════════════
+   Alle landen gecontroleerd op wijzigingen per 1 januari 2027. De app rekent
+   voor aankopen en invoer vanaf 2027, dus geldt het belastingjaar 2027 (of later). */
+var CARNOMICS_TAX_YEAR = Math.max(2027, new Date().getFullYear());
+window.CARNOMICS_TAX_YEAR = CARNOMICS_TAX_YEAR;
+
+/* Vlaanderen: nieuwe jaarlijkse verkeersbelasting vanaf aanslagjaar 2027.
+   Bron: programmadecreet 2027, Vlaams Parlement stuk 1046 (2026-2027) nr. 28
+   (tekst aangenomen door de plenaire vergadering, 17 december 2026), art. 4-10,
+   met de memorie van toelichting (VR 2026 1007 DOC.0786-3), waarvan de drie
+   rekenvoorbeelden exact worden gereproduceerd (Fiat 500 95,68; Lamborghini
+   Aventador SVJ 9.536,12; Ford Mondeo diesel 503,65 -- telkens zonder opdeciem).
+     belasting = basisbedrag(MTM) x vergroeningsfactor(CO2) + cc-correctie + NOx-correctie
+     plus 10% opdeciem (gemeenten); minimum 27 euro; geïndexeerd vanaf 1 juli 2028.
+   Verplicht voor elke inschrijving na 31 december 2026 -- ook een tweedehands
+   auto die op naam van een nieuwe eigenaar wordt ingeschreven, en dus ook voor
+   import. Auto's die al vóór 2027 op naam stonden blijven in het oude stelsel,
+   tenzij de eigenaar (definitief) kiest voor het nieuwe.
+   Oldtimers (meer dan 30 jaar, O-plaat): forfait 67,01 euro, met opdeciem 73,71.
+   De BIV wijzigt niet. */
+var VL2027_BASIS = [[1300,27],[1400,33],[1500,40],[1600,41],[1700,43],[1800,52],[1900,66],[2000,82],
+                    [2100,94],[2200,108],[2300,115],[2500,137],[2600,156],[3100,159],[Infinity,217]];
+var VL2027_GROEN_NA2020  = [[25,1.00],[50,1.04],[175,1.84],[200,2.87],[225,3.61],[250,5.60],[275,10.68],
+                            [350,15.66],[375,18.15],[400,19.56],[Infinity,26.98]];
+var VL2027_GROEN_TOT2020 = [[25,1.31],[50,1.32],[75,2.04],[115,2.37],[140,2.54],[145,2.98],[150,3.13],
+                            [175,3.51],[200,4.48],[225,5.76],[250,7.86],[275,10.35],[300,13.38],[Infinity,23.52]];
+var VL2027_CC = [[2400,0],[2600,500],[2800,750],[3000,1000],[3250,1500],[3500,2000],[3750,2500],[4000,3000],
+                 [4250,3500],[4500,4000],[4750,4500],[5000,5000],[6000,6000],[Infinity,7000]];
+var VL2027_OLDTIMER = 67.01, VL_OPDECIEM = 1.10, VL2027_MINIMUM = 27;
+function vlBand(tab, x){ for(var i=0;i<tab.length;i++){ if(x <= tab[i][0]) return tab[i][1]; } return tab[tab.length-1][1]; }
+/* De MTM (maximaal toegelaten massa) staat niet in de database; geschat als
+   leeggewicht + 450 kg (vijf inzittenden en bagage). Uitdrukkelijk een schatting. */
+function vlMtmEstimate(massKg){ return (massKg && massKg > 0) ? Math.round(massKg + 450) : 1600; }
+function flanders2027AnnualTax(massKg, co2, firstRegYear, euroNorm, isDiesel, cc){
+  var mtm = vlMtmEstimate(massKg);
+  var g = Math.round(co2);
+  var factor = vlBand((firstRegYear !== null && firstRegYear >= 2021) ? VL2027_GROEN_NA2020 : VL2027_GROEN_TOT2020, g);
+  var ccCorr = vlBand(VL2027_CC, Number(cc) || 0);
+  var nox = 0;
+  if(isDiesel){ nox = euroNorm >= 6 ? 0 : euroNorm === 5 ? 100 : euroNorm === 4 ? 150 : 200; }
+  var tax = Math.max(VL2027_MINIMUM, vlBand(VL2027_BASIS, mtm) * factor + ccCorr + nox);
+  return Math.round(tax * VL_OPDECIEM * 100) / 100;
+}
+window.flanders2027AnnualTax = flanders2027AnnualTax;
+/* Keuze van het stelsel in Vlaanderen: 'new' (standaard, verplicht bij inschrijving vanaf 2027)
+   of 'old' (alleen voor een auto die al vóór 2027 op uw naam stond). */
+window.beFlandersRegime = window.beFlandersRegime || 'new';
+
+/* Belgisch wegenvignet vanaf 1 mei 2027, alle gewesten (samenwerkingsakkoord van 10 juli 2026):
+   100 euro per jaar voor Euro 4 en nieuwer, 125 euro voor Euro 0-3 -- oldtimers inbegrepen; een
+   vrijstelling voor O-platen is besproken maar niet beslist. Nog niet definitief: de Europese
+   Commissie moet het akkoord nog toetsen. Telt mee als jaarlijkse kost. */
+function beVignette2027(euroNorm){ return (euroNorm >= 4) ? 100 : 125; }
+window.beVignette2027 = beVignette2027;
 /* Annual "groene verkeersbelasting" ALSO has a separate euronorm/fuel PERCENTAGE
    adjustment (vlaanderen.be), on top of -- not instead of -- the existing CO2
    percentage. This is new: the app previously only had the CO2 adjustment.  */
@@ -5697,7 +5760,9 @@ function countryTax(row,country,baseValue,ageOverride){
        zodat beide niet uiteen kunnen lopen. Jaarlijks forfait 107,18 euro,
        geldig 01/07/2026 - 30/06/2027 (AutoGids). */
     if(age0 !== null && age0 >= 30){
-      onetime = BE_BIV_MIN_2026; annual = 107.18;
+      /* Stap 508: vanaf aanslagjaar 2027 forfait 67,01 + 10% opdeciem = 73,71 (O-plaat, meer dan 30 jaar),
+         in beide stelsels; de BIV blijft het minimum van 58,16. */
+      onetime = BE_BIV_MIN_2026; annual = (CARNOMICS_TAX_YEAR >= 2027) ? Math.round(VL2027_OLDTIMER * VL_OPDECIEM * 100)/100 : 107.18;
         /* ══ Stap 436 (1 okt 2026): dit bedrag is OMSTREDEN ══════════════════
            ⚠ Niet gewijzigd, maar wel gemarkeerd. Vijf bronnen geven vijf
            getallen voor hetzelfde forfait:
@@ -5750,13 +5815,34 @@ function countryTax(row,country,baseValue,ageOverride){
       const euroPct = flandersAnnualEuroPct(beEuro, isDieselBE);
       annualBase = Math.round(annualBase * (1 + co2Correction + euroPct) * 100)/100;
       annual = annualBase;
+      /* Stap 508: nieuw stelsel 2027 (standaard; verplicht voor elke inschrijving vanaf 2027,
+         ook tweedehands en import). Het oude stelsel hierboven geldt alleen nog als de
+         gebruiker aangeeft dat de auto al vóór 2027 op zijn naam stond. */
+      if(CARNOMICS_TAX_YEAR >= 2027 && window.beFlandersRegime !== 'old'){
+        annual = flanders2027AnnualTax(row[F.mass], co2v, firstRegYearBE, beEuro, isDieselBE, row[F.displacement]);
+      }
+    }
+    if(CARNOMICS_TAX_YEAR >= 2027){
+      annual = Math.round((annual + beVignette2027(belgianEuroNormFromYear(row[F.years], regYearActual))) * 100)/100;
     }
   }
   else if(country==="Belgium (Wallonia)"){
-    if(age0 !== null && age0 >= 30){ annual = 45.78; }
+    /* Stap 508: Waalse begroting 2027 (12 okt 2026), vanaf 1 april 2027: oldtimers (O-plaat)
+       vrijgesteld van de jaarlijkse taks; overige auto's krijgen een vaste korting van 75 euro
+       (751-1.950 cm3), 60 euro (1.951-3.050 cm3) of 40 euro (boven 3.050 cm3). Decreet nog
+       niet gepubliceerd. Daarbovenop het wegenvignet (vanaf 1 mei 2027). */
+    if(age0 !== null && age0 >= 30){ annual = (CARNOMICS_TAX_YEAR >= 2027) ? 0 : 45.78; }
     else {
       const fiscalHPann = belgianFiscalHP(row[F.displacement], row[F.powerKW], row[F.fuel]);
       annual = belgianAnnualRoadTaxEstimate(fiscalHPann, 'Wallonia');
+      if(CARNOMICS_TAX_YEAR >= 2027){
+        const ccWA = Number(row[F.displacement]) || 0;
+        const kortingWA = ccWA > 3050 ? 40 : ccWA > 1950 ? 60 : ccWA > 750 ? 75 : 0;
+        annual = Math.max(0, Math.round((annual - kortingWA) * 100)/100);
+      }
+    }
+    if(CARNOMICS_TAX_YEAR >= 2027){
+      annual = Math.round((annual + beVignette2027(belgianEuroNormFromYear(row[F.years], regYearActual))) * 100)/100;
     }
     /* Stap 218: oldtimer-BIV is forfaitair 61,50; de TMC-formule liep hier
        eerder ook voor 30-plussers door, met CO2- en massafactoren. */
@@ -5810,10 +5896,18 @@ function countryTax(row,country,baseValue,ageOverride){
     }
     /* Stap 211: Brussel hanteert 42,45 euro en een grens van MEER DAN 29 jaar,
        niet het Waalse forfait van 45,78 met dertig jaar. */
-    if(age0 !== null && age0 >= 29){ annual = 42.45; }
+    /* Stap 508: Brusselse begroting 2027 (5 okt 2026), naar verwachting vanaf 1 juli 2027:
+       oldtimers (O-plaat) en auto's tot en met 5 fiscale pk vrijgesteld van de jaarlijkse taks.
+       De aangekondigde verlaging voor de rest van het wagenpark heeft nog geen bedragen; die
+       auto's houden het huidige tarief. Daarbovenop het wegenvignet (vanaf 1 mei 2027). */
+    if(age0 !== null && age0 >= 29){ annual = (CARNOMICS_TAX_YEAR >= 2027) ? 0 : 42.45; }
     else {
       const fiscalHPann2 = belgianFiscalHP(row[F.displacement], row[F.powerKW], row[F.fuel]);
       annual = belgianAnnualRoadTaxEstimate(fiscalHPann2, 'Brussels');
+      if(CARNOMICS_TAX_YEAR >= 2027 && fiscalHPann2 <= 5) annual = 0;
+    }
+    if(CARNOMICS_TAX_YEAR >= 2027){
+      annual = Math.round((annual + beVignette2027(belgianEuroNormFromYear(row[F.years], regYearActual))) * 100)/100;
     }
   }
   else if(country==="Belgium"){ annual=row[F.beAnnual]; onetime=row[F.beBIV]; }
@@ -5845,7 +5939,10 @@ function countryTax(row,country,baseValue,ageOverride){
       } else if(fuelStr.indexOf('lpg') >= 0){
         rijksdeelQ += 98.71/4 + 18.22/4 * Math.max(0, steps);
       }
-      const opcentenQ = hoofdsom1995 * opcPct / 4;
+      /* Stap 508: rijksdeel 2027 +2,6% (jaarlijkse indexatie); Zuid-Holland verhoogt de opcenten naar 106,3. */
+      if(CARNOMICS_TAX_YEAR >= 2027) rijksdeelQ *= 1.026;
+      const opcPct27 = (CARNOMICS_TAX_YEAR >= 2027 && nlProvince === 'Zuid-Holland') ? 1.063 : opcPct;
+      const opcentenQ = hoofdsom1995 * opcPct27 / 4;
       annualMRBFull = Math.round((rijksdeelQ + opcentenQ) * 4);
     } else {
       annualMRBFull = row[F.nlAnnual];
@@ -5865,11 +5962,14 @@ function countryTax(row,country,baseValue,ageOverride){
        jaar mis, op precies het cijfer waar deze app om draait.
 
        Als tabel genoteerd zodat een volgende wijziging één regel is. */
+    /* Stap 508: vervroegd naar 1 januari 2027 door de Fiscale verzamelwet 2027
+       (Stb. 2026, 376; Tweede Kamer 6 okt, Eerste Kamer 27 okt 2026): vrijstelling
+       voor een DET vóór 1 januari 1988, het kwarttarief vervalt per die datum. */
     var NL_MRB_REGELS = [
-      { vanaf: 2028, soort: 'pre1988' },
+      { vanaf: 2027, soort: 'pre1988' },
       { vanaf: 0,    soort: 'rollend40' }
     ];
-    var nlNu = (typeof PEILJAAR === 'number') ? PEILJAAR : new Date().getFullYear();
+    var nlNu = (typeof PEILJAAR === 'number') ? PEILJAAR : CARNOMICS_TAX_YEAR;
     var nlRegel = null;
     for(var nri=0; nri<NL_MRB_REGELS.length; nri++){
       if(nlNu >= NL_MRB_REGELS[nri].vanaf){ nlRegel = NL_MRB_REGELS[nri]; break; }
@@ -5880,7 +5980,7 @@ function countryTax(row,country,baseValue,ageOverride){
       : (age0 !== null && age0 >= 40);
     /* het jaar waarin DEZE auto de vrijstelling verliest -- voor de melding */
     var nlVerliestIn = (nlRegel.soort !== 'pre1988' && !isPre1988Build
-                        && age0 !== null && age0 >= 40) ? 2028 : null;
+                        && age0 !== null && age0 >= 40) ? 2027 : null;
     if(nlVrij){
       annual = 0;
     } else if(isPre1988Build && fuelStr.indexOf('petrol')>=0){
@@ -5973,8 +6073,9 @@ function countryTax(row,country,baseValue,ageOverride){
     if(firstRegYear !== null && firstRegYear >= 2020){
       const AT_KW_AFTREK  = {2020:65, 2021:64, 2022:63, 2023:62, 2024:61, 2025:60};
       const AT_CO2_AFTREK = {2020:115, 2021:112, 2022:109, 2023:106, 2024:103, 2025:100};
-      const kwAftrek  = (firstRegYear >= 2026) ? 59 : (AT_KW_AFTREK[firstRegYear]  || 65);
-      const co2Aftrek = (firstRegYear >= 2026) ? 97 : (AT_CO2_AFTREK[firstRegYear] || 115);
+      /* Stap 508: eerste inschrijving vanaf 2027: 58 kW / 94 g (ARBÖ, 15 dec 2026). */
+      const kwAftrek  = (firstRegYear >= 2027) ? 58 : (firstRegYear >= 2026) ? 59 : (AT_KW_AFTREK[firstRegYear]  || 65);
+      const co2Aftrek = (firstRegYear >= 2027) ? 94 : (firstRegYear >= 2026) ? 97 : (AT_CO2_AFTREK[firstRegYear] || 115);
       const co2AT = (row[F.co2] && row[F.co2]!=='N/A') ? row[F.co2] : estimateCO2FromDisplacement(row[F.displacement], row[F.fuel]);
       monthly = Math.max(5, kW - kwAftrek) * 0.72 + Math.max(5, co2AT - co2Aftrek) * 0.72;
     } else {
@@ -9751,8 +9852,19 @@ var FR_MALUS_ANCHORS_2026 = [
   [155, 14_431],[160, 19_310],[165, 25_101],[170, 31_876],[175, 39_675],
   [180, 48_487],[185, 58_312],[190, 69_150],[192, 80_000]
 ];
+/* Stap 508: malus écologique 2027 (loi de finances 2026, deuxième étape): drempel 103 g/km
+   (50 euro), plafond 90.000 euro vanaf 190 g/km. Volledige tabel 103-189 g/km volgens L'argus
+   (16 dec 2026) en calculmalus.fr, onderling identiek. De malus au poids (vanaf 1.500 kg) en de
+   décote voor ingevoerde gebruikte auto's blijven zoals ze waren. */
+var FR_MALUS_2027_FROM = 103;
+var FR_MALUS_2027 = [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6126, 6637, 7248, 7959, 8770, 9681, 10692, 11803, 13014, 14325, 15736, 17247, 18858, 20569, 22380, 24291, 26302, 28413, 30624, 32935, 35346, 37857, 40468, 43179, 45990, 48901, 51912, 55023, 58134, 61245, 64356, 67467, 70578, 73689, 76800, 79911, 83022, 86133, 89244];
 function frMalusCO2Amount(co2){
   var g = Math.round(co2);
+  if(CARNOMICS_TAX_YEAR >= 2027){
+    if(!isFinite(g) || g < FR_MALUS_2027_FROM) return 0;
+    if(g >= 190) return 90000;
+    return FR_MALUS_2027[g - FR_MALUS_2027_FROM];
+  }
   if(!isFinite(g) || g < 108) return 0;
   if(g >= 192) return 80000;
   var A = FR_MALUS_ANCHORS_2026;
@@ -10145,6 +10257,27 @@ updatePartialRegistrationAvailability();
 // syncBrandModelCountry() mechanism entirely -- there is nothing left to keep in sync.
 // countryTax() reads the province off window, since it is called from several places
 // that do not have access to this element.
+/* Stap 508: Vlaams stelsel (oud/nieuw). Zichtbaar zodra Vlaanderen als land of invoerland gekozen is;
+   een wijziging laat alles herrekenen via het change-event van het landveld. */
+(function(){
+  var sel = document.getElementById('beRegimeSel'), fld = document.getElementById('beRegimeField');
+  var imp = document.getElementById('importCountrySel');
+  if(!sel || !fld) return;
+  try{ var saved = localStorage.getItem('carnomicsBeRegime'); if(saved === 'old' || saved === 'new') sel.value = saved; }catch(e){}
+  window.beFlandersRegime = sel.value;
+  function show(){
+    var vl = 'Belgium (Flanders)';
+    fld.style.display = ((countryUsageSel && countryUsageSel.value === vl) || (imp && imp.value === vl) ||
+                         (countrySel && countrySel.value === vl)) ? '' : 'none';
+  }
+  [countryUsageSel, imp, countrySel].forEach(function(el){ if(el){ el.addEventListener('change', show); el.addEventListener('input', show); } });
+  sel.addEventListener('change', function(){
+    window.beFlandersRegime = sel.value;
+    try{ localStorage.setItem('carnomicsBeRegime', sel.value); }catch(e){}
+    if(countryUsageSel) countryUsageSel.dispatchEvent(new Event('change'));
+  });
+  show();
+})();
 if(nlProvinceSel){
   window.nlProvinceSelected = nlProvinceSel.value;
   nlProvinceSel.addEventListener('change', function(){ window.nlProvinceSelected = nlProvinceSel.value; });
@@ -10606,7 +10739,7 @@ var DEREG_STEPS = {
           'Keep <b>both parts of the registration certificate</b> &mdash; you need them to prove you are the same owner.',
           'When the cancellation notice arrives, send a copy to your insurer. That does not happen automatically. Road tax stops from the date on the notice and is refunded pro rata.',
           'To return: pink form plus insurance vignette from your broker, with the old certificate. He files it via WebDIV; bpost delivers the new plate next working day, &euro;30 cash. <b>No new BIV.</b>'],
-        warn:'Not worth doing at thirty years or older: those pay the flat &euro;107.18, and flat-rate taxation carries no refund on cancellation.' },
+        warn:'Not worth doing at thirty years or older: those pay the flat &euro;73.71 (from 2027), and flat-rate taxation carries no refund on cancellation.' },
       NL: { title:'Netherlands &mdash; schorsing at the RDW', ok:true,
         steps:[
           'Arrange it online at rdw.nl with DigiD, or at a kentekenloket, RDW counter or test station.',
@@ -13206,7 +13339,7 @@ const taxEur = isNeverRegistered() ? 0
       ${carIdentityCardHTML(r)}
       ${selectedInputsSummaryHTML(condVal, mileKm, country, countryUsage, regYearInput.value, usageTierSel ? usageTierSel.value : 'regular')}
       ${window.frMalusHTML(country, r[F.co2] && r[F.co2]!=='N/A' ? r[F.co2] : estimateCO2FromDisplacement(r[F.displacement], r[F.fuel]), exactAge !== null ? exactAge : (r[F.years] ? (new Date().getFullYear() - parseInt(String(r[F.years]).match(/\d{4}/)[0],10)) : null), regYearVal || (r[F.years] ? parseInt(String(r[F.years]).match(/\d{4}/)[0],10) : null))}
-      ${(countryUsage==='Netherlands' && regYearVal===1987 && String(r[F.fuel]||'').toLowerCase().indexOf('petrol')>=0) ? `<div class="tax-straddle-box">
+      ${(CARNOMICS_TAX_YEAR < 2027 && countryUsage==='Netherlands' && regYearVal===1987 && String(r[F.fuel]||'').toLowerCase().indexOf('petrol')>=0) ? `<div class="tax-straddle-box">
         <div class="tax-straddle-title">&#9888;&#65039; 1987 quarter-rate: requires an application, not automatic</div>
         <div class="tax-range-note" style="margin-top:0;">This car turns 40 in 2027 and becomes fully MRB-exempt automatically. Until then it can use the overgangsregeling \u2014 a quarter of the normal rate, capped at &euro;158/yr \u2014 but only if you actively request it from the Belastingdienst (before 1 November) and accept that the car may not be driven or parked on public roads in December, January or February (a trip to the APK is the one exception), with no refund if you deregister mid-year. Skip the request and you simply pay the full rate shown below, with no restriction.</div>
       </div>` : ''}
@@ -13874,7 +14007,7 @@ const taxEur = isNeverRegistered() ? 0
      -- an optional cost-reduction lever. First match wins; if none apply,
      nothing is shown rather than forcing an irrelevant note.              */
   let summaryCountryNote = null;
-  if(country==='Netherlands' && regYearVal===1987 && String(r[F.fuel]||'').toLowerCase().indexOf('petrol')>=0){
+  if(CARNOMICS_TAX_YEAR < 2027 && country==='Netherlands' && regYearVal===1987 && String(r[F.fuel]||'').toLowerCase().indexOf('petrol')>=0){
     summaryCountryNote = '&#9888;&#65039; The 1987 quarter-rate MRB requires an active application to the Belastingdienst before 1 November, and comes with a winter driving ban (Dec/Jan/Feb) -- it is not automatic.';
   } else if(country==='Italy' && exactAge !== null && exactAge>=20 && exactAge<30){
     summaryCountryNote = 'Regional bollo variation is unusually wide at this age (20-29yr): actual practice ranges from no reduction (Marche) to full exemption (Lombardia, Emilia-Romagna, Trento) -- check your specific region.';
@@ -17175,12 +17308,15 @@ var maintFrac = (parseFloat(v.value) > 0) ? (_mEurPf / parseFloat(v.value)) : 0;
           'Register the vehicle with the Vehicle Registration Service (DIV) to get Belgian plates',
           'Pay BIV (Belasting op Inverkeerstelling) — a one-time regional tax, due within 2 months of registration',
           'Register as an official "oldtimer" separately if 30+ years old and eligible — this is not automatic and needs its own application',
+          'From 1 May 2027: buy the Belgian road vignette (&euro;100/yr for Euro 4 and newer, &euro;125/yr for Euro 0&ndash;3, oldtimers included unless an exemption is still decided)',
           'Register for a Low Emission Zone (LEZ) exemption if the car has an O-plate and is 30+ years old'
         ],
         nonEU: ['Customs duty (~10%, or 0% for genuine 30+ year classics under the EU-wide "collector\'s item" rule) plus VAT (21% standard, or 6% reduced for qualifying oldtimers) is assessed at the border before anything else'],
         thresholds: [
           '<b>30 years</b> — "oldtimer" classification eligible (reduced/flat BIV formula per region; requires authenticity review, not automatic)',
-          '<b>Regional authority</b> — VLABEL (Flanders), SPW (Wallonia), Finance.Brussels (Brussels) each set their own BIV formula'
+          '<b>Regional authority</b> — VLABEL (Flanders), SPW (Wallonia), Finance.Brussels (Brussels) each set their own BIV formula',
+          '<b>Flanders 2027</b> — every registration from 1 Jan 2027 (also a used car or an import) pays the new annual road tax (mass &times; CO2 factor, plus surcharges above 2,400 cc and for older diesels); oldtimers with an O-plate &euro;73.71/yr. Cars already in your name before 2027 may keep the old calculation',
+          '<b>Wallonia 2027</b> — from 1 Apr 2027 oldtimers (O-plate) pay no annual tax, other cars &euro;40&ndash;75 less; <b>Brussels</b> — from about 1 Jul 2027 oldtimers and cars up to 5 fiscal hp pay no annual tax'
         ]
       },
       NL: {
@@ -17194,8 +17330,7 @@ var maintFrac = (parseFloat(v.value) > 0) ? (_mEurPf / parseFloat(v.value)) : 0;
         nonEU: ['For genuine 30+ year classics in original condition: import duty exemption plus a reduced 9% VAT rate instead of 21% (requires documented proof of collector/historical value — not automatic)'],
         thresholds: [
           '<b>30 years</b> — customs duty exemption + reduced 9% VAT for non-EU imports (documentation-dependent)',
-          '<b>40 years</b> — full, automatic exemption from annual MRB road tax based on first-registration date',
-          '<b>Pre-1988 transitional rule (opt-in)</b> — a car registered before 1 Jan 1988 but under 40 can request a quarter-rate MRB, capped at &euro;158/yr; it is not automatic, must be applied for before 1 November, and bars road use in Dec/Jan/Feb. In 2026 this only reaches cars registered in 1987 &mdash; 1986 and earlier are already 40+ and fully exempt without any application'
+          '<b>First registered before 1 Jan 1988</b> — full, automatic exemption from annual MRB road tax (from 1 Jan 2027, a fixed date instead of a rolling 40 years); the quarter-rate transitional scheme ends on that date'
         ]
       },
       DE: {
