@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v310 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v311 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2458,9 +2458,16 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
   .radar-grade .wish-gname{display:block;margin-top:3px;white-space:normal;max-width:72px}
   @media(max-width:760px){#radarTable td.rv-td{grid-column:1/-1;min-width:0}}
   .radar-det{font-size:12px;color:var(--ink);opacity:.8;line-height:1.4;margin-top:2px}
-  .mk-bar{position:relative;height:10px;background:var(--line);border-radius:5px;min-width:120px;margin:4px 0}
-  .mk-bar i{position:absolute;top:0;bottom:0;background:var(--green);opacity:.55;border-radius:5px}
-  .mk-bar b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);border-radius:2px}
+  /* Stap 512: spreidingsbalk = laagste tot hoogste vraagprijs over de volle breedte, met vier merkstrepen */
+  .mk-bar{position:relative;height:12px;background:var(--line);border-radius:6px;min-width:160px;margin:6px 0}
+  .mk-bar i{position:absolute;top:0;bottom:0;background:#cfc8b8;border-radius:6px}
+  .mk-bar b{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;margin-left:-1.5px}
+  .mk-bar b.m-med{background:#111}.mk-bar b.m-avg{background:#c62828}.mk-bar b.m-ca{background:#1f5fbf}.mk-bar b.m-cn{background:#2e7d32}
+  .mk-bar b.m-out{top:-2px;bottom:-2px;width:0;background:none;border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .mk-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+  .mk-key span::before{content:'';display:inline-block;width:3px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:1px;background:var(--c)}
+  .mk-vals{font-size:11px;color:var(--muted);line-height:1.5}
+  .mk-vals .v-med{color:#111}.mk-vals .v-avg{color:#c62828}.mk-vals .v-ca{color:#1f5fbf}.mk-vals .v-cn{color:#2e7d32}
   .mk-sum{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--muted);margin:6px 0 12px}
   .mk-sum b{color:var(--ink)}
   .mk-sum .mk-flag{background:#fff6d6;border:1px solid #d9a400;border-radius:6px;padding:1px 8px;color:#8a6a00}
@@ -2528,8 +2535,9 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
       refreshed every morning. Asking prices are not sale prices: read this as an indication of what sellers ask.</p>
       <div class="mk-sum" id="mkSum"></div>
       <h3 style="font-size:15px;margin-top:14px">Asking prices per model</h3>
+      <div class="mk-key"><span style="--c:#cfc8b8">asking prices, lowest to highest</span><span style="--c:#111">median asking price</span><span style="--c:#c62828">average asking price</span><span style="--c:#1f5fbf">Classic-Analytics value</span><span style="--c:#2e7d32">Carnomics value</span><span style="--c:transparent">values at condition 2.5 with mileage correction, median over the adverts</span></div>
       <div style="overflow-x:auto"><table class="garage-table" id="mkTable"><thead><tr>
-        <th>Model</th><th class="num">Adverts</th><th class="num">Median asking</th><th>Spread (middle half, line = median)</th>
+        <th>Model</th><th class="num">Adverts</th><th class="num">Median asking</th><th>Spread of asking prices (lowest &ndash; highest)</th>
         <th class="num">Median km</th><th class="num">Asking &divide; value (cond. 2.5)</th></tr></thead><tbody id="mkBody"></tbody></table></div>
       <div id="mkReview"></div>
     </div>
@@ -18823,13 +18831,29 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     $('mkSum').innerHTML='<span><b>'+M.adverts+'</b> adverts seen, <b>'+M.matched+'</b> matched to a model</span>'+
       (M.ratio_all?'<span>Typical asking price &asymp; <b>'+M.ratio_all.toFixed(2)+'&times;</b> the value at condition '+esc(M.cond||'3')+(M.ratio_ca?' (Classic-Analytics models <b>'+M.ratio_ca.toFixed(2)+'&times;</b>, Carnomics models <b>'+(M.ratio_cn||0).toFixed(2)+'&times;</b>)':'')+(M.ref_min?'; from '+M.n_ref+' adverts valued '+eur(M.ref_min)+' or more'+(M.ratio_raw?' (all adverts '+M.ratio_raw.toFixed(2)+'&times;, inflated by the &euro;10,000 search limit)':''):'')+'</span>':'')+(M.auctions?'<span><b>'+M.auctions+'</b> auction adverts left out</span>':'')+
       src.map(function(o){return '<span'+(o.f?' class="mk-flag"':'')+'>'+o.t+'</span>';}).join('')+'<span>updated '+esc(M.updated)+'</span>';
+    /* Stap 512: de balk loopt van de laagste tot de hoogste vraagprijs. Liggen de waarden daarbuiten, dan rekt de schaal mee
+       en beslaat de vraagprijsband een deel van de balk; de waarden blijven zo altijd zichtbaar. Strepen: zwart = mediaan,
+       rood = gemiddelde, blauw = Classic-Analytics-waarde, groen = Carnomics-waarde (beide bij conditie COND, mediaan
+       over de advertenties, met kilometercorrectie). */
+    function mkMarks(r){
+      var vals=[r.min,r.max]; if(r.vca!=null) vals.push(r.vca); if(r.vcn!=null) vals.push(r.vcn);
+      var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), span=Math.max(1,hi-lo);
+      function pos(v){ return Math.max(0,Math.min(100,(v-lo)/span*100)); }
+      var h='<div class="mk-bar" title="'+esc('lowest '+eur(r.min).replace(/&[^;]+;/g,' ')+' - highest '+eur(r.max).replace(/&[^;]+;/g,' '))+'">'+
+        '<i style="left:'+pos(r.min)+'%;width:'+Math.max(1,pos(r.max)-pos(r.min))+'%"></i>';
+      if(r.vca!=null) h+='<b class="m-ca" style="left:'+pos(r.vca)+'%" title="Classic-Analytics value"></b>';
+      if(r.vcn!=null) h+='<b class="m-cn" style="left:'+pos(r.vcn)+'%" title="Carnomics value"></b>';
+      if(r.avg!=null) h+='<b class="m-avg" style="left:'+pos(r.avg)+'%" title="average asking price"></b>';
+      h+='<b class="m-med" style="left:'+pos(r.med)+'%" title="median asking price"></b></div>';
+      return h;
+    }
     $('mkBody').innerHTML=(M.models||[]).length?M.models.map(function(r){
-      var lo=r.min,hi=r.max,span=Math.max(1,hi-lo);
-      var a=(r.p25-lo)/span*100,b=(r.p75-lo)/span*100,c=(r.med-lo)/span*100;
       return '<tr><td><div class="rt">'+esc(r.mk)+' '+esc(r.md)+'</div><div class="rs">'+esc(r.y)+' &middot; '+(r.ca?'Classic-Analytics value':'Carnomics value')+'</div></td>'+
         '<td class="num">'+r.n+'</td><td class="num">'+eur(r.med)+'</td>'+
-        '<td><div class="mk-bar"><i style="left:'+a+'%;width:'+Math.max(2,b-a)+'%"></i><b style="left:calc('+c+'% - 1px)"></b></div>'+
-        '<div class="rs">'+eur(r.min)+' &ndash; '+eur(r.max)+' &middot; middle half '+eur(r.p25)+' &ndash; '+eur(r.p75)+'</div></td>'+
+        '<td>'+mkMarks(r)+'<div class="mk-vals">'+eur(r.min)+' &ndash; '+eur(r.max)+
+          ' &middot; <span class="v-med">median '+eur(r.med)+'</span>'+(r.avg!=null?' &middot; <span class="v-avg">average '+eur(r.avg)+'</span>':'')+
+          (r.vca!=null?' &middot; <span class="v-ca">Classic-Analytics '+eur(r.vca)+'</span>':'')+
+          (r.vcn!=null?' &middot; <span class="v-cn">Carnomics '+eur(r.vcn)+'</span>':'')+'</div></td>'+
         '<td class="num">'+(r.km!=null?Math.round(r.km).toLocaleString('en-GB'):'&ndash;')+'</td>'+
         '<td class="num">'+r.ratio.toFixed(2)+'&times;</td></tr>';
     }).join(''):'<tr><td colspan="6">Not enough adverts per model yet (2 or more needed).</td></tr>';

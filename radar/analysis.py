@@ -150,8 +150,12 @@ def main():
     for x, m, f3 in rows:
         if not m: continue
         g = models.setdefault(x['k'], {'mk': m['mk'], 'md': m['md'], 'y': m['y'], 'ca': m['ca'], 'b': m['b'],
-                                       'p': [], 'km': [], 'q': [], 'qr': [], 'src': {}, 'yrs': []})
+                                       'p': [], 'km': [], 'q': [], 'qr': [], 'src': {}, 'yrs': [], 'vca': [], 'vcn': []})
         g['p'].append(x['p']); g['q'].append(x['p'] / f3); g['yrs'].append(x.get('y'))
+        # value of this advert in each database at COND (with mileage), when that database has a confident match
+        for kf, cf, vk in (('kca', 'cfca', 'vca'), ('kcn', 'cfcn', 'vcn')):
+            mm = tab.get(x.get(kf)) if x.get(kf) and x.get(cf) in ('high', 'medium') else None
+            if mm: g[vk].append(mm['b'] * mm['cf'][COND] * mf(mm, x.get('km')))
         if f3 >= REF_MIN: g['qr'].append(x['p'] / f3)
         if x.get('km') is not None: g['km'].append(x['km'])
         g['src'][x['src']] = g['src'].get(x['src'], 0) + 1
@@ -161,7 +165,9 @@ def main():
         if n < MIN_MODEL: continue
         rec = {'k': k, 'mk': g['mk'], 'md': g['md'], 'y': g['y'], 'ca': g['ca'], 'n': n,
                'med': round(st.median(g['p'])), 'p25': round(q(g['p'], .25)), 'p75': round(q(g['p'], .75)),
-               'min': min(g['p']), 'max': max(g['p']), 'km': round(st.median(g['km'])) if g['km'] else None,
+               'min': min(g['p']), 'max': max(g['p']), 'avg': round(st.mean(g['p'])),
+               'vca': round(st.median(g['vca'])) if g['vca'] else None, 'vcn': round(st.median(g['vcn'])) if g['vcn'] else None,
+               'km': round(st.median(g['km'])) if g['km'] else None,
                'ratio': round(st.median(g['q']), 2), 'src': g['src'],
                'yr': [min(v for v in g['yrs'] if v), max(v for v in g['yrs'] if v)] if any(g['yrs']) else None}
         out_models.append(rec)
