@@ -1,1 +1,164 @@
-{}
+{
+"cand:Audi|CABRIOLET 5V": {
+"d": "2026-12-27",
+"m": "1a2bc5c9af9915f2",
+"r": "existing",
+"t": "Audi A4 1.8 5V Cabriolet"
+},
+"cand:Audi|S3 DOOR": {
+"d": "2026-12-27",
+"m": "1a2bc5cc0c2fee19",
+"r": "add",
+"t": "Audi S3 1.8 Turbo (8L)"
+},
+"cand:BMW|523I EDITION": {
+"d": "2026-12-27",
+"m": "1a2bc5ce50aa18d7",
+"r": "add",
+"t": "BMW 523i"
+},
+"cand:Clenet|SERIE VOLLEDIG": {
+"d": "2026-12-27",
+"m": "1a2bc5d03b52b9d7",
+"r": "irrelevant",
+"t": "Please ignore"
+},
+"cand:DMC|12": {
+"d": "2026-12-27",
+"m": "1a2bc5d2b649a32c",
+"r": "add",
+"t": "De Lorean DMC-12"
+},
+"cand:Jaguar|SS100 REPLICA": {
+"d": "2026-12-27",
+"m": "1a2bc5d989fe560d",
+"r": "irrelevant",
+"t": "Replica. Please ignore"
+},
+"cand:Land Rover|LAND ROVER": {
+"d": "2026-12-27",
+"m": "1a2bc5db7ff9c107",
+"r": "existing",
+"t": "Land Rover 1978"
+},
+"cand:Land Rover|SANTANA": {
+"d": "2026-12-27",
+"m": "1a2bc5de94c0cefe",
+"r": "irrelevant",
+"t": "Please ignore"
+},
+"cand:Land Rover|SERIES": {
+"d": "2026-12-27",
+"m": "1a2bc5dcf2d50f53",
+"r": "existing",
+"t": "Land Rover Series 3"
+},
+"cand:Laverda|750 SFC": {
+"d": "2026-12-27",
+"m": "1a2bc5e0b4c86da9",
+"r": "irrelevant",
+"t": "Motor bike. Please ignore"
+},
+"cand:Mazda|818": {
+"d": "2026-12-27",
+"m": "1a2bc5e2a9666198",
+"r": "existing",
+"t": "Mazda 818 rotary version"
+},
+"cand:Mini|CLASSIC": {
+"d": "2026-12-27",
+"m": "1a2bc5e48858d9c9",
+"r": "existing",
+"t": "Mini 40 Anniversary Edition"
+},
+"cand:Pilgrim|COBRA SUMO": {
+"d": "2026-12-27",
+"m": "1a2bc5e7ace752e7",
+"r": "irrelevant",
+"t": "Restomod. Please ignore"
+},
+"cand:Talbot|1100 VF": {
+"d": "2026-12-27",
+"m": "1a2bc5fcab106a8f",
+"r": "irrelevant",
+"t": "Please ignore"
+},
+"cand:Toyota|HILUX": {
+"d": "2026-12-27",
+"m": "1a2bc6013382ac39",
+"r": "irrelevant",
+"t": "Please ignore"
+},
+"cand:Toyota|LANDCRUISER TD": {
+"d": "2026-12-27",
+"m": "1a2bc603604893e5",
+"r": "irrelevant",
+"t": "Please ignore"
+},
+"https://links.autoscout24.com/a/zc/333/5271510b2446454c8b402fb3ffb07f21/387155a0d091419aa860a91b2ef69402": {
+"d": "2026-12-27",
+"m": "1a2bc5c116336e70",
+"r": "other",
+"t": "Please ignore. RHD"
+},
+"https://www.carandclassic.com/l/C2177498": {
+"d": "2026-12-27",
+"m": "1a2bc595a8fa3551",
+"r": "modified",
+"t": "Restomod. Please ignore"
+},
+"https://www.carandclassic.com/l/C2180722": {
+"d": "2026-12-27",
+"m": "1a2bc58b62a44c58",
+"r": "special",
+"t": "Special series of 127. You can read more information via the link."
+},
+"https://www.carandclassic.com/l/C2197000": {
+"d": "2026-12-27",
+"m": "1a2bc5667d85745e",
+"r": "wrong_match",
+"t": "This is Ford Capri RS Turbo. So a wrong model match and has considerably higher value. Please check if available in current Carnomics database. Otherwise consider to add separately."
+},
+"https://www.carandclassic.com/l/C2197002": {
+"d": "2026-12-27",
+"m": "1a2bc569e61af337",
+"r": "wrong_match",
+"t": "This is indeed a rare Panda 4x4. So wrong model match. Please consider to add seperately in database."
+},
+"https://www.carandclassic.com/l/C2207649": {
+"d": "2026-12-27",
+"m": "1a2bc5ba432d6c9f",
+"r": "other",
+"t": "Right hand drive. Please ignore"
+},
+"https://www.carandclassic.com/l/C2220995": {
+"d": "2026-12-27",
+"m": "1a2bc5bc0018c427",
+"r": "special",
+"t": "Pristine example with rare Color combination. AMG version. Not sure if it is worth the asking price."
+},
+"https://www.carandclassic.com/l/C2221929": {
+"d": "2026-12-27",
+"m": "1a2bc597c39c249f",
+"r": "price_off",
+"t": "Asking price €26900? Pristine example but price seems unrealistically high."
+},
+"https://www.carandclassic.com/l/C2226534": {
+"d": "2026-12-27",
+"m": "1a2bc5a152bc324b",
+"r": "special",
+"t": "Special version. So ignore."
+},
+"https://www.carandclassic.com/l/C2244489": {
+"d": "2026-12-27",
+"m": "1a2bc592ecd353b5",
+"r": "condition_top",
+"t": "Only 300 km. Charleston version"
+},
+"https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
+"d": "2026-12-27",
+"m": "1a2bc575e2353bdc",
+"r": "wrong_match",
+"t": "This is indeed a Mercedes-Benz 190 E 2.3-16 . So wrong model match. Please consider to add separately if not yet included."
+}
+}
