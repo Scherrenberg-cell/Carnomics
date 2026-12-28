@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v307 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v308 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -5156,7 +5156,10 @@ function germanKfzSteuer(displacement, co2, fuel, regYear){
    flagged separately in the UI). Age tier (oldtimer 30+/youngtimer 20-29/
    modern <20yr) is derived from the model's production end-year. See the
    methodology page for full per-country citations. */
-const CURRENT_YEAR_INS=2026;
+/* Stap 509 (28 dec 2026): peiljaar gekoppeld aan het belastingjaar (2027, of later het lopende jaar),
+   zodat de leeftijdsklassen oldtimer (30+) / youngtimer (20-29) / modern elk jaar meeschuiven en
+   gelijk lopen met de belastingberekening. Stond vast op 2026. */
+const CURRENT_YEAR_INS = (typeof CARNOMICS_TAX_YEAR === 'number') ? CARNOMICS_TAX_YEAR : Math.max(2027, new Date().getFullYear());
 function insuranceAgeTier(yearsStr, exactAgeOverride){
   // Stap105: when the user has entered this specific car's actual registration date
   // (exactAgeOverride, day/month/year-precise), use its real age instead of the model's
