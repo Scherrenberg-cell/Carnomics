@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v309 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v310 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2504,7 +2504,7 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
         <div class="field"><label for="radarPMin">Asking price (&euro;)</label><div class="radar-pair"><input id="radarPMin" type="number" value="10000" step="1000" inputmode="numeric"><input id="radarPMax" type="number" value="100000" step="1000" inputmode="numeric" aria-label="Asking price to"></div></div>
         <div class="field"><label for="radarCond">Assumed condition</label><select id="radarCond"><option value="auto" selected>Auto: dealer 2 &middot; private 2.5</option><option value="2">2 &ndash; excellent</option><option value="2.5">2.5</option><option value="3">3 &ndash; good (reference)</option><option value="3.5">3.5</option></select></div>
         <div class="field"><label for="radarCountry">Costs for country</label><select id="radarCountry"><option>Germany</option><option>Belgium (Flanders)</option><option>Belgium (Wallonia)</option><option>Belgium (Brussels)</option><option>Netherlands</option><option>France</option><option>Austria</option><option>Luxembourg</option><option>Italy</option></select></div>
-        <div class="field"><label for="radarSort">Sort by</label><select id="radarSort"><option value="val" selected>Value above asking (high &rarr; low)</option><option value="az">Make &amp; model (A&ndash;Z)</option><option value="grade">Carnomics rating (A&ndash;E)</option><option value="deal">Discount to value</option><option value="ask">Below usual asking price</option><option value="net">5-year net position</option><option value="price">Asking price</option><option value="year">Build year</option></select></div>
+        <div class="field"><label for="radarSort">Sort by</label><select id="radarSort"><option value="val">Value above asking (high &rarr; low)</option><option value="az">Make &amp; model (A&ndash;Z)</option><option value="grade" selected>Carnomics rating (A&ndash;E), then asking &divide; value (low &rarr; high)</option><option value="deal">Discount to value</option><option value="ask">Below usual asking price</option><option value="net">5-year net position</option><option value="price">Asking price</option><option value="year">Build year</option></select></div>
         <div class="field"><label for="radarConf">Model match</label><select id="radarConf"><option value="hm" selected>Confident only</option><option value="all">Include uncertain</option><option value="none">Also unmatched</option></select></div>
       </div>
       <div class="radar-cc" id="radarCc"></div>
@@ -18575,7 +18575,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   var CCN={EU:'Location not given',AT:'Austria',BE:'Belgium',DE:'Germany',FR:'France',IT:'Italy',LU:'Luxembourg',NL:'Netherlands',ES:'Spain',PT:'Portugal',DK:'Denmark',SE:'Sweden',PL:'Poland',CZ:'Czechia',IE:'Ireland'};
   var HOMECC={'Germany':'DE','Belgium (Flanders)':'BE','Belgium (Wallonia)':'BE','Belgium (Brussels)':'BE','Netherlands':'NL','France':'FR','Austria':'AT','Luxembourg':'LU','Italy':'IT'};
   var NEAR={BE:['NL','DE','FR','LU'],NL:['BE','DE'],DE:['NL','BE','FR','LU','AT','DK','PL','CZ'],FR:['BE','DE','LU','IT','ES'],LU:['BE','DE','FR'],AT:['DE','IT','CZ'],IT:['FR','AT']};
-  var DEF={radarYMin:1980,radarYMax:1998,radarKm:100000,radarPMin:10000,radarPMax:100000,radarCond:'auto',radarCountry:'Germany',radarSort:'val',radarConf:'hm'};
+  var DEF={radarYMin:1980,radarYMax:1998,radarKm:100000,radarPMin:10000,radarPMax:100000,radarCond:'auto',radarCountry:'Germany',radarSort:'grade',radarConf:'hm'};
   function home(){var e=$('radarCountry');var v=e?e.value:'Germany';return HOMECC[v]?v:'Germany';}
   function condFor(x,c){ if(c!=='auto') return Number(c); return x.sl==='private'?2.5:(x.sl==='dealer'?2:2.25); }
   /* Gebruikelijke vraagprijs: vraagprijs t.o.v. de Carnomics-waarde bij conditie 3 (met km-correctie),
@@ -18781,7 +18781,14 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     /* Stap 496: alfabetisch op merk en model (gekoppeld Carnomics-model, anders de advertentietitel zonder bouwjaar),
        daarbinnen op bouwjaar en vraagprijs. */
     function azName(r){ var m=r.s.row; return (m?(m[0]+' '+m[1]):String(r.x.t||'').replace(/^\s*(19|20)\d\d\s+/,'')).toLowerCase(); }
+    /* Stap 511 (28 dec 2026): standaard op Carnomics-rating A-E, daarbinnen op vraagprijs / waarde van laag naar hoog
+       (de relatief goedkoopste eerst). Zonder rating of waarde achteraan. */
+    /* zelfde maat als de kolom "x% above/below": kosten tot thuis (vraagprijs + transport, keuring, inschrijving) / waarde.
+       Advertenties die de fotocontrole als ander model markeert, staan onderaan (hun waarde hoort bij een ander model). */
+    function ratioOf(r){ return (r.s.deal!=null&&isFinite(r.s.deal))?1-r.s.deal:Infinity; }
+    function gradeOf(r){ if(r.s.wm) return 99; var g=r.s.gr?'ABCDE'.indexOf(r.s.gr):-1; return g<0?9:g; }
     if(f.sort==='az') rows.sort(function(a,b){ return azName(a).localeCompare(azName(b),'en')||((a.x.y||0)-(b.x.y||0))||(a.x.p-b.x.p); });
+    else if(f.sort==='grade') rows.sort(function(a,b){ var d=gradeOf(a)-gradeOf(b); if(d) return d; var ra=ratioOf(a), rb=ratioOf(b); return ra===rb?0:(ra<rb?-1:1); });
     else rows.sort(function(a,b){return key(a)-key(b);});
     /* Stap 501: veilingen onderaan, ongeacht de sortering */
     rows.sort(function(a,b){return (a.s.auc?1:0)-(b.s.auc?1:0);});
@@ -18927,6 +18934,8 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
       '<td class="radar-grade">'+(s.gr?'<b class="wish-letter wish-g-'+s.gr+'">'+s.gr+'</b><span class="wish-gname">'+esc(s.grn||'')+'</span>':'<span class="wish-gname">&ndash;</span>')+'</td></tr>';
   }
   var saved={}; try{saved=JSON.parse(localStorage.getItem('carnomicsRadar')||'{}')||{};}catch(e){}
+  /* Stap 511: eenmalig de nieuwe standaardsortering (rating, dan vraagprijs/waarde) toepassen op een bewaarde oude standaard. */
+  try{ if(!localStorage.getItem('carnomicsRadarSort511')){ if(!saved.sort||saved.sort==='val') saved.sort='grade'; localStorage.setItem('carnomicsRadarSort511','1'); } }catch(e){}
   function buildBoxes(){
   var ccs=[]; RADAR_DATA.listings.forEach(function(x){if(ccs.indexOf(x.cc)<0) ccs.push(x.cc);}); ccs.sort();
   $('radarCc').innerHTML='<span style="color:var(--muted)">Located in:</span>'+ccs.map(function(c){
