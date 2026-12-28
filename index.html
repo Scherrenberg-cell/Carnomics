@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v311 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v312 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2507,7 +2507,7 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
       <div class="deck-label">Search</div>
       <div class="controls radar">
         <div class="field"><label for="radarYMin">Build year</label><div class="radar-pair"><input id="radarYMin" type="number" value="1980" inputmode="numeric"><input id="radarYMax" type="number" value="1998" inputmode="numeric" aria-label="Build year to"></div></div>
-        <div class="field"><label for="radarKm">Max mileage (km)</label><input id="radarKm" type="number" value="100000" step="10000" inputmode="numeric"></div>
+        <div class="field"><label for="radarKm">Max mileage (km)</label><input id="radarKm" type="number" value="100000" max="100000" step="10000" inputmode="numeric"></div>
         <div class="field"><label for="radarPMin">Asking price (&euro;)</label><div class="radar-pair"><input id="radarPMin" type="number" value="10000" step="1000" inputmode="numeric"><input id="radarPMax" type="number" value="100000" step="1000" inputmode="numeric" aria-label="Asking price to"></div></div>
         <div class="field"><label for="radarCond">Assumed condition</label><select id="radarCond"><option value="auto" selected>Auto: dealer 2 &middot; private 2.5</option><option value="2">2 &ndash; excellent</option><option value="2.5">2.5</option><option value="3">3 &ndash; good (reference)</option><option value="3.5">3.5</option></select></div>
         <div class="field"><label for="radarCountry">Costs for country</label><select id="radarCountry"><option>Germany</option><option>Belgium (Flanders)</option><option>Belgium (Wallonia)</option><option>Belgium (Brussels)</option><option>Netherlands</option><option>France</option><option>Austria</option><option>Luxembourg</option><option>Italy</option></select></div>
@@ -2520,7 +2520,7 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
     </section>
     <div class="pf-section" style="margin-top:22px">
       <h3 id="radarHead">Listings</h3>
-      <p class="radar-note" style="margin-top:2px"><a href="#" data-rsub-go="defs">What the figures mean</a> &middot; hover a column heading for a short definition</p>
+      <p class="radar-note" style="margin-top:2px">Always left out, in every Deal Radar tab: cars valued under &euro;10,000 and cars with more than 100,000 km. &middot; <a href="#" data-rsub-go="defs">What the figures mean</a> &middot; hover a column heading for a short definition</p>
       <div class="rn-bar radar-notes-bar" id="radarNotesBar"></div>
       <div style="overflow-x:auto"><table class="garage-table" id="radarTable"><thead><tr>
         <th>Car</th><th class="rv-th" title="Asking price (hatched: landed) and the Classic-Analytics and Carnomics values on one scale; red line = asking price">Asking price vs value</th>
@@ -18583,6 +18583,10 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   var CCN={EU:'Location not given',AT:'Austria',BE:'Belgium',DE:'Germany',FR:'France',IT:'Italy',LU:'Luxembourg',NL:'Netherlands',ES:'Spain',PT:'Portugal',DK:'Denmark',SE:'Sweden',PL:'Poland',CZ:'Czechia',IE:'Ireland'};
   var HOMECC={'Germany':'DE','Belgium (Flanders)':'BE','Belgium (Wallonia)':'BE','Belgium (Brussels)':'BE','Netherlands':'NL','France':'FR','Austria':'AT','Luxembourg':'LU','Italy':'IT'};
   var NEAR={BE:['NL','DE','FR','LU'],NL:['BE','DE'],DE:['NL','BE','FR','LU','AT','DK','PL','CZ'],FR:['BE','DE','LU','IT','ES'],LU:['BE','DE','FR'],AT:['DE','IT','CZ'],IT:['FR','AT']};
+  /* Stap 513 (28 dec 2026): harde grenzen voor alle Deal Radar-lijsten, op verzoek van de gebruiker: geen auto met een
+     waarde onder 10.000 euro en geen auto met meer dan 100.000 km (zonder opgegeven kilometerstand blijft hij staan).
+     Dezelfde grenzen gelden in radar/analysis.py voor Market analysis, Large price gaps en Not in Carnomics database yet. */
+  var RADAR_MIN_VALUE=10000, RADAR_MAX_KM=100000;
   var DEF={radarYMin:1980,radarYMax:1998,radarKm:100000,radarPMin:10000,radarPMax:100000,radarCond:'auto',radarCountry:'Germany',radarSort:'grade',radarConf:'hm'};
   function home(){var e=$('radarCountry');var v=e?e.value:'Germany';return HOMECC[v]?v:'Germany';}
   function condFor(x,c){ if(c!=='auto') return Number(c); return x.sl==='private'?2.5:(x.sl==='dealer'?2:2.25); }
@@ -18776,11 +18780,13 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
       if((x.y||0)<f.yMin||(x.y||0)>f.yMax||x.p<f.pMin||x.p>f.pMax) return false;
       if(f.cc.indexOf(x.cc)<0) return false;
       if(f.src.indexOf(x.src)<0) return false;
-      if(x.km==null){ if(!f.kmUnk) return false; } else if(x.km>f.km) return false;
+      if(x.km==null){ if(!f.kmUnk) return false; } else if(x.km>f.km||x.km>RADAR_MAX_KM) return false;
       if(f.conf==='hm') return x.i!=null && x.cf!=='low';
       if(f.conf==='all') return x.i!=null;
       return true;
     }).map(function(x){var s=score(x,f.cond,hc);var a=ASK(RADAR_DATA.listings.indexOf(x));if(a){s.usual=a.usual;s.un=a.n;s.ul=a.lvl;s.vsAsk=(a.usual-x.p)/a.usual;}s.auc=isAuction(x);s.wm=wrongModel(x);if(s.auc||s.wm){s.usual=null;}s.cond=condFor(x,f.cond);s.ca1=dbCellHTML(x,true,s.cond,null);s.cn1=dbCellHTML(x,false,s.cond,s.ca1.v);return {x:x,s:s};});
+    /* Stap 513: harde ondergrens op de waarde (bij de gekozen conditie, met km-correctie; zonder waarde telt de vraagprijs) */
+    rows=rows.filter(function(r){ var v=(r.s.fair!=null&&isFinite(r.s.fair))?r.s.fair:r.x.p; return v>=RADAR_MIN_VALUE; });
     var key={deal:function(r){return -(r.s.deal!=null?r.s.deal:-9);},net:function(r){return -(r.s.net!=null?r.s.net:-1e9);},
              ask:function(r){return -(r.s.vsAsk!=null?r.s.vsAsk:-9);},
              val:function(r){return -(r.s.fair!=null&&!r.s.wm?(r.s.fair-r.x.p)/r.x.p:-1e9);},

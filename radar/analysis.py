@@ -26,6 +26,10 @@ KM = [10000, 30000, 50000, 70000, 100000, 130000, 170000]
 MIN_MODEL, MIN_CAND, MIN_REVIEW = 2, 2, 3
 COND = '2.5'          # condition used for every ratio (adverts are mostly better than average cars)
 REF_MIN = 15000       # value from which an advert counts for the reference ratio (see docstring)
+# Hard limits for every Deal Radar list (user request 28 Dec 2026): no car valued under EUR 10,000 and none with more
+# than 100,000 km. The value is the matched model's value at COND (with mileage); for an unmatched advert the asking
+# price stands in. Adverts without a stated mileage stay in.
+MIN_VALUE, MAX_KM = 10000, 100000
 VERIFY_DEV = 0.25     # Carnomics vs Classic-Analytics difference from which a model is listed under verify
 AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b|catawiki|bonhams|'
                      r'\bartcurial|\bdorotheum|\bcoys\b|\bsilverstone auctions|\broute ?66\b', re.I)
@@ -130,7 +134,7 @@ def main():
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
     H = json.load(open(os.path.join(HERE, 'history.json')))['listings']
-    rows, n_auc = [], 0
+    rows, n_auc, n_lim = [], 0, 0
     for x in H:
         if is_auction(x):
             n_auc += 1; continue
@@ -138,6 +142,8 @@ def main():
             continue                                    # photo shows a different model: match is wrong, leave out
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
         f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
+        if (x.get('km') is not None and x['km'] > MAX_KM) or (f3 if f3 else x['p']) < MIN_VALUE:
+            n_lim += 1; continue                        # outside the radar's limits
         if f3: x = dict(x, _v=f3)
         rows.append((x, m, f3))
     allq = [x['p'] / f3 for x, m, f3 in rows if f3]
@@ -218,6 +224,7 @@ def main():
         if not a or not c: continue
         va = a['b'] * a['cf'][COND] * mf(a, x.get('km')); vc = c['b'] * c['cf'][COND] * mf(c, x.get('km'))
         if va <= 0 or vc <= 0: continue
+        if (x.get('km') is not None and x['km'] > MAX_KM) or max(va, vc) < MIN_VALUE: continue   # radar limits
         g = ver.setdefault(kcn, {'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'base': c['b'], 'r': [], 'ca': {}, 'ex': []})
         g['r'].append(vc / va); g['ca'][a['md'] + ' (' + a['y'] + ')'] = g['ca'].get(a['md'] + ' (' + a['y'] + ')', 0) + 1
         if len(g['ex']) < 2: g['ex'].append({'t': x.get('t'), 'u': x.get('u'), 'vca': round(va), 'vcn': round(vc)})
@@ -249,14 +256,14 @@ def main():
                     'flag': bool(ratio and gq and (ratio / gq > 1.3 or ratio / gq < 0.77))}
     res = {'updated': datetime.date.today().strftime('%d %b %Y'), 'adverts': len(H),
            'matched': sum(1 for r in rows if r[1]), 'ratio_all': round(gq, 2) if gq else None, 'cond': COND,
-           'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc,
+           'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
            'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
            'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify}
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
-          f"auctions left out {n_auc}, remarks {len(REMARKS)}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at cond. {COND} {res['ratio_all']} "
+          f"auctions left out {n_auc}, outside limits (value < {MIN_VALUE}, km > {MAX_KM}) {n_lim}, remarks {len(REMARKS)}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at cond. {COND} {res['ratio_all']} "
           f"(Classic-Analytics {res['ratio_ca']}, Carnomics {res['ratio_cn']}, all values {res['ratio_raw']})")
 
 if __name__ == '__main__':
