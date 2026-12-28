@@ -51,6 +51,8 @@ def main(d):
             if not (key.startswith('cand:') or key.startswith('http')): continue
             prev = R.get(key)
             d0 = cd or day
+            if prev and (prev.get('m') == m.get('id') or (prev.get('t') == txt and prev.get('d') == d0)):
+                continue      # already recorded from this mail, or the same remark sent twice (keeps reasons set in a work session)
             if prev and prev.get('d', '') > d0: continue
             R[key] = {'r': code, 't': txt, 'd': d0, 'm': m.get('id')}; n += 1
     json.dump(R, open(OUT, 'w'), ensure_ascii=False, indent=0, sort_keys=True)

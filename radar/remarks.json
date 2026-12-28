@@ -13,12 +13,14 @@
 },
 "cand:Audi|S3 DOOR": {
 "d": "2026-12-27",
+"fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5cc0c2fee19",
 "r": "add",
 "t": "Audi S3 1.8 Turbo (8L)"
 },
 "cand:BMW|523I EDITION": {
 "d": "2026-12-27",
+"fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5ce50aa18d7",
 "r": "add",
 "t": "BMW 523i"
@@ -31,6 +33,7 @@
 },
 "cand:DMC|12": {
 "d": "2026-12-27",
+"fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5d2b649a32c",
 "r": "add",
 "t": "De Lorean DMC-12"
@@ -85,6 +88,7 @@
 },
 "cand:Puma|VW GTE": {
 "d": "2026-12-27",
+"fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5f5cd2e6846",
 "r": "add",
 "t": "The 1976 Puma GTE Tubarão is one of the most distinctive and collectible Brazilian sports cars ever made—a lightweight, fiberglass-bodied coupe heavily inspired by 1960s Italian GT designs (especially the Lamborghini Miura and Ferrari 275 GTB), built on simple, bulletproof air-cooled Volkswagen mechanicals. Typical EU value (late 2026): driver €15,000–20,000; good EU-registered €21,000–29,000; con"
@@ -151,14 +155,16 @@
 },
 "https://www.carandclassic.com/l/C2197000": {
 "d": "2026-12-27",
+"fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "m": "1a2bc5667d85745e",
-"r": "wrong_match",
+"r": "other",
 "t": "This is Ford Capri RS Turbo. So a wrong model match and has considerably higher value. Please check if available in current Carnomics database. Otherwise consider to add separately."
 },
 "https://www.carandclassic.com/l/C2197002": {
 "d": "2026-12-27",
+"fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "m": "1a2bc569e61af337",
-"r": "wrong_match",
+"r": "other",
 "t": "This is indeed a rare Panda 4x4. So wrong model match. Please consider to add seperately in database."
 },
 "https://www.carandclassic.com/l/C2207649": {
@@ -205,8 +211,9 @@
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
 "d": "2026-12-27",
+"fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "m": "1a2bc575e2353bdc",
-"r": "wrong_match",
+"r": "other",
 "t": "This is indeed a Mercedes-Benz 190 E 2.3-16 . So wrong model match. Please consider to add separately if not yet included."
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1997/1138843": {

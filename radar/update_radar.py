@@ -59,6 +59,38 @@ def match_per_db(x):
         kf, cf = ('kca', 'cfca') if p.get('ca') else ('kcn', 'cfcn')
         x[kf] = x['k']; x[cf] = x.get('cf')
 
+# Fixed matches per advert URL (radar/overrides.json: {advert URL: "make|model|years"}), set after the user's
+# remarks showed that the title alone cannot identify the model (e.g. "Mercedes-Benz 190" that is a 190 E 2.3-16).
+# Keyed without the base value, so the fix survives value updates.
+def apply_overrides(H):
+    try: O = json.load(open(os.path.join(HERE, 'overrides.json')))
+    except Exception: O = {}
+    rows = {r['mk'] + '|' + r['md'] + '|' + r['y']: r for r in T}
+    n = 0
+    for x in H:
+        k = O.get(x.get('u'))
+        ca_key = None
+        if isinstance(k, dict): ca_key = k.get('ca', 'keep'); k = k.get('main')
+        r = rows.get(k) if k else None
+        if not r: continue
+        x['i'] = r['i']; x['k'] = mkey(r); x['cf'] = 'high'
+        if r.get('ca'): x['kca'] = x['k']; x['cfca'] = 'high'
+        else: x['kcn'] = x['k']; x['cfcn'] = 'high'
+        if ca_key is None and isinstance(O.get(x.get('u')), dict): x['kca'] = None; x['cfca'] = None   # no such model in CA
+        n += 1
+    if O: print(f'match overrides applied: {n} of {len(O)}')
+    # Main match refresh: a listing whose main match is missing or low-confidence takes the confident match from
+    # either database (high before medium), so newly added models are picked up by listings seen before.
+    rank = {'high': 2, 'medium': 1}
+    m = 0
+    for x in H:
+        if x.get('u') in O: continue
+        if x.get('k') and x.get('cf') in rank: continue
+        best = max(((x.get('kca'), x.get('cfca')), (x.get('kcn'), x.get('cfcn'))), key=lambda c: rank.get(c[1], 0))
+        if best[0] and best[1] in rank and best[0] != x.get('k') and best[0] in KEYS:
+            x['k'] = best[0]; x['cf'] = best[1]; x['i'] = KEYS[best[0]]['i']; m += 1
+    print(f'main match refreshed: {m}')
+
 def load(path, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
@@ -112,6 +144,7 @@ def main(mail_dir):
                  'mk': mk}
             H.append(x); byk[k] = x; added += 1
     for x in H: match_per_db(x)
+    apply_overrides(H)
     json.dump(hist, open(hist_path, 'w'), ensure_ascii=False, separators=(',', ':'))
     cutoff = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
     live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff]

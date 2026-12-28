@@ -1,7 +1,7 @@
 import json,re,unicodedata,sys
 t=json.load(open('table.json')); L=json.load(open(sys.argv[1])) if (len(sys.argv)>1 and sys.argv[1].endswith('.json')) else []
 def norm(s): return unicodedata.normalize('NFKD',s or '').encode('ascii','ignore').decode().lower()
-ALIAS={'mercedes':'mercedes-benz','vw':'volkswagen','citroen':'citroen','range rover':'land rover'}
+ALIAS={'mercedes':'mercedes-benz','vw':'volkswagen','citroen':'citroen','range rover':'land rover','dmc':'delorean'}
 def toks(s):
     s=norm(s); s=re.sub(r'[^a-z0-9]+',' ',s)
     out=[]
