@@ -7014,6 +7014,28 @@ const TREND_FULL_SCALE = 0.08;
    manufacture movement that is really a change of source.                    */
 const HAGERTY_YOUNGTIMER_ANCHOR = 0.010;
 const YOUNGTIMER_BLEND_WEIGHT   = 0.5;
+/* ══ Stap 507 (28 dec 2026): gewicht van de eigen Youngtimer-trend naar onderbouwing ══
+   Sinds de Pocket Guide 2026/27 hebben Youngtimers drie meetpunten (2024, 2026, 2027). Bij ruim 600
+   modellen is de prijs van 2027 exact die van 2026: Classic-Analytics heeft de notering doorgeschoven,
+   wat vaker "niet herzien" betekent dan "markt stond stil". Het gewicht van de eigen trend tegenover
+   het Hagerty-anker hangt daarom af van wat het derde punt toevoegt:
+     herzien en dezelfde richting als 2024->2026   0,65  (twee bewegingen bevestigen elkaar)
+     herzien maar tegengestelde richting           0,50  (zoals voorheen)
+     herzien na een vlakke periode (2024 = 2026)   0,50  (zoals voorheen)
+     doorgeschoven (2027 = 2026)                   0,40  (de laatste stap zegt weinig)
+     minder dan drie punten                        0,50  (zoals voorheen)
+   De CA-data zelf blijft ongemoeid; dit bepaalt alleen hoe zwaar de eigen reeks weegt. */
+function youngtimerTrendSupport(r){
+  var s = r[F.caSeriesC3];
+  if(!Array.isArray(s) || s.length < 3) return { w: YOUNGTIMER_BLEND_WEIGHT, kind: 'two' };
+  var a = Number(s[0]), b = Number(s[1]), c = Number(s[2]);
+  if(!(a > 0) || !(b > 0) || !(c > 0)) return { w: YOUNGTIMER_BLEND_WEIGHT, kind: 'two' };
+  if(c === b) return { w: 0.40, kind: 'carried' };
+  if((b - a) * (c - b) > 0) return { w: 0.65, kind: 'confirmed' };
+  if(b === a) return { w: 0.50, kind: 'moved' };          /* eerst vlak, nu wel herzien */
+  return { w: 0.50, kind: 'reversed' };
+}
+window.youngtimerTrendSupport = youngtimerTrendSupport;
 function trendCagr(r){
   const own = r[F.caTrendCagr];
   if(own === null || own === undefined) return null;
@@ -7051,7 +7073,8 @@ function trendCagr(r){
   }
 
   if(r[F.caSegment] === 'Youngtimer'){
-    return YOUNGTIMER_BLEND_WEIGHT * v + (1 - YOUNGTIMER_BLEND_WEIGHT) * HAGERTY_YOUNGTIMER_ANCHOR;
+    var ytw = youngtimerTrendSupport(r).w;
+    return ytw * v + (1 - ytw) * HAGERTY_YOUNGTIMER_ANCHOR;
   }
   return v;
 }
@@ -7878,7 +7901,11 @@ function trendBasisLineHTML(r){
     if(r[F.caSegment] === 'Youngtimer') span = pts >= 3 ? 3 : (pts === 2 ? 2 : 0);
     if(r[F.caSegment] === 'Youngtimer'){
       src = span
-        ? ('Classic-Analytics ' + span + '-year series, blended with the Hagerty youngtimer index')
+        ? ('Classic-Analytics ' + span + '-year series, blended with the Hagerty youngtimer index' +
+           ({confirmed:' (2027 price re-set, same direction as before: own trend weighs more)',
+             reversed:' (2027 price re-set, direction changed)',
+             moved:' (2027 price re-set after an unchanged period)',
+             carried:' (2027 price carried over unchanged: own trend weighs less)'}[youngtimerTrendSupport(r).kind] || ''))
         : 'Classic-Analytics, blended with Hagerty';
     } else {
       src = span
