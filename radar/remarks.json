@@ -1,4 +1,10 @@
 {
+"cand:Alfa Romeo|ALFA ROMEO": {
+"d": "2026-12-27",
+"m": "1a2bc5c7f072fd4a",
+"r": "existing",
+"t": "Alfa Romeo Spider 1.6"
+},
 "cand:Audi|CABRIOLET 5V": {
 "d": "2026-12-27",
 "m": "1a2bc5c9af9915f2",
@@ -77,6 +83,12 @@
 "r": "irrelevant",
 "t": "Restomod. Please ignore"
 },
+"cand:Puma|VW GTE": {
+"d": "2026-12-27",
+"m": "1a2bc5f5cd2e6846",
+"r": "add",
+"t": "The 1976 Puma GTE Tubarão is one of the most distinctive and collectible Brazilian sports cars ever made—a lightweight, fiberglass-bodied coupe heavily inspired by 1960s Italian GT designs (especially the Lamborghini Miura and Ferrari 275 GTB), built on simple, bulletproof air-cooled Volkswagen mechanicals. Typical EU value (late 2026): driver €15,000–20,000; good EU-registered €21,000–29,000; con"
+},
 "cand:Talbot|1100 VF": {
 "d": "2026-12-27",
 "m": "1a2bc5fcab106a8f",
@@ -94,6 +106,30 @@
 "m": "1a2bc603604893e5",
 "r": "irrelevant",
 "t": "Please ignore"
+},
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": {
+"d": "2026-12-27",
+"m": "1a2bc5a90207bade",
+"r": "special",
+"t": "Special pristine example and indeed turbo version."
+},
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFSYGHqLIJaqUjdkTYbGnXiNy9HUgbsZ-k5kZSMvYKxr33XPws7RoJwlxQJE6UK78KfZ-MkY18rCzELzHERTwNeOyLRCJO0NU6YDC2z80ziw": {
+"d": "2026-12-27",
+"m": "1a2bc58fce01a0ac",
+"r": "price_off",
+"t": "Asking price is 23000€."
+},
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTgsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGP0iK8TDA7tuCP3dTNE9qNqazg0_BmEaaGbL-r9brocFa9nOOy0-A0Cw65g637yIrOVigkmTmGpDPQ0DYrbJdyQq8b0ez2glPG6gUdi_u9gsg6fg": {
+"d": "2026-12-27",
+"m": "1a2bc58940ab109b",
+"r": "special",
+"t": "Audi 80 (B4) Competition Quattro: homologation special, 2,500 built (1994), 2.0 16V 140 hp quattro, S2 bumpers. Values: driver €8,000–12,500; good €12,500–19,950; collector low-mileage €20,850–22,500+. Standard 80 B4 quattro €7,000–9,000."
+},
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTksInQiOjcwMTEsInMiOjUxfQAzAAAAAAGSmhLbZhecnI95-8BZ1Kt9Wle2wbWjQECgJB-AFAxSf8aCM8wcyvMelhWNxuq3UMfg58yXpDJGMrME3J_Q1X49JjwWxmLYBy6_aC4P0N6cbUV_Fg": {
+"d": "2026-12-27",
+"m": "1a2bc58dc7d6c783",
+"r": "other",
+"t": "Jaguar XJR6 Supercharged"
 },
 "https://links.autoscout24.com/a/zc/333/5271510b2446454c8b402fb3ffb07f21/387155a0d091419aa860a91b2ef69402": {
 "d": "2026-12-27",
@@ -131,6 +167,12 @@
 "r": "other",
 "t": "Right hand drive. Please ignore"
 },
+"https://www.carandclassic.com/l/C2219735": {
+"d": "2026-12-27",
+"m": "1a2bc5b8f11c5642",
+"r": "special",
+"t": "BMW E36 320i Coupé Clubsport: rare factory special edition (numbered). Genuine examples: driver/high-mileage €12,000–16,000; good original €16,000–22,000; collector-grade low-mileage €22,000–28,000+. Standard 320i E36 Coupé €8,000–16,800."
+},
 "https://www.carandclassic.com/l/C2220995": {
 "d": "2026-12-27",
 "m": "1a2bc5bc0018c427",
@@ -155,10 +197,22 @@
 "r": "condition_top",
 "t": "Only 300 km. Charleston version"
 },
+"https://www.classicdriver.com/en/car/bmw/z3/1998/1142253": {
+"d": "2026-12-27",
+"m": "1a2bc57b12f2ea00",
+"r": "other",
+"t": "The link is no longer valid. However, it shows a list of different BMW Z3 offered. Could you included them in your analysis?"
+},
 "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
 "d": "2026-12-27",
 "m": "1a2bc575e2353bdc",
 "r": "wrong_match",
 "t": "This is indeed a Mercedes-Benz 190 E 2.3-16 . So wrong model match. Please consider to add separately if not yet included."
+},
+"https://www.classicdriver.com/en/car/mercedes-benz/sl/1997/1138843": {
+"d": "2026-12-27",
+"m": "1a2bc59ee4b7f3ea",
+"r": "price_off",
+"t": "Price on request…?"
 }
 }
