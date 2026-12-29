@@ -198,7 +198,7 @@ def main():
     out_c = []
     for g in cands.values():
         rm = REMARKS.get('cand:' + g['mk'] + '|' + g['md']) or {}
-        if rm.get('r') == 'irrelevant': continue          # the user marked this type as not relevant
+        if rm.get('r') == 'irrelevant' or rm.get('resolved'): continue   # marked not relevant, or the user's remark has been dealt with
         n = len(g['p']); med = st.median(g['p'])
         out_c.append({'mk': g['mk'], 'md': g['md'], 'n': n, 'med': round(med),
                       'p25': round(q(g['p'], .25)), 'p75': round(q(g['p'], .75)),

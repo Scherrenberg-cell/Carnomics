@@ -3,12 +3,14 @@
 "d": "2026-12-27",
 "m": "1a2bc5c7f072fd4a",
 "r": "existing",
+"resolved": "advert linked to the existing Carnomics model Alfa Romeo Spider Series 4 (1990-1993) (29 Dec 2026)",
 "t": "Alfa Romeo Spider 1.6"
 },
 "cand:Audi|CABRIOLET 5V": {
 "d": "2026-12-27",
 "m": "1a2bc5c9af9915f2",
 "r": "existing",
+"resolved": "advert linked to the existing model Audi Cabriolet B3/B4 (1991-2000) (29 Dec 2026)",
 "t": "Audi A4 1.8 5V Cabriolet"
 },
 "cand:Audi|S3 DOOR": {
@@ -16,6 +18,7 @@
 "fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5cc0c2fee19",
 "r": "add",
+"resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "Audi S3 1.8 Turbo (8L)"
 },
 "cand:BMW|523I EDITION": {
@@ -23,6 +26,7 @@
 "fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5ce50aa18d7",
 "r": "add",
+"resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "BMW 523i"
 },
 "cand:Citroën|C15 60": {
@@ -36,6 +40,7 @@
 "d": "2026-12-27",
 "m": "1a2bc5d03b52b9d7",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please ignore"
 },
 "cand:DMC|12": {
@@ -43,6 +48,7 @@
 "fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5d2b649a32c",
 "r": "add",
+"resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "De Lorean DMC-12"
 },
 "cand:Excalibur|SERIE IV": {
@@ -56,48 +62,56 @@
 "d": "2026-12-27",
 "m": "1a2bc5d989fe560d",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Replica. Please ignore"
 },
 "cand:Land Rover|LAND ROVER": {
 "d": "2026-12-27",
 "m": "1a2bc5db7ff9c107",
 "r": "existing",
+"resolved": "advert linked to the existing model Land Rover Series III (1971-1985) (29 Dec 2026)",
 "t": "Land Rover 1978"
 },
 "cand:Land Rover|SANTANA": {
 "d": "2026-12-27",
 "m": "1a2bc5de94c0cefe",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please ignore"
 },
 "cand:Land Rover|SERIES": {
 "d": "2026-12-27",
 "m": "1a2bc5dcf2d50f53",
 "r": "existing",
+"resolved": "advert linked to the existing model Land Rover Series III (1971-1985) (29 Dec 2026)",
 "t": "Land Rover Series 3"
 },
 "cand:Laverda|750 SFC": {
 "d": "2026-12-27",
 "m": "1a2bc5e0b4c86da9",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Motor bike. Please ignore"
 },
 "cand:Mazda|818": {
 "d": "2026-12-27",
 "m": "1a2bc5e2a9666198",
 "r": "existing",
+"resolved": "the 818 is the export name of the RX-3; advert linked to the existing model Mazda RX-3 (1971-1978) (29 Dec 2026)",
 "t": "Mazda 818 rotary version"
 },
 "cand:Mini|CLASSIC": {
 "d": "2026-12-27",
 "m": "1a2bc5e48858d9c9",
 "r": "existing",
+"resolved": "advert (Mini 40th Anniversary, 2000) linked to the existing model Mini Final Edition (2000) (29 Dec 2026)",
 "t": "Mini 40 Anniversary Edition"
 },
 "cand:Pilgrim|COBRA SUMO": {
 "d": "2026-12-27",
 "m": "1a2bc5e7ace752e7",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Restomod. Please ignore"
 },
 "cand:Puma|VW GTE": {
@@ -105,24 +119,28 @@
 "fixed": "added to the Carnomics database 28 Dec 2026",
 "m": "1a2bc5f5cd2e6846",
 "r": "add",
+"resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "The 1976 Puma GTE Tubarão is one of the most distinctive and collectible Brazilian sports cars ever made—a lightweight, fiberglass-bodied coupe heavily inspired by 1960s Italian GT designs (especially the Lamborghini Miura and Ferrari 275 GTB), built on simple, bulletproof air-cooled Volkswagen mechanicals. Typical EU value (late 2026): driver €15,000–20,000; good EU-registered €21,000–29,000; con"
 },
 "cand:Talbot|1100 VF": {
 "d": "2026-12-27",
 "m": "1a2bc5fcab106a8f",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please ignore"
 },
 "cand:Toyota|HILUX": {
 "d": "2026-12-27",
 "m": "1a2bc6013382ac39",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please ignore"
 },
 "cand:Toyota|LANDCRUISER TD": {
 "d": "2026-12-27",
 "m": "1a2bc603604893e5",
 "r": "irrelevant",
+"resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please ignore"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": {
