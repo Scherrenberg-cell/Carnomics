@@ -146,19 +146,22 @@
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": {
 "d": "2026-12-27",
 "m": "1a2bc5a90207bade",
-"r": "special",
+"r": "other",
+"resolved": "added as its own model Fiat Spider 2000 Turbo (1981-82) and linked (29 Dec 2026)",
 "t": "Special pristine example and indeed turbo version."
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFSYGHqLIJaqUjdkTYbGnXiNy9HUgbsZ-k5kZSMvYKxr33XPws7RoJwlxQJE6UK78KfZ-MkY18rCzELzHERTwNeOyLRCJO0NU6YDC2z80ziw": {
 "d": "2026-12-27",
 "m": "1a2bc58fce01a0ac",
 "r": "price_off",
+"resolved": "asking price corrected to EUR 23,000 (29 Dec 2026)",
 "t": "Asking price is 23000€."
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTgsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGP0iK8TDA7tuCP3dTNE9qNqazg0_BmEaaGbL-r9brocFa9nOOy0-A0Cw65g637yIrOVigkmTmGpDPQ0DYrbJdyQq8b0ez2glPG6gUdi_u9gsg6fg": {
 "d": "2026-12-27",
 "m": "1a2bc58940ab109b",
-"r": "special",
+"r": "other",
+"resolved": "added as its own model Audi 80 Competition (B4, 1994) and linked (29 Dec 2026)",
 "t": "Audi 80 (B4) Competition Quattro: homologation special, 2,500 built (1994), 2.0 16V 140 hp quattro, S2 bumpers. Values: driver €8,000–12,500; good €12,500–19,950; collector low-mileage €20,850–22,500+. Standard 80 B4 quattro €7,000–9,000."
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTksInQiOjcwMTEsInMiOjUxfQAzAAAAAAGSmhLbZhecnI95-8BZ1Kt9Wle2wbWjQECgJB-AFAxSf8aCM8wcyvMelhWNxuq3UMfg58yXpDJGMrME3J_Q1X49JjwWxmLYBy6_aC4P0N6cbUV_Fg": {
@@ -195,9 +198,8 @@
 "https://www.carandclassic.com/l/C2180722": {
 "d": "2026-12-27",
 "m": "1a2bc58b62a44c58",
-"nm": true,
-"r": "special",
-"resolved": "special series (Park Ward, 127 built), not comparable with the standard Silver Seraph value: left out of the price gaps and the market analysis (29 Dec 2026)",
+"r": "other",
+"resolved": "added as its own model Rolls-Royce Silver Seraph Park Ward (2000-02) and linked (29 Dec 2026)",
 "t": "Special series of 127. You can read more information via the link."
 },
 "https://www.carandclassic.com/l/C2197000": {
@@ -214,37 +216,45 @@
 "fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "m": "1a2bc569e61af337",
 "r": "other",
+"resolved": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "t": "This is indeed a rare Panda 4x4. So wrong model match. Please consider to add seperately in database."
 },
 "https://www.carandclassic.com/l/C2207649": {
 "d": "2026-12-27",
 "m": "1a2bc5ba432d6c9f",
 "r": "other",
-"t": "Right hand drive. Please ignore"
+"resolved": "right-hand drive: removed from the Deal Radar (29 Dec 2026)",
+"t": "Right hand drive. Please ignore",
+"x": true
 },
 "https://www.carandclassic.com/l/C2219735": {
 "d": "2026-12-27",
 "m": "1a2bc5b8f11c5642",
-"r": "special",
+"r": "other",
+"resolved": "added as its own model BMW E36 Coupé M Clubsport (1997-98) and linked (29 Dec 2026)",
 "t": "BMW E36 320i Coupé Clubsport: rare factory special edition (numbered). Genuine examples: driver/high-mileage €12,000–16,000; good original €16,000–22,000; collector-grade low-mileage €22,000–28,000+. Standard 320i E36 Coupé €8,000–16,800."
 },
 "https://www.carandclassic.com/l/C2220995": {
 "d": "2026-12-27",
 "m": "1a2bc5bc0018c427",
-"r": "special",
+"r": "other",
+"resolved": "added the E 55 AMG (W210) as its own model (it was matched to the E 50 AMG) and linked (29 Dec 2026)",
 "t": "Pristine example with rare Color combination. AMG version. Not sure if it is worth the asking price."
 },
 "https://www.carandclassic.com/l/C2221929": {
 "d": "2026-12-27",
 "m": "1a2bc597c39c249f",
 "r": "price_off",
+"resolved": "asking price looks unrealistic: left out of the market analysis; the advert stays listed (29 Dec 2026)",
 "t": "Asking price €26900? Pristine example but price seems unrealistically high."
 },
 "https://www.carandclassic.com/l/C2226534": {
 "d": "2026-12-27",
 "m": "1a2bc5a152bc324b",
 "r": "special",
-"t": "Special version. So ignore."
+"resolved": "special version: removed from the Deal Radar (matched to the 1303 LS Cabriolet) (29 Dec 2026)",
+"t": "Special version. So ignore.",
+"x": true
 },
 "https://www.carandclassic.com/l/C2244489": {
 "d": "2026-12-27",
@@ -267,6 +277,7 @@
 "fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "m": "1a2bc575e2353bdc",
 "r": "other",
+"resolved": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "t": "This is indeed a Mercedes-Benz 190 E 2.3-16 . So wrong model match. Please consider to add separately if not yet included."
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1983/1139049": {

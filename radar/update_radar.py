@@ -77,6 +77,10 @@ def apply_overrides(H):
         if r.get('ca'): x['kca'] = x['k']; x['cfca'] = 'high'
         else: x['kcn'] = x['k']; x['cfcn'] = 'high'
         if ca_key is None and isinstance(O.get(x.get('u')), dict): x['kca'] = None; x['cfca'] = None   # no such model in CA
+        o = O.get(x.get('u'))
+        if isinstance(o, dict) and 'cn' in o:          # Carnomics side set by hand: a key, or None when Carnomics has no such model
+            rc = rows.get(o['cn']) if o['cn'] else None
+            x['kcn'] = mkey(rc) if rc else None; x['cfcn'] = 'high' if rc else None
         n += 1
     if O: print(f'match overrides applied: {n} of {len(O)}')
     # Main match refresh: a listing whose main match is missing or low-confidence takes the confident match from

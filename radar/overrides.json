@@ -1,6 +1,10 @@
 {
  "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": "Mercedes-Benz|190 E 2.3 16|1983-1988",
- "https://www.carandclassic.com/l/C2197000": "Ford|Capri 2.8 Turbo|1981-1982",
+ "https://www.carandclassic.com/l/C2197000": {
+  "main": "Ford|Capri 2.8 Turbo|1981-1982",
+  "ca": "keep",
+  "cn": null
+ },
  "https://www.carandclassic.com/l/C2197002": {
   "main": "Fiat|Panda 4x4|1983-2003",
   "ca": null
@@ -10,5 +14,11 @@
  "https://www.carandclassic.com/l/C1785714": "Land Rover|Series III|1971-1985",
  "https://www.carandclassic.com/l/C2203371": "Mazda|RX-3|1971-1978",
  "https://www.carandclassic.com/l/C2123715": "Mini|Final Edition|2000-2000",
- "https://www.carandclassic.com/l/C2044121": "Audi|Cabriolet B3|1991-2000"
+ "https://www.carandclassic.com/l/C2044121": "Audi|Cabriolet B3|1991-2000",
+ "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": "Fiat|Spider 2000 Turbo|1981-1982",
+ "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTgsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGP0iK8TDA7tuCP3dTNE9qNqazg0_BmEaaGbL-r9brocFa9nOOy0-A0Cw65g637yIrOVigkmTmGpDPQ0DYrbJdyQq8b0ez2glPG6gUdi_u9gsg6fg": "Audi|80 Competition (B4)|1994-1994",
+ "https://www.carandclassic.com/l/C2219735": "BMW|E36 Coupé M Clubsport|1997-1998",
+ "https://www.carandclassic.com/l/C2220995": "Mercedes-Benz|E 55 AMG (W210)|1997-2002",
+ "https://www.carandclassic.com/l/C2180722": "Rolls-Royce|Silver Seraph Park Ward|2000-2002",
+ "https://www.carandclassic.com/l/C2226534": "Volkswagen|1303 LS Cabriolet|1972-1980"
 }
