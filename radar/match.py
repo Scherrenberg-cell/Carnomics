@@ -10,6 +10,7 @@ def toks(s):
         parts=re.findall(r'[a-z]+|\d+',x)
         if len(parts)>1 and not re.fullmatch(r'[a-z]\d{2,3}',x): out+= [p for p in parts if len(p)>=2]
     return [x for x in out if len(x)>=2 or x in ('e','c','s')]
+SPECIAL=set('evo evolution evoluzione csl clubsport finale superleggera scuderia speciale black gts'.split())
 SUF=set('sl slc se sel sec ce te cl clk slk sls gt gti gtd rs amg turbo csi ci c e s g ml'.split())
 STOP=set('the and with lhd rhd original restored saloon sedan klasse class series serie gen 1st 2nd new only km mi'.split())
 BODY={'convertible':'open','cabrio':'open','cabriolet':'open','roadster':'open','spider':'open','spyder':'open','volante':'open','coupe':'coupe','coupé':'coupe','targa':'targa','estate':'estate','touring':'estate','avant':'estate','kombi':'estate'}
@@ -41,6 +42,10 @@ def best(l):
         CH=re.compile(r'^(e|w|r|c|f|x|z|g|r)\d{2,3}$|^\d{3}$')
         paren=set(toks(' '.join(re.findall(r'\(([^)]*)\)',r['md']))))
         hit=[x for x in mt if x in lt and not re.fullmatch(r'\d',x)]
+        # rare special versions (e.g. 190E Evo II, CSL, Clubsport, Final Edition) are separate models: only an advert
+        # that names the special version may match them (29 Dec 2026, user remark on the 190E Evo II)
+        EVO={'evo','evolution','evoluzione'}
+        if any(x in SPECIAL and x not in lt and not (x in EVO and lt & EVO) for x in mt): continue
         if not hit: continue
         if all((x in paren and CH.match(x)) or re.fullmatch(r'(e|w|r)\d{2,3}',x) for x in hit): continue
         pen=0
