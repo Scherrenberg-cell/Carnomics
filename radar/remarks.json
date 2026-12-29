@@ -25,6 +25,12 @@
 "r": "add",
 "t": "BMW 523i"
 },
+"cand:Citroën|C15 60": {
+"d": "2026-12-28",
+"m": "1a2bcdab70b9affe",
+"r": "",
+"t": "Please remove because outside 10-100k range"
+},
 "cand:Clenet|SERIE VOLLEDIG": {
 "d": "2026-12-27",
 "m": "1a2bc5d03b52b9d7",
@@ -37,6 +43,12 @@
 "m": "1a2bc5d2b649a32c",
 "r": "add",
 "t": "De Lorean DMC-12"
+},
+"cand:Excalibur|SERIE IV": {
+"d": "2026-12-28",
+"m": "1a2bcdab70b9affe",
+"r": "",
+"t": "Please remove"
 },
 "cand:Jaguar|SS100 REPLICA": {
 "d": "2026-12-27",
@@ -215,6 +227,12 @@
 "m": "1a2bc575e2353bdc",
 "r": "other",
 "t": "This is indeed a Mercedes-Benz 190 E 2.3-16 . So wrong model match. Please consider to add separately if not yet included."
+},
+"https://www.classicdriver.com/en/car/mercedes-benz/sl/1983/1139049": {
+"d": "2026-12-27",
+"m": "1a2bcdab70b9affe",
+"r": "",
+"t": "Auction, not final selling price"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1997/1138843": {
 "d": "2026-12-27",
