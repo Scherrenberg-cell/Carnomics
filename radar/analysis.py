@@ -35,6 +35,8 @@ AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b
                      r'\bartcurial|\bdorotheum|\bcoys\b|\bsilverstone auctions|\broute ?66\b', re.I)
 
 PHOTOS = {}           # radar/photos.json: photo check per advert URL (see photos.py)
+NOT_MARKET = {'modified', 'special', 'condition_top', 'condition_poor', 'price_off', 'auction', 'wrong_match'}
+CHECKED = {}          # radar/checked.json: Carnomics models whose value was checked and deliberately differs from CA
 REMARKS = {}          # radar/remarks.json: the user's remarks per advert URL or 'cand:make|type' (see remarks.py)
 REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stronger version', 'modified': 'modified, restomod or replica',
           'auction': 'auction, no real asking price', 'condition_poor': 'project car or poor condition',
@@ -130,6 +132,9 @@ def main():
     except Exception: PHOTOS = {}
     try: REMARKS = json.load(open(os.path.join(HERE, 'remarks.json')))
     except Exception: REMARKS = {}
+    global CHECKED
+    try: CHECKED = json.load(open(os.path.join(HERE, 'checked.json')))
+    except Exception: CHECKED = {}
     T = json.load(open(os.path.join(HERE, 'table.json')))
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
@@ -140,8 +145,9 @@ def main():
             n_auc += 1; continue
         if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match':
             continue                                    # photo shows a different model: match is wrong, leave out
-        if (REMARKS.get(x.get('u')) or {}).get('x'):
-            continue                                    # the user's remark says to ignore this advert (restomod, RHD, no real price, gone)
+        rmx = REMARKS.get(x.get('u')) or {}
+        if rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET:
+            continue                                    # the user's remark says this advert is no market price (restomod, RHD, special, top condition, ...)
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
         f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
         if (x.get('km') is not None and x['km'] > MAX_KM) or (f3 if f3 else x['p']) < MIN_VALUE:
@@ -221,7 +227,8 @@ def main():
     ver = {}
     for x in H:
         kca, kcn = x.get('kca'), x.get('kcn')
-        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match': continue
+        rmx = REMARKS.get(x.get('u')) or {}
+        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET: continue
         if not kca or not kcn or x.get('cfca') == 'low' or x.get('cfcn') == 'low': continue
         a, c = tab.get(kca), tab.get(kcn)
         if not a or not c: continue
@@ -247,6 +254,8 @@ def main():
                            'ratio': round(r, 2), 'implied_base': round(g['base'] / r / 100) * 100,
                            'ca_model': max(g['ca'], key=g['ca'].get), 'ex': g['ex']})
             verify[-1]['same'] = same_model(g['md'], g['y'], verify[-1]['ca_model'])
+            ck = CHECKED.get(g['mk'] + '|' + g['md'] + '|' + g['y'])
+            if ck: verify[-1]['checked'] = ck           # value checked in the review and kept on purpose
             if not verify[-1]['same'] and (REMARKS.get('var:' + g['mk'] + '|' + g['md'] + '|' + verify[-1]['ca_model']) or {}).get('resolved'):
                 verify.pop()                            # the user's remark on this 'different variant' case has been dealt with
     verify.sort(key=lambda v: (not v['same'], -abs(v['ratio'] - 1)))

@@ -164,8 +164,9 @@
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTksInQiOjcwMTEsInMiOjUxfQAzAAAAAAGSmhLbZhecnI95-8BZ1Kt9Wle2wbWjQECgJB-AFAxSf8aCM8wcyvMelhWNxuq3UMfg58yXpDJGMrME3J_Q1X49JjwWxmLYBy6_aC4P0N6cbUV_Fg": {
 "d": "2026-12-27",
 "m": "1a2bc58dc7d6c783",
+"nm": true,
 "r": "other",
-"resolved": "match checked: it is the X300 XJR 4.0 Supercharged, as matched. The asking price is a dealer car with a 3-year warranty, so not a market price; left out of the price gaps (29 Dec 2026)",
+"resolved": "match checked: it is the X300 XJR 4.0 Supercharged, as matched. The asking price is a dealer car with a 3-year warranty, so not a market price; left out of the price gaps and the market analysis (29 Dec 2026)",
 "t": "Jaguar XJR6 Supercharged"
 },
 "https://links.autoscout24.com/a/zc/333/41432a9129c349db9407edae9c1785f9/810ba8f6397f4cffafc693283ae223fd": {
@@ -194,16 +195,18 @@
 "https://www.carandclassic.com/l/C2180722": {
 "d": "2026-12-27",
 "m": "1a2bc58b62a44c58",
+"nm": true,
 "r": "special",
-"resolved": "special series (Park Ward, 127 built), not comparable with the standard Silver Seraph value: left out of the price gaps (29 Dec 2026)",
+"resolved": "special series (Park Ward, 127 built), not comparable with the standard Silver Seraph value: left out of the price gaps and the market analysis (29 Dec 2026)",
 "t": "Special series of 127. You can read more information via the link."
 },
 "https://www.carandclassic.com/l/C2197000": {
 "d": "2026-12-27",
 "fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "m": "1a2bc5667d85745e",
+"nm": true,
 "r": "other",
-"resolved": "match corrected to Capri 2.8 Turbo (28 Dec); the asking price is far above the market for this car: left out of the price gaps (29 Dec 2026)",
+"resolved": "match corrected to Capri 2.8 Turbo (28 Dec); the asking price is far above the market for this car: left out of the price gaps and the market analysis (29 Dec 2026)",
 "t": "This is Ford Capri RS Turbo. So a wrong model match and has considerably higher value. Please check if available in current Carnomics database. Otherwise consider to add separately."
 },
 "https://www.carandclassic.com/l/C2197002": {
@@ -246,8 +249,9 @@
 "https://www.carandclassic.com/l/C2244489": {
 "d": "2026-12-27",
 "m": "1a2bc592ecd353b5",
+"nm": true,
 "r": "condition_top",
-"resolved": "300 km Charleston, top condition: explains the gap; left out of the price gaps (29 Dec 2026)",
+"resolved": "300 km Charleston, top condition: explains the gap; left out of the price gaps and the market analysis (29 Dec 2026)",
 "t": "Only 300 km. Charleston version"
 },
 "https://www.classicdriver.com/en/car/bmw/z3/1998/1142253": {

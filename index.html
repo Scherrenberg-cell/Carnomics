@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v321 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v322 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2468,6 +2468,15 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
   .mk-key span::before{content:'';display:inline-block;width:3px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:1px;background:var(--c)}
   .mk-vals{font-size:11px;color:var(--muted);line-height:1.5}
   .mk-vals .v-med{color:#111}.mk-vals .v-avg{color:#c62828}.mk-vals .v-ca{color:#1f5fbf}.mk-vals .v-cn{color:#2e7d32}
+  .mk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 8px}
+  .mk-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .mk-card .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .mk-card .v{font-size:22px;font-weight:700;color:var(--ink);margin:2px 0}
+  .mk-card .s{font-size:12px;color:var(--muted);line-height:1.4}
+  .mk-src{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px}
+  .mk-src b{color:var(--ink)}
+  .mk-src .mk-flag{background:#fff6d6;border:1px solid #d9a400;border-radius:6px;padding:1px 8px;color:#8a6a00}
+  .mk-ask{font-weight:700;font-size:15px}.mk-ask.hi{color:#c62828}.mk-ask.lo{color:#2e7d32}
   .mk-sum{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--muted);margin:6px 0 12px}
   .mk-sum b{color:var(--ink)}
   .mk-sum .mk-flag{background:#fff6d6;border:1px solid #d9a400;border-radius:6px;padding:1px 8px;color:#8a6a00}
@@ -2532,14 +2541,17 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
     <div class="radar-sub" id="radar-sub-market" hidden>
     <div class="pf-section" style="margin-top:22px">
       <h3>Market analysis</h3>
-      <p class="radar-note" style="margin-top:4px">Built from every advert the radar has seen so far (also those no longer shown),
-      refreshed every morning. Asking prices are not sale prices: read this as an indication of what sellers ask.</p>
-      <div class="mk-sum" id="mkSum"></div>
-      <h3 style="font-size:15px;margin-top:14px">Asking prices per model</h3>
-      <div class="mk-key"><span style="--c:#cfc8b8">asking prices, lowest to highest</span><span style="--c:#111">median asking price</span><span style="--c:#c62828">average asking price</span><span style="--c:#1f5fbf">Classic-Analytics value</span><span style="--c:#2e7d32">Carnomics value</span><span style="--c:transparent">values at condition 2.5 with mileage correction, median over the adverts</span></div>
+      <p class="radar-note" style="margin-top:4px">What sellers ask compared with what the cars are worth, from every advert the radar has
+      seen (also those no longer online), refreshed every morning. Asking prices are not sale prices; adverts you marked as no market
+      price (restomod, special version, top condition, auction, right-hand drive, price on request) are left out.</p>
+      <div class="mk-cards" id="mkSum"></div>
+      <div class="mk-src" id="mkSrc"></div>
+      <h3 style="font-size:15px;margin-top:20px">Asking prices per model</h3>
+      <p class="radar-note" style="margin:2px 0 6px">Models with 2 or more adverts. The bar runs from the lowest to the highest asking price;
+      the coloured marks show the median and average asking price and the value of the car in each database (condition 2.5, corrected for mileage).</p>
+      <div class="mk-key"><span style="--c:#cfc8b8">asking prices, lowest to highest</span><span style="--c:#111">median asking</span><span style="--c:#c62828">average asking</span><span style="--c:#1f5fbf">Classic-Analytics value</span><span style="--c:#2e7d32">Carnomics value</span></div>
       <div style="overflow-x:auto"><table class="garage-table" id="mkTable"><thead><tr>
-        <th>Model</th><th class="num">Adverts</th><th class="num">Median asking</th><th>Spread of asking prices (lowest &ndash; highest)</th>
-        <th class="num">Median km</th><th class="num">Asking &divide; value (cond. 2.5)</th></tr></thead><tbody id="mkBody"></tbody></table></div>
+        <th>Model</th><th>Asking prices</th><th class="num" title="Median asking price divided by the value at condition 2.5">Sellers ask</th></tr></thead><tbody id="mkBody"></tbody></table></div>
       <div id="mkReview"></div>
     </div>
     </div>
@@ -18854,9 +18866,13 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     var M=MARKET_DATA; if(!M||!$('mkBody')) return;
     var src=Object.keys(M.sources||{}).map(function(k){var v=M.sources[k];var t=esc(k)+': <b>'+v.n+'</b> adverts'+(v.ratio?', asking &asymp; <b>'+v.ratio.toFixed(2)+'&times;</b> value':'');
       return v.flag?{f:1,t:'&#9888; '+t+' &ndash; far from the typical ratio'+(v.gaps?', driven by '+v.gaps+' advert'+(v.gaps>1?'s':'')+' with a large price gap: <a href="#" data-rsub-go="gaps">see why</a>':'')}:{t:t};});
-    $('mkSum').innerHTML='<span><b>'+M.adverts+'</b> adverts seen, <b>'+M.matched+'</b> matched to a model</span>'+
-      (M.ratio_all?'<span>Typical asking price &asymp; <b>'+M.ratio_all.toFixed(2)+'&times;</b> the value at condition '+esc(M.cond||'3')+(M.ratio_ca?' (Classic-Analytics models <b>'+M.ratio_ca.toFixed(2)+'&times;</b>, Carnomics models <b>'+(M.ratio_cn||0).toFixed(2)+'&times;</b>)':'')+(M.ref_min?'; from '+M.n_ref+' adverts valued '+eur(M.ref_min)+' or more'+(M.ratio_raw?' (all adverts '+M.ratio_raw.toFixed(2)+'&times;, inflated by the &euro;10,000 search limit)':''):'')+'</span>':'')+(M.auctions?'<span><b>'+M.auctions+'</b> auction adverts left out</span>':'')+
-      src.map(function(o){return '<span'+(o.f?' class="mk-flag"':'')+'>'+o.t+'</span>';}).join('')+'<span>updated '+esc(M.updated)+'</span>';
+    var pct=function(q){ var d=Math.round((q-1)*100); return d===0?'at value':(d>0?d+'% above value':(-d)+'% below value'); };
+    $('mkSum').innerHTML=
+      '<div class="mk-card"><div class="l">Adverts seen</div><div class="v">'+M.adverts+'</div><div class="s">'+M.matched+' matched to a model</div></div>'+
+      (M.ratio_all?'<div class="mk-card"><div class="l">Sellers typically ask</div><div class="v">'+pct(M.ratio_all)+'</div><div class="s">'+M.ratio_all.toFixed(2)+'&times; the value at condition '+esc(M.cond||'2.5')+(M.n_ref?', from '+M.n_ref+' adverts valued '+eur(M.ref_min)+'+':'')+'</div></div>':'')+
+      (M.ratio_ca?'<div class="mk-card"><div class="l">By database</div><div class="v" style="font-size:16px;line-height:1.5">CA '+M.ratio_ca.toFixed(2)+'&times; &middot; Carnomics '+(M.ratio_cn||0).toFixed(2)+'&times;</div><div class="s">asking &divide; value for models valued by each database</div></div>':'')+
+      '<div class="mk-card"><div class="l">Left out</div><div class="v">'+((M.auctions||0))+'</div><div class="s">auction adverts (no selling price), plus adverts you marked as no market price</div></div>';
+    $('mkSrc').innerHTML='<span>Per source:</span>'+src.map(function(o){return '<span'+(o.f?' class="mk-flag"':'')+'>'+o.t+'</span>';}).join('')+'<span>updated '+esc(M.updated)+'</span>';
     /* Stap 512: de balk loopt van de laagste tot de hoogste vraagprijs. Liggen de waarden daarbuiten, dan rekt de schaal mee
        en beslaat de vraagprijsband een deel van de balk; de waarden blijven zo altijd zichtbaar. Strepen: zwart = mediaan,
        rood = gemiddelde, blauw = Classic-Analytics-waarde, groen = Carnomics-waarde (beide bij conditie COND, mediaan
@@ -18873,16 +18889,14 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
       h+='<b class="m-med" style="left:'+pos(r.med)+'%" title="median asking price"></b></div>';
       return h;
     }
+    var kE=function(v){ return v>=1e6?'\u20ac'+(v/1e6).toFixed(2)+'M':v>=1e4?'\u20ac'+Math.round(v/1000)+'k':'\u20ac'+(v/1000).toFixed(1)+'k'; };
     $('mkBody').innerHTML=(M.models||[]).length?M.models.map(function(r){
-      return '<tr><td><div class="rt">'+esc(r.mk)+' '+esc(r.md)+'</div><div class="rs">'+esc(r.y)+' &middot; '+(r.ca?'Classic-Analytics value':'Carnomics value')+'</div></td>'+
-        '<td class="num">'+r.n+'</td><td class="num">'+eur(r.med)+'</td>'+
-        '<td>'+mkMarks(r)+'<div class="mk-vals">'+eur(r.min)+' &ndash; '+eur(r.max)+
-          ' &middot; <span class="v-med">median '+eur(r.med)+'</span>'+(r.avg!=null?' &middot; <span class="v-avg">average '+eur(r.avg)+'</span>':'')+
-          (r.vca!=null?' &middot; <span class="v-ca">Classic-Analytics '+eur(r.vca)+'</span>':'')+
-          (r.vcn!=null?' &middot; <span class="v-cn">Carnomics '+eur(r.vcn)+'</span>':'')+'</div></td>'+
-        '<td class="num">'+(r.km!=null?Math.round(r.km).toLocaleString('en-GB'):'&ndash;')+'</td>'+
-        '<td class="num">'+r.ratio.toFixed(2)+'&times;</td></tr>';
-    }).join(''):'<tr><td colspan="6">Not enough adverts per model yet (2 or more needed).</td></tr>';
+      var q=r.ratio, cls=q>=1.6?'hi':q<0.95?'lo':'';
+      return '<tr><td><div class="rt">'+esc(r.mk)+' '+esc(r.md)+'</div><div class="rs">'+esc(r.y)+' &middot; '+r.n+' adverts'+(r.km!=null?' &middot; median '+Math.round(r.km).toLocaleString('en-GB')+' km':'')+'</div></td>'+
+        '<td style="min-width:260px">'+mkMarks(r)+'<div class="mk-vals">Asking '+kE(r.min)+' &ndash; '+kE(r.max)+' &middot; <span class="v-med">median '+kE(r.med)+'</span>'+(r.avg!=null&&r.n>2?' &middot; <span class="v-avg">average '+kE(r.avg)+'</span>':'')+
+          '<br>Value '+(r.vca!=null?'<span class="v-ca">Classic-Analytics '+kE(r.vca)+'</span>':'')+(r.vca!=null&&r.vcn!=null?' &middot; ':'')+(r.vcn!=null?'<span class="v-cn">Carnomics '+kE(r.vcn)+'</span>':'')+'</div></td>'+
+        '<td class="num"><div class="mk-ask '+cls+'">'+pct(q)+'</div><div class="rs">'+q.toFixed(2)+'&times; the '+(r.ca?'Classic-Analytics':'Carnomics')+' value</div></td></tr>';
+    }).join(''):'<tr><td colspan="3">Not enough adverts per model yet (2 or more needed).</td></tr>';
     $('mkCandBody').innerHTML=(M.candidates||[]).length?M.candidates.map(function(c){
       var ex=(c.ex||[])[0];
       return '<tr><td><div class="rt">'+esc(c.mk)+' '+esc(c.md)+'</div>'+(c.req?'<span class="radar-tag deal">You asked to add this</span>':c.ready?'<span class="radar-tag deal">Candidate to add</span>':'')+'</td>'+
@@ -18929,14 +18943,21 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
         '<td>'+(ex?'<a href="'+esc(ex.u)+'" target="_blank" rel="noopener">'+esc((ex.t||'').slice(0,38))+'&nbsp;&#8599;</a><div class="rs">Classic-Analytics '+eur(ex.vca)+' &middot; Carnomics '+eur(ex.vcn)+'</div>':'')+'</td>'+
         '<td style="min-width:220px">'+noteHTML(vk(v))+'</td></tr>'; }).join('')+'</tbody></table></div>'
       :'<p class="radar-note">No adverts where the two databases matched differently named models. Cases you commented on and that have been dealt with are no longer listed.</p>';
+    var open=vs.filter(function(v){return !v.checked;}), done=vs.filter(function(v){return v.checked;});
+    function cRows(list,withNote){ return list.map(function(v){ var ex=(v.ex||[])[0], hi=v.ratio>=1;
+      return '<tr><td><div class="rt">'+esc(v.mk)+' '+esc(v.md)+'</div><div class="rs">'+esc(v.y)+' &middot; Classic-Analytics: '+esc(v.ca_model)+'</div></td>'+
+        '<td class="num"><div class="mk-ask '+(hi?'hi':'lo')+'">'+(hi?Math.round((v.ratio-1)*100)+'% higher':Math.round((1-v.ratio)*100)+'% lower')+'</div><div class="rs">Carnomics base '+eur(v.base)+'; CA level '+eur(v.implied_base)+'</div></td>'+
+        '<td>'+(ex?'<a href="'+esc(ex.u)+'" target="_blank" rel="noopener">'+esc((ex.t||'').slice(0,38))+'&nbsp;&#8599;</a><div class="rs">'+v.n+' advert'+(v.n>1?'s':'')+' &middot; CA '+eur(ex.vca)+' &middot; Carnomics '+eur(ex.vcn)+'</div>':'')+
+        (withNote?'<div class="rs" style="margin-top:4px">'+esc(v.checked)+'</div>':'')+'</td></tr>'; }).join(''); }
+    var cHead='<div style="overflow-x:auto"><table class="garage-table"><thead><tr><th>Model</th><th class="num">Carnomics value vs Classic-Analytics</th><th>Example advert</th></tr></thead><tbody>';
     $('mkReview').innerHTML=
-      '<h3 style="font-size:15px;margin-top:22px">Carnomics values to verify</h3><p class="radar-note" style="margin-top:4px">The Carnomics database is still being built. '+
-      'Where an advert matches a model in both databases, the two values for the same car are compared. A Carnomics value 25% or more above or below '+
-      'the Classic-Analytics value is listed here, to be checked against market data before the Carnomics base value is changed. Nothing is changed automatically.</p>'+
-      (vs.length?'<h3 style="font-size:14px;margin-top:10px">Same model in both databases</h3>'+vHead+vRows(vs)+'</tbody></table></div>':'<p class="radar-note">No large differences for models that are in both databases.</p>')+
+      '<h3 style="font-size:15px;margin-top:24px">Carnomics vs Classic-Analytics: values to check</h3><p class="radar-note" style="margin-top:2px">Adverts that match the same model in both databases, '+
+      'where the Carnomics value is 25% or more above or below the Classic-Analytics value. Nothing is changed automatically.</p>'+
+      (open.length?cHead+cRows(open,false)+'</tbody></table></div>':'<p class="radar-note">No open differences.</p>')+
+      (done.length?'<details style="margin-top:8px"><summary class="radar-note" style="cursor:pointer">'+done.length+' difference'+(done.length>1?'s':'')+' checked and kept on purpose</summary>'+cHead+cRows(done,true)+'</tbody></table></div></details>':'')+
       (vd.length?'<p class="radar-note" style="margin-top:10px">'+vd.length+' model'+(vd.length>1?'s':'')+' where the two databases matched differently named models: see <a href="#" data-rsub-go="variant">Different variant?</a></p>':'')+
-      ((M.review||[]).length?'<h3 style="font-size:14px;margin-top:14px">Adverts far from the Classic-Analytics ratio</h3><ul class="radar-note">'+
-      M.review.map(function(r){return '<li>'+esc(r.mk)+' '+esc(r.md)+' ('+esc(r.y)+'): '+r.n+' adverts suggest a base value near '+eur(r.implied_base)+' instead of '+eur(r.base)+'</li>';}).join('')+'</ul>':'');
+      ((M.review||[]).length?'<h3 style="font-size:15px;margin-top:20px">Models whose adverts point to another value</h3><ul class="radar-note">'+
+      M.review.map(function(r){return '<li>'+esc(r.mk)+' '+esc(r.md)+' ('+esc(r.y)+'): '+r.n+' adverts point to a base value near '+eur(r.implied_base)+' instead of '+eur(r.base)+'</li>';}).join('')+'</ul>':'');
   }
   /* Stap 499 (27 dec 2026): vraagprijs naast de Classic-Analytics- en Carnomics-waarde als balken op dezelfde schaal.
      De verticale lijn markeert de vraagprijs; het percentage zegt hoeveel de waarde boven (groen) of onder (rood) de vraagprijs ligt. */

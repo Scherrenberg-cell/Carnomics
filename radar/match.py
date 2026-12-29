@@ -9,8 +9,8 @@ def toks(s):
         out.append(x)
         parts=re.findall(r'[a-z]+|\d+',x)
         if len(parts)>1 and not re.fullmatch(r'[a-z]\d{2,3}',x): out+= [p for p in parts if len(p)>=2]
-    return [x for x in out if len(x)>=2 or x in ('e','c','s')]
-SPECIAL=set('evo evolution evoluzione csl clubsport finale superleggera scuderia speciale black gts'.split())
+    return [x for x in out if len(x)>=2 or x in ('e','c','s','m')]
+SPECIAL=set('m evo evolution evoluzione csl clubsport finale superleggera scuderia speciale black gts'.split())
 SUF=set('sl slc se sel sec ce te cl clk slk sls gt gti gtd rs amg turbo csi ci c e s g ml'.split())
 STOP=set('the and with lhd rhd original restored saloon sedan klasse class series serie gen 1st 2nd new only km mi'.split())
 BODY={'convertible':'open','cabrio':'open','cabriolet':'open','roadster':'open','spider':'open','spyder':'open','volante':'open','coupe':'coupe','coupé':'coupe','targa':'targa','estate':'estate','touring':'estate','avant':'estate','kombi':'estate'}
