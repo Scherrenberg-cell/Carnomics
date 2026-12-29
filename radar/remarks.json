@@ -28,7 +28,8 @@
 "cand:Citroën|C15 60": {
 "d": "2026-12-28",
 "m": "1a2bcdab70b9affe",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please remove because outside 10-100k range"
 },
 "cand:Clenet|SERIE VOLLEDIG": {
@@ -47,7 +48,8 @@
 "cand:Excalibur|SERIE IV": {
 "d": "2026-12-28",
 "m": "1a2bcdab70b9affe",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please remove"
 },
 "cand:Jaguar|SS100 REPLICA": {
@@ -145,24 +147,30 @@
 "d": "2026-12-27",
 "m": "1a2bc58dc7d6c783",
 "r": "other",
+"resolved": "match checked: it is the X300 XJR 4.0 Supercharged, as matched. The asking price is a dealer car with a 3-year warranty, so not a market price; left out of the price gaps (29 Dec 2026)",
 "t": "Jaguar XJR6 Supercharged"
 },
 "https://links.autoscout24.com/a/zc/333/5271510b2446454c8b402fb3ffb07f21/387155a0d091419aa860a91b2ef69402": {
 "d": "2026-12-27",
 "m": "1a2bc5c116336e70",
 "r": "other",
-"t": "Please ignore. RHD"
+"resolved": "right-hand drive: left out of the price gaps and the ratios (29 Dec 2026)",
+"t": "Please ignore. RHD",
+"x": true
 },
 "https://www.carandclassic.com/l/C2177498": {
 "d": "2026-12-27",
 "m": "1a2bc595a8fa3551",
 "r": "modified",
-"t": "Restomod. Please ignore"
+"resolved": "restomod: left out of the price gaps and the ratios (29 Dec 2026)",
+"t": "Restomod. Please ignore",
+"x": true
 },
 "https://www.carandclassic.com/l/C2180722": {
 "d": "2026-12-27",
 "m": "1a2bc58b62a44c58",
 "r": "special",
+"resolved": "special series (Park Ward, 127 built), not comparable with the standard Silver Seraph value: left out of the price gaps (29 Dec 2026)",
 "t": "Special series of 127. You can read more information via the link."
 },
 "https://www.carandclassic.com/l/C2197000": {
@@ -170,6 +178,7 @@
 "fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "m": "1a2bc5667d85745e",
 "r": "other",
+"resolved": "match corrected to Capri 2.8 Turbo (28 Dec); the asking price is far above the market for this car: left out of the price gaps (29 Dec 2026)",
 "t": "This is Ford Capri RS Turbo. So a wrong model match and has considerably higher value. Please check if available in current Carnomics database. Otherwise consider to add separately."
 },
 "https://www.carandclassic.com/l/C2197002": {
@@ -213,13 +222,16 @@
 "d": "2026-12-27",
 "m": "1a2bc592ecd353b5",
 "r": "condition_top",
+"resolved": "300 km Charleston, top condition: explains the gap; left out of the price gaps (29 Dec 2026)",
 "t": "Only 300 km. Charleston version"
 },
 "https://www.classicdriver.com/en/car/bmw/z3/1998/1142253": {
 "d": "2026-12-27",
 "m": "1a2bc57b12f2ea00",
 "r": "other",
-"t": "The link is no longer valid. However, it shows a list of different BMW Z3 offered. Could you included them in your analysis?"
+"resolved": "advert no longer online; removed from the radar. Other Z3 adverts come in through the alerts (29 Dec 2026)",
+"t": "The link is no longer valid. However, it shows a list of different BMW Z3 offered. Could you included them in your analysis?",
+"x": true
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
 "d": "2026-12-27",
@@ -231,13 +243,17 @@
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1983/1139049": {
 "d": "2026-12-27",
 "m": "1a2bcdab70b9affe",
-"r": "",
-"t": "Auction, not final selling price"
+"r": "auction",
+"resolved": "auction listing (Route 66 Auctions), not a selling price: left out of the ratios and the price gaps (29 Dec 2026)",
+"t": "Auction, not final selling price",
+"x": true
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1997/1138843": {
 "d": "2026-12-27",
 "m": "1a2bc59ee4b7f3ea",
 "r": "price_off",
-"t": "Price on request…?"
+"resolved": "price on request, no real asking price: left out of the price gaps and the ratios (29 Dec 2026)",
+"t": "Price on request…?",
+"x": true
 }
 }

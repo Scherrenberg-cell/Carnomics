@@ -140,6 +140,8 @@ def main():
             n_auc += 1; continue
         if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match':
             continue                                    # photo shows a different model: match is wrong, leave out
+        if (REMARKS.get(x.get('u')) or {}).get('x'):
+            continue                                    # the user's remark says to ignore this advert (restomod, RHD, no real price, gone)
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
         f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
         if (x.get('km') is not None and x['km'] > MAX_KM) or (f3 if f3 else x['p']) < MIN_VALUE:
@@ -209,6 +211,7 @@ def main():
     for x, m, f3 in rows:
         if not f3 or not gq: continue
         dev = x['p'] / f3 / gq
+        if (REMARKS.get(x.get('u')) or {}).get('resolved'): continue   # the user's remark on this gap has been dealt with
         if dev >= GAP_HI or dev <= GAP_LO:
             gaps.append({'t': x.get('t'), 'u': x.get('u'), 'src': x['src'], 'p': x['p'], 'y': x.get('y'),
                          'mk': m['mk'], 'md': m['md'], 'my': m['y'], 'val25': round(f3), 'ratio': round(x['p'] / f3, 2),

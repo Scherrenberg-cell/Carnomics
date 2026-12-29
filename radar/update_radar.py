@@ -147,7 +147,10 @@ def main(mail_dir):
     apply_overrides(H)
     json.dump(hist, open(hist_path, 'w'), ensure_ascii=False, separators=(',', ':'))
     cutoff = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
-    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff]
+    try: REM = json.load(open(os.path.join(HERE, 'remarks.json')))
+    except Exception: REM = {}
+    # adverts the user asked to ignore (remark marked 'x': gone, restomod, RHD, no real price) stay in the history only
+    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x')]
     radar = {'updated': datetime.date.today().strftime('%d %b %Y'),
              'source': 'Old Cars Data (Car & Classic) and AutoScout24 / mobile.de / Classic Driver saved-search alerts',
              'listings': live}
