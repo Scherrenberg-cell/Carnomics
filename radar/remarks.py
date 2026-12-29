@@ -14,6 +14,7 @@ import json, os, re, sys, glob, html
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'remarks.json')
 AD = {'wrong_match', 'special', 'modified', 'auction', 'condition_poor', 'condition_top', 'price_off', 'value_wrong', 'other'}
 CAND = {'add', 'existing', 'irrelevant', 'grouping', 'other'}
+VAR = {'same', 'different', 'special', 'value_wrong', 'other'}   # 'var:' keys: the 'Different variant?' tab
 
 def text_of(m):
     t = m.get('plaintextBody') or ''
@@ -31,7 +32,7 @@ def blocks(t):
         r = re.search(r'^\s*Reason:.*\[([a-z_]+)\]\s*$', b, re.M)
         c = re.search(r'^\s*Comment(?:\s*\(([\d-]+)\))?:\s*(.*)$', b, re.M | re.S)
         code = r.group(1) if r else ''
-        ok = CAND if key.startswith('cand:') else AD
+        ok = CAND if key.startswith('cand:') else VAR if key.startswith('var:') else AD
         if code and code not in ok: code = 'other'
         txt = (c.group(2).strip() if c else '')
         txt = re.split(r'\n\s*\n', txt)[0].strip()          # stop at the first blank line (signatures, quoted text)
@@ -48,7 +49,7 @@ def main(d):
         if '[Carnomics comment]' not in (m.get('subject') or ''): continue
         day = (m.get('date') or '')[:10]
         for key, code, txt, cd in blocks(text_of(m)):
-            if not (key.startswith('cand:') or key.startswith('http')): continue
+            if not (key.startswith('cand:') or key.startswith('var:') or key.startswith('http')): continue
             prev = R.get(key)
             d0 = cd or day
             if prev and (prev.get('m') == m.get('id') or (prev.get('t') == txt and prev.get('d') == d0)):

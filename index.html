@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Carnomics v320 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
+<!-- Carnomics v321 (c) 2026 CircuBizz CommV. All rights reserved. No reuse without written permission. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2490,6 +2490,7 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
       <button type="button" class="assess-mode-btn active" data-rsub="list" role="tab" aria-selected="true">Price comparison</button>
       <button type="button" class="assess-mode-btn" data-rsub="market" role="tab" aria-selected="false">Market analysis</button>
       <button type="button" class="assess-mode-btn" data-rsub="gaps" role="tab" aria-selected="false">Large price gaps</button>
+      <button type="button" class="assess-mode-btn" data-rsub="variant" role="tab" aria-selected="false">Different variant?</button>
       <button type="button" class="assess-mode-btn" data-rsub="cand" role="tab" aria-selected="false">Not in Carnomics database yet</button>
       <button type="button" class="assess-mode-btn" data-rsub="defs" role="tab" aria-selected="false">What the figures mean</button>
     </div>
@@ -2547,6 +2548,18 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
       <div id="mkGaps"></div>
     </div>
     </div>
+    <!-- 29 dec 2026: "Possibly a different variant" uit Market analysis naar een eigen subtab, met opmerkingen -->
+    <div class="radar-sub" id="radar-sub-variant" hidden>
+    <div class="pf-section" style="margin-top:22px">
+      <h3>Possibly a different variant</h3>
+      <p class="radar-note" style="margin-top:4px">Adverts that match a model in both databases, where the two models have different
+      names and their values differ by 25% or more. Often one database matched a different variant (a special edition, another engine or
+      body). Check the model match before the value. Add a remark when you know which match is right: it is used to correct the matching
+      and, where needed, the values.</p>
+      <div class="rn-bar radar-notes-bar"></div>
+      <div id="mkVariant"></div>
+    </div>
+    </div>
     <div class="radar-sub" id="radar-sub-cand" hidden>
     <div class="pf-section" style="margin-top:22px">
       <h3>Not in the Carnomics database yet</h3>
@@ -2597,7 +2610,7 @@ select, input[type=number] { font-size: 16px; } /* prevent auto-zoom on iOS */
         yearly value growth minus Cost/yr as a share of the value. A: appreciation covers the cost of keeping the car; B: nearly
         (within 2% of value a year); C: up to 5%; D: up to 12%; E: more. It rates the model as an ownership proposition, not this
         advert&rsquo;s price.</dd>
-        <dt>Your remarks</dt><dd>Under a car, in <i>Large price gaps</i> and in <i>Not in Carnomics database yet</i> you can add a remark with its
+        <dt>Your remarks</dt><dd>Under a car, in <i>Large price gaps</i>, <i>Different variant?</i> and <i>Not in Carnomics database yet</i> you can add a remark with its
         main reason (for example <i>wrong model match</i>, <i>special version</i>, <i>add to the database</i>). Emailed remarks are read every morning:
         a wrong match or an auction is then left out of the market analysis, a type marked <i>not relevant</i> is hidden, and the other reasons are
         shown with the advert and used to improve the matching, the values and the database. A received remark shows a &#10003;. Use <i>Add remark</i> under a car to note what is wrong or right: a wrong model match, a
@@ -18651,20 +18664,26 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     ['condition_top','Exceptional condition or very low mileage'],['price_off','Unrealistic asking price'],['value_wrong','Carnomics value looks wrong'],['other','Other']];
   var CAND_R=[['','Main reason (optional)'],['add','Add to the Carnomics database'],['existing','Is an existing model (give which)'],
     ['irrelevant','Not relevant (kit car, replica, non-EU model, not a car)'],['grouping','Wrongly grouped type'],['other','Other']];
-  function rLabel(kind,code){ var l=(kind==='cand'?CAND_R:AD_R).filter(function(o){return o[0]===code;})[0]; return code&&l?l[1]:''; }
+  var VAR_R=[['','Main reason (optional)'],['same','Same car: the two values should agree'],['different','Different variant: one match is wrong (say which)'],
+    ['special','Special version: should be a separate model'],['value_wrong','One of the values looks wrong'],['other','Other']];
+  function rLabel(kind,code){ var l=(kind==='cand'?CAND_R:kind==='var'?VAR_R:AD_R).filter(function(o){return o[0]===code;})[0]; return code&&l?l[1]:''; }
   var NOTES={}; try{NOTES=JSON.parse(localStorage.getItem('carnomicsRadarNotes')||'{}')||{};}catch(e){NOTES={};}
   var REM={};   /* opmerkingen die al zijn ontvangen en verwerkt (radar/remarks.json) */
   var EDITING=null;
   function saveNotes(){ try{localStorage.setItem('carnomicsRadarNotes',JSON.stringify(NOTES));}catch(e){} }
-  function kindOf(k){ return String(k).indexOf('cand:')===0?'cand':'ad'; }
+  function kindOf(k){ k=String(k); return k.indexOf('cand:')===0?'cand':k.indexOf('var:')===0?'var':'ad'; }
   function ctxOf(k){
     var M=(typeof MARKET_DATA!=='undefined'&&MARKET_DATA)||{};
     if(kindOf(k)==='cand') return (M.candidates||[]).filter(function(c){return 'cand:'+c.mk+'|'+c.md===k;})[0]||null;
+    if(kindOf(k)==='var') return (M.verify||[]).filter(function(v){return !v.same&&'var:'+v.mk+'|'+v.md+'|'+v.ca_model===k;})[0]||null;
     return RADAR_DATA.listings.filter(function(l){return l.u===k;})[0]||(M.gaps||[]).filter(function(g){return g.u===k;})[0]||null;
   }
   function noteText(k){
     var n=NOTES[k]; if(!n) return ''; var kind=kindOf(k), c=ctxOf(k)||{}, head;
-    if(kind==='cand'){
+    if(kind==='var'){
+      var vx=(c.ex||[])[0];
+      head='Possibly a different variant: Carnomics '+(c.mk||'')+' '+(c.md||'')+' ('+(c.y||'')+') vs Classic-Analytics '+(c.ca_model||'')+'\nAdverts: '+(c.n||'?')+' | Carnomics/CA '+(c.ratio||'?')+(vx?'\nExample: '+vx.t+' '+vx.u+' (CA EUR '+vx.vca+', Carnomics EUR '+vx.vcn+')':'');
+    } else if(kind==='cand'){
       var ex=(c.ex||[])[0];
       head='Car type (not in Carnomics database): '+(c.mk||'')+' '+(c.md||'')+'\nAdverts: '+(c.n||'?')+(c.yr?' | years '+c.yr.join('-'):'')+(c.med?' | median asking EUR '+c.med:'')+(ex?'\nExample: '+ex.t+' '+ex.u:'');
     } else if(c.mk&&(c.val25!=null||c.val3!=null)){
@@ -18695,9 +18714,9 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
   }
   function noteHTML(k){
     if(!k) return '';
-    var kind=kindOf(k), n=NOTES[k], q=esc(k), R=kind==='cand'?CAND_R:AD_R, rec=REM[k];
+    var kind=kindOf(k), n=NOTES[k], q=esc(k), R=kind==='cand'?CAND_R:kind==='var'?VAR_R:AD_R, rec=REM[k];
     if(EDITING===k) return '<div class="rn-edit" data-k="'+q+'"><select class="rn-reason">'+R.map(function(o){return '<option value="'+o[0]+'"'+((n&&n.r===o[0])?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>'+
-      '<textarea placeholder="'+(kind==='cand'?'E.g. this is a Lancia Delta HF Integrale; worth adding, many adverts':'E.g. wrong model: this is the 3.6 version; value looks too low; rust visible on photos')+'">'+esc(n?n.t:'')+'</textarea>'+
+      '<textarea placeholder="'+(kind==='cand'?'E.g. this is a Lancia Delta HF Integrale; worth adding, many adverts':kind==='var'?'E.g. the advert is a regular 190E 1.8, not the Evo II; the Classic-Analytics match is right':'E.g. wrong model: this is the 3.6 version; value looks too low; rust visible on photos')+'">'+esc(n?n.t:'')+'</textarea>'+
       '<div><button type="button" data-act="save" data-k="'+q+'">Save</button><button type="button" data-act="cancel" data-k="'+q+'">Cancel</button>'+
       (n?'<button type="button" data-act="del" data-k="'+q+'">Delete</button>':'')+'</div></div>';
     var recH=rec?'<div class="rs">&#10003; Remark received '+esc(rec.d||'')+(rec.r?': <b>'+esc(rLabel(kind,rec.r)||rec.r)+'</b>':'')+(rec.t?' &ndash; '+esc(rec.t):'')+'</div>':'';
@@ -18900,12 +18919,22 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     var vHead='<div style="overflow-x:auto"><table class="garage-table"><thead><tr><th>Carnomics model</th><th>Classic-Analytics model</th><th class="num">Adverts</th>'+
       '<th class="num" title="Carnomics value divided by the Classic-Analytics value of the same adverts">Carnomics &divide; CA</th><th class="num" title="Carnomics base value that would give the Classic-Analytics value">Base value per CA</th><th>Example</th></tr></thead><tbody>';
     var vs=V.filter(function(v){return v.same;}), vd=V.filter(function(v){return !v.same;});
+    var vk=function(v){return 'var:'+v.mk+'|'+v.md+'|'+v.ca_model;};
+    $('mkVariant').innerHTML=vd.length?'<div style="overflow-x:auto"><table class="garage-table"><thead><tr><th>Carnomics model</th><th>Classic-Analytics model</th><th class="num">Adverts</th>'+
+      '<th class="num" title="Carnomics value divided by the Classic-Analytics value of the same adverts">Carnomics &divide; CA</th><th>Example</th><th>Your remark</th></tr></thead><tbody>'+
+      vd.map(function(v){ var ex=(v.ex||[])[0];
+        return '<tr><td><div class="rt">'+esc(v.mk)+' '+esc(v.md)+'</div><div class="rs">'+esc(v.y)+' &middot; base value '+eur(v.base)+'</div></td>'+
+        '<td>'+esc(v.ca_model)+'</td><td class="num">'+v.n+'</td>'+
+        '<td class="num"><span class="'+(v.ratio>=1?'radar-neg':'radar-pos')+'">'+v.ratio.toFixed(2)+'&times;</span></td>'+
+        '<td>'+(ex?'<a href="'+esc(ex.u)+'" target="_blank" rel="noopener">'+esc((ex.t||'').slice(0,38))+'&nbsp;&#8599;</a><div class="rs">Classic-Analytics '+eur(ex.vca)+' &middot; Carnomics '+eur(ex.vcn)+'</div>':'')+'</td>'+
+        '<td style="min-width:220px">'+noteHTML(vk(v))+'</td></tr>'; }).join('')+'</tbody></table></div>'
+      :'<p class="radar-note">No adverts where the two databases matched differently named models. Cases you commented on and that have been dealt with are no longer listed.</p>';
     $('mkReview').innerHTML=
       '<h3 style="font-size:15px;margin-top:22px">Carnomics values to verify</h3><p class="radar-note" style="margin-top:4px">The Carnomics database is still being built. '+
       'Where an advert matches a model in both databases, the two values for the same car are compared. A Carnomics value 25% or more above or below '+
       'the Classic-Analytics value is listed here, to be checked against market data before the Carnomics base value is changed. Nothing is changed automatically.</p>'+
       (vs.length?'<h3 style="font-size:14px;margin-top:10px">Same model in both databases</h3>'+vHead+vRows(vs)+'</tbody></table></div>':'<p class="radar-note">No large differences for models that are in both databases.</p>')+
-      (vd.length?'<h3 style="font-size:14px;margin-top:14px">Possibly a different variant</h3><p class="radar-note" style="margin-top:2px">The two databases matched models with different names: check the model match before the value.</p>'+vHead+vRows(vd)+'</tbody></table></div>':'')+
+      (vd.length?'<p class="radar-note" style="margin-top:10px">'+vd.length+' model'+(vd.length>1?'s':'')+' where the two databases matched differently named models: see <a href="#" data-rsub-go="variant">Different variant?</a></p>':'')+
       ((M.review||[]).length?'<h3 style="font-size:14px;margin-top:14px">Adverts far from the Classic-Analytics ratio</h3><ul class="radar-note">'+
       M.review.map(function(r){return '<li>'+esc(r.mk)+' '+esc(r.md)+' ('+esc(r.y)+'): '+r.n+' adverts suggest a base value near '+eur(r.implied_base)+' instead of '+eur(r.base)+'</li>';}).join('')+'</ul>':'');
   }
@@ -18994,7 +19023,7 @@ var MARKET_DATA = {"updated":"25 Dec 2026","adverts":171,"matched":126,"ratio_al
     var t=e.target&&e.target.closest&&e.target.closest('[data-rsub],[data-rsub-go]'); if(!t||!pg.contains(t)) return;
     e.preventDefault(); showSub(t.getAttribute('data-rsub')||t.getAttribute('data-rsub-go')); window.scrollTo({top:Math.min(window.scrollY,pg.getBoundingClientRect().top+window.scrollY-60)});
   });
-  function onPg(e){ if(e.target&&e.target.closest&&e.target.closest('.rn-edit,#mkGaps,#mkCand')) return; render(); }
+  function onPg(e){ if(e.target&&e.target.closest&&e.target.closest('.rn-edit,#mkGaps,#mkCand,#mkVariant')) return; render(); }
   pg.addEventListener('input',onPg); pg.addEventListener('change',onPg);
   function rerender(){ render(); renderMarket(); }
   pg.addEventListener('click',function(e){

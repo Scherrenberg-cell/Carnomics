@@ -247,6 +247,8 @@ def main():
                            'ratio': round(r, 2), 'implied_base': round(g['base'] / r / 100) * 100,
                            'ca_model': max(g['ca'], key=g['ca'].get), 'ex': g['ex']})
             verify[-1]['same'] = same_model(g['md'], g['y'], verify[-1]['ca_model'])
+            if not verify[-1]['same'] and (REMARKS.get('var:' + g['mk'] + '|' + g['md'] + '|' + verify[-1]['ca_model']) or {}).get('resolved'):
+                verify.pop()                            # the user's remark on this 'different variant' case has been dealt with
     verify.sort(key=lambda v: (not v['same'], -abs(v['ratio'] - 1)))
     srcs = {}
     for x, m, f3 in rows:
