@@ -40,7 +40,7 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 
 ## Tracked models
 
-- `tracked.py` + `tracked_base.json`: usual asking price per mileage for a few exact models (Honda Civic Type R FL5, Lotus Elise 240, Mazda MX-5 NA 1.6), from the full AutoScout24 offering of 30 Dec 2026 plus the daily alerts of the user's own searches. `analysis.py` writes the result to `market.json` (`tracked`); the app shows it in the market analysis. It never changes database values. The FL5 and the Elise 240 have their own condition and mileage factors in the app (`MARKET_CURVE` in index.html, v339); `table.json` holds the same factors, so take them from the app when it is regenerated. Cars built after 2005 are left out of the general market ratios.
+- `tracked.py` + `tracked_base.json`: usual asking price per mileage for a few exact models (Honda Civic Type R FL5, Lotus Elise 240, Mazda MX-5 NA 1.6), from the full AutoScout24 offering of 30 Dec 2026 plus the daily alerts of the user's own searches. `analysis.py` writes the result to `market.json` (`tracked`); the app shows it in the market analysis. It never changes database values. The FL5 and the Elise 240 have their own condition and mileage factors in the app (`MARKET_CURVE` in index.html, v339); `table.json` holds the same factors, so take them from the app when it is regenerated. Since v340 the same holds for 85 other Carnomics models from 2010 on (`MODERN_CURVE`; basis: `modern_check.txt`). Cars built after 2005 are left out of the general market ratios.
 
 ## Marktplaats and 2dehands
 
