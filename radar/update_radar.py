@@ -170,6 +170,14 @@ def main(mail_dir):
             H.append(x); byk[k] = x; added += 1
     for x in H: match_per_db(x)
     apply_overrides(H)
+    # condition proposals estimated from the advert text and photos (radar/conditions.json, see conditions.py)
+    try: CON = json.load(open(os.path.join(HERE, 'conditions.json')))
+    except Exception: CON = {}
+    for x in H:
+        c = CON.get(x.get('u'))
+        if c and c.get('c') is not None: x['ce'] = c['c']; x['cec'] = c.get('cf'); x['cer'] = c.get('r')
+        else:
+            for k in ('ce', 'cec', 'cer'): x.pop(k, None)
     nd = mark_duplicates(H)
     if nd: print(f'duplicates marked (same car twice): {nd}')
     json.dump(hist, open(hist_path, 'w'), ensure_ascii=False, separators=(',', ':'))

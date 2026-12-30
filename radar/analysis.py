@@ -43,6 +43,9 @@ REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stro
           'condition_top': 'exceptional condition or very low mileage', 'price_off': 'unrealistic asking price',
           'value_wrong': 'Carnomics value looks wrong', 'other': 'other'}
 
+def is_project(x):     # condition proposal (conditions.py) of 3.5 or worse with medium/high confidence: no market price
+    return (x.get('ce') or 0) >= 3.5 and x.get('cec') in ('high', 'medium')
+
 def is_auction(x):
     if (PHOTOS.get(x.get('u')) or {}).get('a'): return True     # auction branding on the photo
     if (REMARKS.get(x.get('u')) or {}).get('r') == 'auction': return True
@@ -146,7 +149,7 @@ def main():
         if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match':
             continue                                    # photo shows a different model: match is wrong, leave out
         rmx = REMARKS.get(x.get('u')) or {}
-        if rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET or x.get('co'):
+        if rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET or x.get('co') or is_project(x):
             continue                                    # the user's remark says this advert is no market price (restomod, RHD, special, top condition, ...)
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
         f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
@@ -228,7 +231,7 @@ def main():
     for x in H:
         kca, kcn = x.get('kca'), x.get('kcn')
         rmx = REMARKS.get(x.get('u')) or {}
-        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET or x.get('co'): continue
+        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET or x.get('co') or is_project(x): continue
         if not kca or not kcn or x.get('cfca') == 'low' or x.get('cfcn') == 'low': continue
         a, c = tab.get(kca), tab.get(kcn)
         if not a or not c: continue

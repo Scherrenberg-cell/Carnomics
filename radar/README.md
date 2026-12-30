@@ -20,6 +20,10 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 
 - `overrides.json` may give an advert `"cond": 4` (e.g. a project car). `update_radar.py` stores it as `co`; the app then values that advert at this condition whatever the filter says (shown as *set for this advert*), applies the EUR 10,000 value floor at condition 2.5, and does not compare it with what sellers usually ask; `analysis.py` leaves it out of the market ratios.
 
+## Condition proposals
+
+- `conditions.py` — `todo [MAX]` lists adverts (value >= EUR 10,000) without a condition proposal, with what is known (page details, main photo); `apply FILE` stores proposals `{u, c (1-4 in half steps or null), cf (high/medium/low), r (reasons)}` in `conditions.json`. `update_radar.py` copies them into the listings (`ce`, `cec`, `cer`). The app uses medium/high proposals instead of the seller-type default when the condition filter is on auto (shown as *estimated*), a hand-set condition (`cond` in overrides.json) wins; proposals of 3.5 or worse count as projects: not compared with usual asking prices and left out of the market analysis.
+
 ## Photo check
 
 - `photos.py` — `todo [MAX]` downloads the main photo of up to MAX (default 40) adverts that have not been checked yet to /home/claude/radar_photos/ with a todo.json; after looking at the photos, `apply VERDICTS.json` stores the outcome in `photos.json`.
