@@ -1,9 +1,8 @@
 {
  "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": "Mercedes-Benz|190 E 2.3 16|1983-1988",
  "https://www.carandclassic.com/l/C2197000": {
-  "main": "Ford|Capri 2.8 Turbo|1981-1982",
-  "ca": "keep",
-  "cn": null
+  "main": "Ford|Capri 2.8 Turbo (Werksturbo)|1981-1982",
+  "ca": "Ford|Capri 2.8 Turbo|1981-1982"
  },
  "https://www.carandclassic.com/l/C2197002": {
   "main": "Fiat|Panda 4x4|1983-2003",

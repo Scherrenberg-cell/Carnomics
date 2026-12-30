@@ -77,6 +77,9 @@ def apply_overrides(H):
         if r.get('ca'): x['kca'] = x['k']; x['cfca'] = 'high'
         else: x['kcn'] = x['k']; x['cfcn'] = 'high'
         if ca_key is None and isinstance(O.get(x.get('u')), dict): x['kca'] = None; x['cfca'] = None   # no such model in CA
+        elif ca_key not in (None, 'keep'):                 # Classic-Analytics side set by hand (main match is a Carnomics row)
+            ra = rows.get(ca_key)
+            if ra and ra.get('ca'): x['kca'] = mkey(ra); x['cfca'] = 'high'
         o = O.get(x.get('u'))
         if isinstance(o, dict) and 'cn' in o:          # Carnomics side set by hand: a key, or None when Carnomics has no such model
             rc = rows.get(o['cn']) if o['cn'] else None
