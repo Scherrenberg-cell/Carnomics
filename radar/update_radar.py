@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 os.chdir(HERE)                      # match.py reads table.json from its own folder
 from mailparse import parse
+from locations import set_country
 ns = {}; exec(open('match.py').read().split("FX=")[0], ns)
 best, norm, only_model = ns['best'], ns['norm'], ns['only_model']
 T = json.load(open('table.json'))
@@ -176,6 +177,12 @@ def main(mail_dir):
             H.append(x); byk[k] = x; added += 1
     for x in H: match_per_db(x)
     apply_overrides(H)
+    # country: from the advert page, else estimated from the title or the photo (radar/locations.json, see locations.py)
+    try: DET = json.load(open(os.path.join(HERE, 'details.json')))
+    except Exception: DET = {}
+    try: LOCS = json.load(open(os.path.join(HERE, 'locations.json')))
+    except Exception: LOCS = {}
+    for x in H: set_country(x, DET.get(x.get('u')), LOCS.get(x.get('u')))
     # condition proposals estimated from the advert text and photos (radar/conditions.json, see conditions.py)
     try: CON = json.load(open(os.path.join(HERE, 'conditions.json')))
     except Exception: CON = {}
@@ -198,7 +205,8 @@ def main(mail_dir):
     try: REM = json.load(open(os.path.join(HERE, 'remarks.json')))
     except Exception: REM = {}
     # adverts the user asked to ignore (remark marked 'x': gone, restomod, RHD, no real price) stay in the history only
-    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x') and not x.get('dup') and not x.get('gone')]   # sold/removed: history and analysis only
+    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x') and not x.get('dup') and not x.get('gone')
+            and x.get('cc') in EU_CC]   # sold/removed: history and analysis only
     radar = {'updated': datetime.date.today().strftime('%d %b %Y'),
              'source': 'Old Cars Data (Car & Classic) and AutoScout24 / mobile.de / Classic Driver saved-search alerts',
              'listings': live}

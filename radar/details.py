@@ -45,6 +45,7 @@ def todo(browser=False, n=40):
     radar = {x['u'] for x in load(os.path.join(os.path.dirname(HERE), 'radar.json'), {'listings': []})['listings']}
     L = [x for x in H if x.get('src') in BROWSER_SITES and x['u'] in radar and x['u'] not in D and not x.get('dup')]
     L.sort(key=lambda x: x.get('first') or '', reverse=True)
+    L.sort(key=lambda x: 0 if x.get('cc') == 'EU' else 1)      # no country at all: only the page can tell, so read those first
     for x in L[:n]: print(x['src'] + '\t' + x['u'])
     print(f'# {len(L)} adverts without page details; {min(n, len(L))} listed', file=sys.stderr)
 
