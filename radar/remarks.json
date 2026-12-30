@@ -172,6 +172,12 @@
 "resolved": "match checked: it is the X300 XJR 4.0 Supercharged, as matched. The asking price is a dealer car with a 3-year warranty, so not a market price; left out of the price gaps and the market analysis (29 Dec 2026)",
 "t": "Jaguar XJR6 Supercharged"
 },
+"https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/04f7604ec7f5442d89684ce045bf57ed": {
+"d": "2026-12-29",
+"m": "1a2c1fd780e9bab4",
+"r": "",
+"t": "The logo on the car says 635 csi but this is in my opinion not correct. I suspect it is a regular 635 or other."
+},
 "https://links.autoscout24.com/a/zc/333/41432a9129c349db9407edae9c1785f9/810ba8f6397f4cffafc693283ae223fd": {
 "d": "2026-12-29",
 "m": "chat",
@@ -186,6 +192,24 @@
 "resolved": "right-hand drive: left out of the price gaps and the ratios (29 Dec 2026)",
 "t": "Please ignore. RHD",
 "x": true
+},
+"https://links.autoscout24.com/a/zc/333/b6934431e91a491b8c46ac4fbe66b6ea/05ef20736475488d9db12e4250dc31d7": {
+"d": "2026-12-29",
+"m": "1a2c1fd4f5d0d597",
+"r": "",
+"t": "It is a BMW 520i (e28)"
+},
+"https://links.autoscout24.com/a/zc/333/c11043b1482e4198b5ed80c3f488b324/4c9d3c58d11d49e8809f47f1a6d82c06": {
+"d": "2026-12-29",
+"m": "1a2c1fd1f149b069",
+"r": "",
+"t": "Seems to be correct but condition is rather poor >3."
+},
+"https://www.carandclassic.com/l/C1785714": {
+"d": "2026-12-29",
+"m": "1a2c205e2f55dd4e",
+"r": "",
+"t": "This the comment in the add \"Ex Scandinavian Norwegian Military Landrover. Series 3 Long wheel base. Military chassis, 2. 3 petrol, Military Diffs. Very low KM will be coming to the UK unless it sells in Germany or on the continent.\" Project will need some work but not very extensive (condition 3-3.5)"
 },
 "https://www.carandclassic.com/l/C2177498": {
 "d": "2026-12-27",
@@ -203,13 +227,10 @@
 "t": "Special series of 127. You can read more information via the link."
 },
 "https://www.carandclassic.com/l/C2197000": {
-"d": "2026-12-27",
-"fixed": "match corrected 28 Dec 2026 (radar/overrides.json)",
-"m": "1a2bc5667d85745e",
-"nm": true,
-"r": "other",
-"resolved": "match corrected to Capri 2.8 Turbo (28 Dec); the asking price is far above the market for this car: left out of the price gaps and the market analysis (29 Dec 2026)",
-"t": "This is Ford Capri RS Turbo. So a wrong model match and has considerably higher value. Please check if available in current Carnomics database. Otherwise consider to add separately."
+"d": "2026-12-29",
+"m": "1a2c3369a0601385",
+"r": "",
+"t": "I don't understand this. You cannot compare a Ford Capri RS Turbo with a standard Capri. This is a seperate model. Please explore the option for a reliable valuation of a seperate model in Carnomics if there is non in Classic-Analytics"
 },
 "https://www.carandclassic.com/l/C2197002": {
 "d": "2026-12-27",
@@ -218,6 +239,12 @@
 "r": "other",
 "resolved": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "t": "This is indeed a rare Panda 4x4. So wrong model match. Please consider to add seperately in database."
+},
+"https://www.carandclassic.com/l/C2203371": {
+"d": "2026-12-29",
+"m": "1a2c2042278f02c7",
+"r": "",
+"t": "You are right. It is not a rotary version. It has been restored. If this model is not in the database we could consider to add providing that there are more references to determine a relatively reliable value estimate"
 },
 "https://www.carandclassic.com/l/C2207649": {
 "d": "2026-12-27",
@@ -280,6 +307,12 @@
 "resolved": "match corrected 28 Dec 2026 (radar/overrides.json)",
 "t": "This is indeed a Mercedes-Benz 190 E 2.3-16 . So wrong model match. Please consider to add separately if not yet included."
 },
+"https://www.classicdriver.com/en/car/mercedes-benz/c-class/1994/1139095": {
+"d": "2026-12-29",
+"m": "1a2c339032a0f95c",
+"r": "",
+"t": "I don't understand. This Mercedes is special version of AMG with a different value as compared to the regular C-class. Please explore the best resolution."
+},
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1983/1139049": {
 "d": "2026-12-27",
 "m": "1a2bcdab70b9affe",
@@ -295,5 +328,11 @@
 "resolved": "price on request, no real asking price: left out of the price gaps and the ratios (29 Dec 2026)",
 "t": "Price on request…?",
 "x": true
+},
+"https://www.classicdriver.com/en/car/porsche/911-993-turbo/1996/1142226": {
+"d": "2026-12-29",
+"m": "1a2c1fce473c1468",
+"r": "",
+"t": "Is an estimate for an auction so please remove."
 }
 }
