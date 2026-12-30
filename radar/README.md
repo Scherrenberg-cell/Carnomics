@@ -22,4 +22,9 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 - `photos.json` — per advert URL: `c` = ok / model (photo shows a different model or generation) / special (special edition or modified car) / type (car type for an unmatched advert) / unclear, `a` = auction house banner on the photo (e.g. Route 66 Auctions), `n` = note, `d` = date checked.
 - `analysis.py` treats a photo banner as an auction and leaves adverts with a different model out of every ratio; the app shows the outcome under the car, never tags a wrong match as a deal, and treats a banner as an auction.
 
+## Advert page details
+
+- `details.py` — Classic Driver alert mails give only title, year, price and country; mileage and specs are on the advert page further down. `todo` lists Classic Driver adverts without page details; `apply FILE` (JSON Lines read from the advert pages) stores them in `details.json` and fills km (miles converted; Route 66's 999999 placeholder ignored), transmission, fuel, engine, colours, body, seller (an auction house as seller makes `analysis.py` count the advert as an auction), location, condition and notes in `history.json`. Then run `update_radar.py` on an empty folder and `analysis.py`.
+- `details.json` — per advert URL: the page details as read, with `d` = date read (`avail: removed` when the advert is gone).
+
 Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py todo 40`, look at the photos and write the verdicts, `python3 radar/photos.py apply VERDICTS.json`, then `python3 radar/analysis.py`.
