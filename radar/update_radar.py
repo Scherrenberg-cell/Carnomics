@@ -81,6 +81,7 @@ def apply_overrides(H):
             ra = rows.get(ca_key)
             if ra and ra.get('ca'): x['kca'] = mkey(ra); x['cfca'] = 'high'
         o = O.get(x.get('u'))
+        if isinstance(o, dict) and o.get('cond'): x['co'] = o['cond']   # condition known for this advert (e.g. a project car)
         if isinstance(o, dict) and 'cn' in o:          # Carnomics side set by hand: a key, or None when Carnomics has no such model
             rc = rows.get(o['cn']) if o['cn'] else None
             x['kcn'] = mkey(rc) if rc else None; x['cfcn'] = 'high' if rc else None

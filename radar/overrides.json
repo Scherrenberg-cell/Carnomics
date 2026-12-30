@@ -19,5 +19,10 @@
  "https://www.carandclassic.com/l/C2219735": "BMW|E36 Coupé M Clubsport|1997-1998",
  "https://www.carandclassic.com/l/C2220995": "Mercedes-Benz|E 55 AMG (W210)|1997-2002",
  "https://www.carandclassic.com/l/C2180722": "Rolls-Royce|Silver Seraph Park Ward|2000-2002",
- "https://www.carandclassic.com/l/C2226534": "Volkswagen|1303 LS Cabriolet|1972-1980"
+ "https://www.carandclassic.com/l/C2226534": "Volkswagen|1303 LS Cabriolet|1972-1980",
+ "https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/04f7604ec7f5442d89684ce045bf57ed": {
+  "main": "BMW|635 CSi (E24)|1978-1981",
+  "ca": "keep",
+  "cond": 4
+ }
 }
