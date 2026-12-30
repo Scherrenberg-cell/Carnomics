@@ -44,7 +44,7 @@ REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stro
           'value_wrong': 'Carnomics value looks wrong', 'other': 'other'}
 
 def is_project(x):     # condition proposal (conditions.py) of 3.5 or worse with medium/high confidence: no market price
-    return (x.get('ce') or 0) >= 3.5 and x.get('cec') in ('high', 'medium')
+    return (x.get('ce') or 0) >= 3.5 and x.get('cec') in ('high', 'medium', 'low')   # 3.5+ is worse than any default, so also low
 
 def is_auction(x):
     if (PHOTOS.get(x.get('u')) or {}).get('a'): return True     # auction branding on the photo
