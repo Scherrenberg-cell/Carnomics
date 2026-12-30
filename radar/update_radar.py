@@ -15,12 +15,13 @@ sys.path.insert(0, HERE)
 os.chdir(HERE)                      # match.py reads table.json from its own folder
 from mailparse import parse
 ns = {}; exec(open('match.py').read().split("FX=")[0], ns)
-best, norm = ns['best'], ns['norm']
+best, norm, no_model = ns['best'], ns['norm'], ns['no_model']
 T = json.load(open('table.json'))
 makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
 
 MAX_AGE_DAYS = 45
-SRC = {'autoscout24': 'AutoScout24', 'mobile.de': 'mobile.de', 'classicdriver': 'Classic Driver', 'classictrader': 'Classic Trader'}
+SRC = {'autoscout24': 'AutoScout24', 'mobile.de': 'mobile.de', 'classicdriver': 'Classic Driver', 'classictrader': 'Classic Trader',
+       'almostclassiccars': 'Almost Classic Cars'}
 EU_CC = {'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT',
          'NL','PL','PT','RO','SK','SI','ES','SE','EU'}
 # AutoScout24 adds 'similar cars' under each alert. Keep those only when they fit the radar's
@@ -32,6 +33,7 @@ SUGGEST_MIN_PRICE, SUGGEST_MAX_PRICE = 5000, 200000
 SUGGEST_MAX_KM = 10**9
 
 def key_of(x):
+    if 'almostclassiccars.nl/product-page/' in (x.get('u') or ''): return x['u']   # stable page address; the main photo may change
     k = (x.get('img') or x.get('u') or x.get('t') or '').split('?')[0]
     return re.sub(r'/\d+x\d+\.jpg$', '', k)
 
@@ -53,6 +55,8 @@ def match_per_db(x):
         try: r, s, conf = best(q)
         finally: ns['bymake'] = BYMAKE_ALL
         x[kf] = mkey(r); x[cf] = conf if r else None
+    # A type that neither database has must not keep a stored match with a namesake (see no_model in match.py).
+    if no_model(mk, title, x.get('y')): x['k'] = x['i'] = x['cf'] = None
     # The listing's main match (k/cf, used everywhere else in the app) stays leading for its own database.
     p = KEYS.get(x.get('k'))
     if p is not None:

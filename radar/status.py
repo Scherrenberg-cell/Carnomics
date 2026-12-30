@@ -20,7 +20,7 @@ import json, os, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ST = os.path.join(HERE, 'status.json')
-READABLE = ('Classic Driver', 'Car & Classic')
+READABLE = ('Classic Driver', 'Car & Classic', 'Almost Classic Cars')
 RECHECK_DAYS = 14
 
 

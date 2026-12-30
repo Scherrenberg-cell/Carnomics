@@ -19,8 +19,16 @@ for r in t: bymake.setdefault(norm(r['mk']),[]).append(r)
 def yr(r):
     m=re.findall(r'(\d{4})',r['y']); 
     return (int(m[0]), int(m[-1]) if len(m)>1 else int(m[0])+8) if m else (0,9999)
+# Types that share their name with a different model in the databases but are not in either of them: no match, so that
+# analysis.py lists them as a missing type instead of valuing them as the namesake. (make, title pattern, first year)
+# BMW 318is: only the E30 318 iS (1989-91) is in the databases; the E36 318is (from 1992) is another car (30 Dec 2026).
+# Mercedes CLK 55 AMG: not in the databases; it matched the CLS 55 and CL 55 AMG.
+NO_MODEL=[('bmw',re.compile(r'318 ?i ?s\b'),1992),('mercedes-benz',re.compile(r'clk ?55\b'),0)]
+def no_model(mk,title,year):
+    return any(norm(mk)==m and p.search(norm(title)) and (year or 0)>=y0 for m,p,y0 in NO_MODEL)
 def best(l):
     mk=norm(l.get('ocd_make_name') or l.get('listing_make')); mk=ALIAS.get(mk,mk)
+    if no_model(mk,(l.get('listing_model') or '')+' '+(l.get('title') or ''),l.get('year')): return None,0,'model not in Carnomics'
     cands=bymake.get(mk,[])
     if mk=='land rover': cands=cands+bymake.get('range rover',[])
     if not cands: return None,0,'make not in Carnomics'
