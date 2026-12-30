@@ -3,7 +3,8 @@
 Reads radar/history.json (every listing ever seen) and radar/table.json (Carnomics models) and
 writes market.json in the repository root:
   models      per matched Carnomics model: number of adverts, asking-price median and spread,
-              median mileage, and asking price relative to the value at condition 2.5 (COND)
+              median mileage, and asking price relative to the value at the car's own condition (set or
+              estimated, see cond_key; COND = 2.5 when unknown)
   sources     per source: number of adverts and median asking/value ratio
   candidates  car types that are not in the Carnomics database yet, grouped by make and model,
               with a rough value estimate (median asking price / typical asking-to-value ratio)
@@ -42,6 +43,18 @@ REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stro
           'auction': 'auction, no real asking price', 'condition_poor': 'project car or poor condition',
           'condition_top': 'exceptional condition or very low mileage', 'price_off': 'unrealistic asking price',
           'value_wrong': 'Carnomics value looks wrong', 'other': 'other'}
+
+def cond_key(x):
+    """Condition at which this advert is valued (30 Dec 2026, user approval): a hand-set condition (overrides.json cond),
+    else a condition proposal (conditions.py) of medium/high confidence, or a low one that is worse than the seller
+    default (as in the app), else COND. Returned as the key of the table's condition factors ('2', '2.5', ...)."""
+    c = x.get('co')
+    if not c and x.get('ce'):
+        dflt = 2.5 if x.get('sl') == 'private' else (2 if x.get('sl') == 'dealer' else 2.25)
+        if x.get('cec') in ('high', 'medium') or (x.get('cec') == 'low' and x['ce'] > dflt): c = x['ce']
+    if not c: return COND
+    c = round(float(c) * 2) / 2
+    return str(int(c)) if c == int(c) else str(c)
 
 def is_project(x):     # condition proposal (conditions.py) of 3.5 or worse with medium/high confidence: no market price
     return (x.get('ce') or 0) >= 3.5 and x.get('cec') in ('high', 'medium', 'low')   # 3.5+ is worse than any default, so also low
@@ -142,7 +155,7 @@ def main():
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
     H = [x for x in json.load(open(os.path.join(HERE, 'history.json')))['listings'] if not x.get('dup')]   # same car seen twice: counted once
-    rows, n_auc, n_lim = [], 0, 0
+    rows, n_auc, n_lim, n_adj = [], 0, 0, 0
     for x in H:
         if is_auction(x):
             n_auc += 1; continue
@@ -152,11 +165,14 @@ def main():
         if rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET or x.get('co') or is_project(x):
             continue                                    # the user's remark says this advert is no market price (restomod, RHD, special, top condition, ...)
         m = tab.get(x.get('k')) if x.get('k') and x.get('cf') != 'low' else None
-        f3 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None
-        if (x.get('km') is not None and x['km'] > MAX_KM) or (f3 if f3 else x['p']) < MIN_VALUE:
+        ck = cond_key(x)
+        f25 = m['b'] * m['cf'][COND] * mf(m, x.get('km')) if m else None             # value at COND: for the value floor
+        f3 = m['b'] * m['cf'][ck] * mf(m, x.get('km')) if m else None                # value at this car's own condition
+        if (x.get('km') is not None and x['km'] > MAX_KM) or (f25 if f25 else x['p']) < MIN_VALUE:
             n_lim += 1; continue                        # outside the radar's limits
         if f3: x = dict(x, _v=f3)
         rows.append((x, m, f3))
+    n_adj = sum(1 for x, m, f3 in rows if m and cond_key(x) != COND)   # adverts valued at their own (known) condition
     allq = [x['p'] / f3 for x, m, f3 in rows if f3]
     refq = [x['p'] / f3 for x, m, f3 in rows if f3 and f3 >= REF_MIN]
     caq = [x['p'] / f3 for x, m, f3 in rows if f3 and f3 >= REF_MIN and m['ca']]
@@ -169,10 +185,10 @@ def main():
         g = models.setdefault(x['k'], {'mk': m['mk'], 'md': m['md'], 'y': m['y'], 'ca': m['ca'], 'b': m['b'],
                                        'p': [], 'km': [], 'q': [], 'qr': [], 'src': {}, 'yrs': [], 'vca': [], 'vcn': []})
         g['p'].append(x['p']); g['q'].append(x['p'] / f3); g['yrs'].append(x.get('y'))
-        # value of this advert in each database at COND (with mileage), when that database has a confident match
+        # value of this advert in each database at its own condition (with mileage), when that database has a confident match
         for kf, cf, vk in (('kca', 'cfca', 'vca'), ('kcn', 'cfcn', 'vcn')):
             mm = tab.get(x.get(kf)) if x.get(kf) and x.get(cf) in ('high', 'medium') else None
-            if mm: g[vk].append(mm['b'] * mm['cf'][COND] * mf(mm, x.get('km')))
+            if mm: g[vk].append(mm['b'] * mm['cf'][cond_key(x)] * mf(mm, x.get('km')))
         if f3 >= REF_MIN: g['qr'].append(x['p'] / f3)
         if x.get('km') is not None: g['km'].append(x['km'])
         g['src'][x['src']] = g['src'].get(x['src'], 0) + 1
@@ -235,7 +251,7 @@ def main():
         if not kca or not kcn or x.get('cfca') == 'low' or x.get('cfcn') == 'low': continue
         a, c = tab.get(kca), tab.get(kcn)
         if not a or not c: continue
-        va = a['b'] * a['cf'][COND] * mf(a, x.get('km')); vc = c['b'] * c['cf'][COND] * mf(c, x.get('km'))
+        ck = cond_key(x); va = a['b'] * a['cf'][ck] * mf(a, x.get('km')); vc = c['b'] * c['cf'][ck] * mf(c, x.get('km'))
         if va <= 0 or vc <= 0: continue
         if (x.get('km') is not None and x['km'] > MAX_KM) or max(va, vc) < MIN_VALUE: continue   # radar limits
         g = ver.setdefault(kcn, {'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'base': c['b'], 'r': [], 'ca': {}, 'ex': []})
@@ -286,7 +302,7 @@ def main():
             'ratio_gone': round(st.median([x['p'] / f3 for x, f3, d in gone_rows if f3]), 2) if any(f3 for x, f3, d in gone_rows) else None,
             'ratio_online': round(st.median(live_q), 2) if live_q else None}
     res = {'updated': datetime.date.today().strftime('%d %b %Y'), 'adverts': len(H), 'gone': gone,
-           'matched': sum(1 for r in rows if r[1]), 'ratio_all': round(gq, 2) if gq else None, 'cond': COND,
+           'matched': sum(1 for r in rows if r[1]), 'ratio_all': round(gq, 2) if gq else None, 'cond': COND, 'cond_adjusted': n_adj,
            'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
            'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
@@ -294,7 +310,7 @@ def main():
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
-          f"auctions left out {n_auc}, outside limits (value < {MIN_VALUE}, km > {MAX_KM}) {n_lim}, remarks {len(REMARKS)}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at cond. {COND} {res['ratio_all']} "
+          f"auctions left out {n_auc}, outside limits (value < {MIN_VALUE}, km > {MAX_KM}) {n_lim}, remarks {len(REMARKS)}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at own condition ({n_adj} adjusted, others {COND}) {res['ratio_all']} "
           f"(Classic-Analytics {res['ratio_ca']}, Carnomics {res['ratio_cn']}, all values {res['ratio_raw']}); "
           f"gone {gone['n']} (in ratios {gone['n_rows']}, median days online {gone['days_med']}, gone within 30 days {gone['n30']} at {gone['ratio30']}x value)")
 
