@@ -178,6 +178,13 @@ def main(mail_dir):
         if c and c.get('c') is not None: x['ce'] = c['c']; x['cec'] = c.get('cf'); x['cer'] = c.get('r')
         else:
             for k in ('ce', 'cec', 'cer'): x.pop(k, None)
+    # online status (radar/status.json, see status.py): first date found sold or removed
+    try: STS = json.load(open(os.path.join(HERE, 'status.json')))
+    except Exception: STS = {}
+    for x in H:
+        s = STS.get(x.get('u')) or {}
+        if s.get('gone'): x['gone'] = s['gone']; x['gs'] = s.get('s')
+        else: x.pop('gone', None); x.pop('gs', None)
     nd = mark_duplicates(H)
     if nd: print(f'duplicates marked (same car twice): {nd}')
     json.dump(hist, open(hist_path, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -185,7 +192,7 @@ def main(mail_dir):
     try: REM = json.load(open(os.path.join(HERE, 'remarks.json')))
     except Exception: REM = {}
     # adverts the user asked to ignore (remark marked 'x': gone, restomod, RHD, no real price) stay in the history only
-    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x') and not x.get('dup')]
+    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x') and not x.get('dup') and not x.get('gone')]   # sold/removed: history and analysis only
     radar = {'updated': datetime.date.today().strftime('%d %b %Y'),
              'source': 'Old Cars Data (Car & Classic) and AutoScout24 / mobile.de / Classic Driver saved-search alerts',
              'listings': live}

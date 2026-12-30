@@ -271,7 +271,21 @@ def main():
         ratio = round(st.median(v['q']), 2) if v['q'] else None
         out_s[k] = {'n': v['n'], 'ratio': ratio, 'gaps': sum(1 for g in gaps if g['src'] == k),
                     'flag': bool(ratio and gq and (ratio / gq > 1.3 or ratio / gq < 0.77))}
-    res = {'updated': datetime.date.today().strftime('%d %b %Y'), 'adverts': len(H),
+    # adverts found gone (sold or removed, radar/status.py): days online and the asking/value ratio of those gone
+    # within 30 days, which probably sold close to their asking price
+    def days_on(x):
+        try: return (datetime.date.fromisoformat(x['gone']) - datetime.date.fromisoformat(x.get('first') or x['gone'])).days
+        except Exception: return None
+    gone_all = [x for x in H if x.get('gone')]
+    gone_rows = [(x, f3, days_on(x)) for x, m, f3 in rows if x.get('gone')]
+    q30 = [x['p'] / f3 for x, f3, d in gone_rows if f3 and d is not None and d <= 30]
+    dd = [d for x, f3, d in gone_rows if d is not None]
+    live_q = [x['p'] / f3 for x, m, f3 in rows if f3 and not x.get('gone')]
+    gone = {'n': len(gone_all), 'n_rows': len(gone_rows), 'days_med': round(st.median(dd)) if dd else None,
+            'n30': len(q30), 'ratio30': round(st.median(q30), 2) if q30 else None,
+            'ratio_gone': round(st.median([x['p'] / f3 for x, f3, d in gone_rows if f3]), 2) if any(f3 for x, f3, d in gone_rows) else None,
+            'ratio_online': round(st.median(live_q), 2) if live_q else None}
+    res = {'updated': datetime.date.today().strftime('%d %b %Y'), 'adverts': len(H), 'gone': gone,
            'matched': sum(1 for r in rows if r[1]), 'ratio_all': round(gq, 2) if gq else None, 'cond': COND,
            'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
@@ -281,7 +295,8 @@ def main():
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
           f"auctions left out {n_auc}, outside limits (value < {MIN_VALUE}, km > {MAX_KM}) {n_lim}, remarks {len(REMARKS)}, photo checks {len(PHOTOS)} ({sum(1 for v in PHOTOS.values() if v.get('c') == 'model')} different model), asking/value at cond. {COND} {res['ratio_all']} "
-          f"(Classic-Analytics {res['ratio_ca']}, Carnomics {res['ratio_cn']}, all values {res['ratio_raw']})")
+          f"(Classic-Analytics {res['ratio_ca']}, Carnomics {res['ratio_cn']}, all values {res['ratio_raw']}); "
+          f"gone {gone['n']} (in ratios {gone['n_rows']}, median days online {gone['days_med']}, gone within 30 days {gone['n30']} at {gone['ratio30']}x value)")
 
 if __name__ == '__main__':
     main()

@@ -24,6 +24,10 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 
 - `conditions.py` — `todo [MAX]` lists adverts (value >= EUR 10,000) without a condition proposal, with what is known (page details, main photo); `apply FILE` stores proposals `{u, c (1-4 in half steps or null), cf (high/medium/low), r (reasons)}` in `conditions.json`. `update_radar.py` copies them into the listings (`ce`, `cec`, `cer`). The app uses medium/high proposals instead of the seller-type default when the condition filter is on auto (shown as *estimated*), a hand-set condition (`cond` in overrides.json) wins; proposals of 3.5 or worse count as projects: not compared with usual asking prices and left out of the market analysis.
 
+## Sold or removed
+
+- `status.py` — `todo [MAX]` lists Classic Driver and Car & Classic adverts due for a status check (not known gone, not checked in 14 days); `apply FILE` stores `{u, s: online/sold/removed}` in `status.json` with the check date and the first date found gone. `update_radar.py` copies that into the listings (`gone`, `gs`): gone adverts leave `radar.json` (the listings) but stay in `history.json` and in the market analysis, which reports in `market.json` → `gone` how many are gone, the median days online and the asking/value ratio of adverts gone within 30 days (probably sold near their asking price) against those still online.
+
 ## Photo check
 
 - `photos.py` — `todo [MAX]` downloads the main photo of up to MAX (default 40) adverts that have not been checked yet to /home/claude/radar_photos/ with a todo.json; after looking at the photos, `apply VERDICTS.json` stores the outcome in `photos.json`.
