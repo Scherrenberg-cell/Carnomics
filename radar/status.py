@@ -36,7 +36,7 @@ def read_items(path):
 
 def todo(n, browser=False):
     S = load(ST, {}); today = datetime.date.today()
-    sites = READABLE + (('AutoScout24', 'mobile.de', 'Classic Trader') if browser else ())
+    sites = READABLE + (('AutoScout24', 'mobile.de', 'Classic Trader', '2dehands', 'Marktplaats') if browser else ())
     lim = (today - datetime.timedelta(days=RECHECK_DAYS)).isoformat()
     out = []
     for x in load(os.path.join(HERE, 'history.json'), {'listings': []})['listings']:

@@ -38,6 +38,12 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 - `photos.json` — per advert URL: `c` = ok / model (photo shows a different model or generation) / special (special edition or modified car) / type (car type for an unmatched advert) / unclear, `a` = auction house banner on the photo (e.g. Route 66 Auctions), `n` = note, `d` = date checked.
 - `analysis.py` treats a photo banner as an auction and leaves adverts with a different model out of every ratio; the app shows the outcome under the car, never tags a wrong match as a deal, and treats a banner as an auction.
 
+## Marktplaats and 2dehands
+
+- Their alert mails only give a count and a link to the saved search; the link opens without signing in. `classifieds.py links` prints per site the link that shows every advert since the last complete reading (`classifieds.json`), `js` prints the script that turns a result page into one line per advert, and `apply SITE FILE MAIL_DIR full|partial` writes the adverts as an item file that `update_radar.py` reads like a mail.
+- An override of `"none"` in `overrides.json` means: Carnomics has no such model, ignore the title match (e.g. replicas). `ONLY` in `match.py` does the same per type (e.g. Mercedes 190 2.0, Peugeot 406 saloon).
+- Auction lots stay in `history.json` but are left out of `radar.json` and of the app's list (user's request, 30 Dec 2026).
+
 ## Advert page details
 
 - `details.py` — Classic Driver alert mails give only title, year, price and country; mileage and specs are on the advert page further down. `todo` lists Classic Driver adverts without page details; `apply FILE` (JSON Lines read from the advert pages) stores them in `details.json` and fills km (miles converted; Route 66's 999999 placeholder ignored), transmission, fuel, engine, colours, body, seller (an auction house as seller makes `analysis.py` count the advert as an auction), location, condition and notes in `history.json`. Then run `update_radar.py` on an empty folder and `analysis.py`.

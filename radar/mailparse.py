@@ -98,7 +98,7 @@ def parse_classictrader(m):
 
 def parse(path):
     m=json.load(open(path)); h=m.get('htmlBody') or ''
-    if m.get('sender')=='almostclassiccars' and 'items' in m: return m['items']   # dealer stock written by dealer.py
+    if 'items' in m: return m['items']   # written by dealer.py (dealer stock) or classifieds.py (Marktplaats, 2dehands)
     if 'classicdriver' in m.get('sender',''): return parse_classicdriver(m)
     if 'classic-trader' in m.get('sender',''): return parse_classictrader(m)
     site='autoscout24' if 'autoscout24' in m['sender'] else 'mobile.de' if 'mobile.de' in m['sender'] else m['sender']

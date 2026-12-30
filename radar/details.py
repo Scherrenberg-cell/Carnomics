@@ -32,7 +32,8 @@ def read_items(path):
     return [json.loads(l) for l in txt.splitlines() if l.strip().startswith('{')]
 
 
-BROWSER_SITES = ('AutoScout24', 'mobile.de', 'Classic Trader')
+# read in the browser, with the most pages listed per run and site
+BROWSER_SITES = {'AutoScout24': 30, 'mobile.de': 20, 'Classic Trader': 10, '2dehands': 15, 'Marktplaats': 10}
 
 
 def todo(browser=False, n=40):
@@ -45,9 +46,12 @@ def todo(browser=False, n=40):
     radar = {x['u'] for x in load(os.path.join(os.path.dirname(HERE), 'radar.json'), {'listings': []})['listings']}
     L = [x for x in H if x.get('src') in BROWSER_SITES and x['u'] in radar and x['u'] not in D and not x.get('dup')]
     L.sort(key=lambda x: x.get('first') or '', reverse=True)
-    L.sort(key=lambda x: 0 if x.get('cc') == 'EU' else 1)      # no country at all: only the page can tell, so read those first
-    for x in L[:n]: print(x['src'] + '\t' + x['u'])
-    print(f'# {len(L)} adverts without page details; {min(n, len(L))} listed', file=sys.stderr)
+    L.sort(key=lambda x: 0 if x.get('cc') == 'EU' else 1 if (x.get('p') or 0) >= 10000 else 2)   # no country at all first, then the
+    out, cnt = [], {}                                                                            # price range the app shows
+    for x in L:
+        if len(out) < n and cnt.get(x['src'], 0) < BROWSER_SITES[x['src']]: out.append(x); cnt[x['src']] = cnt.get(x['src'], 0) + 1
+    for x in out: print(x['src'] + '\t' + x['u'])
+    print(f'# {len(L)} adverts without page details; {len(out)} listed', file=sys.stderr)
 
 
 def apply(path):

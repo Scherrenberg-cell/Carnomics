@@ -25,7 +25,19 @@ def yr(r):
 # Mercedes CLK 55 AMG: matched the CLS 55 and CL 55 AMG; only the C209 coupe (from 2002) is in the database, not the C208.
 ONLY=[('bmw',re.compile(r'318 ?i ?s\b'),1992,1999,'318is Coupé (E36)'),
       ('mercedes-benz',re.compile(r'clk ?55\b'),2002,2007,'CLK 55 AMG (209)'),
-      ('mercedes-benz',re.compile(r'clk ?55\b'),0,2001,None)]
+      ('mercedes-benz',re.compile(r'clk ?55\b'),0,2001,None),
+      # types whose name Carnomics only has for a different, usually far more valuable, car (30 Dec 2026)
+      ('mercedes-benz',re.compile(r'\b190\b.*\b(1[.,]8|2[.,]0)\b'),1982,1993,None),
+      ('mercedes-benz',re.compile(r'\b190.*2[.,]5.{0,3}16'),1986,1993,'190 E 2.5 16'),
+      ('morgan',re.compile(r'\bplus ?8\b'),1973,1983,'Plus 8 (overzicht 1968-2004)'),
+      ('peugeot',re.compile(r'\b406\b(?!.*coup)'),1995,2004,None),
+      ('bmw',re.compile(r'\b320 ?ci?\b'),1999,2007,None),
+      ('bmw',re.compile(r'\bz4\b.*\b2[.,][25]'),2002,2009,None),
+      ('alfa romeo',re.compile(r'\b75\b.*\b1[.,]?6'),1985,1992,None),
+      ('pontiac',re.compile(r'trans[ -]?am\b(?!.*gta)'),1982,1992,None),
+      ('citroen',re.compile(r'\bburton\b'),0,2100,None),
+      ('ac',re.compile(r'look|replica|kit ?car'),1975,2100,None),
+      ('ferrari',re.compile(r'mondial.*(quattrovalvole|\bqv\b)'),1982,1986,'Mondial QV')]
 def only_model(mk,title,year):
     """(True, model name or None) when the advert is one of these types, else (False, None)."""
     for m,p,y0,y1,md in ONLY:

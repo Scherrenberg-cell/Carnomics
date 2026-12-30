@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 os.chdir(HERE)                      # match.py reads table.json from its own folder
 from mailparse import parse
 from locations import set_country
+from analysis import AUCTION
 ns = {}; exec(open('match.py').read().split("FX=")[0], ns)
 best, norm, only_model = ns['best'], ns['norm'], ns['only_model']
 T = json.load(open('table.json'))
@@ -22,7 +23,7 @@ makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
 
 MAX_AGE_DAYS = 45
 SRC = {'autoscout24': 'AutoScout24', 'mobile.de': 'mobile.de', 'classicdriver': 'Classic Driver', 'classictrader': 'Classic Trader',
-       'almostclassiccars': 'Almost Classic Cars'}
+       'almostclassiccars': 'Almost Classic Cars', '2dehands': '2dehands', 'marktplaats': 'Marktplaats'}
 EU_CC = {'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT',
          'NL','PL','PT','RO','SK','SI','ES','SE','EU'}
 # AutoScout24 adds 'similar cars' under each alert. Keep those only when they fit the radar's
@@ -35,6 +36,8 @@ SUGGEST_MAX_KM = 10**9
 
 def key_of(x):
     if 'almostclassiccars.nl/product-page/' in (x.get('u') or ''): return x['u']   # stable page address; the main photo may change
+    m = re.search(r'(2dehands\.be|marktplaats\.nl)/v/.*?/([ma]\d+)-', x.get('u') or '')
+    if m: return m.group(1) + '/' + m.group(2)                 # the advert number; the title in the address may change
     k = (x.get('img') or x.get('u') or x.get('t') or '').split('?')[0]
     return re.sub(r'/\d+x\d+\.jpg$', '', k)
 
@@ -78,6 +81,9 @@ def apply_overrides(H):
         k = O.get(x.get('u'))
         ca_key = None
         if isinstance(k, dict): ca_key = k.get('ca', 'keep'); k = k.get('main')
+        if k == 'none':                                    # no such model in Carnomics (the title match was wrong)
+            for f in ('k', 'i', 'cf', 'kca', 'cfca', 'kcn', 'cfcn'): x[f] = None
+            n += 1; continue
         r = rows.get(k) if k else None
         if not r: continue
         x['i'] = r['i']; x['k'] = mkey(r); x['cf'] = 'high'
@@ -204,9 +210,16 @@ def main(mail_dir):
     cutoff = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
     try: REM = json.load(open(os.path.join(HERE, 'remarks.json')))
     except Exception: REM = {}
+    # auction lots show a starting bid or an estimate, not an asking price: history only (user's request, 30 Dec 2026)
+    try: PHO = json.load(open(os.path.join(HERE, 'photos.json')))
+    except Exception: PHO = {}
+    def auction(x):
+        u = x.get('u')
+        return bool((PHO.get(u) or {}).get('a') or (DET.get(u) or {}).get('auction') or (REM.get(u) or {}).get('r') == 'auction'
+                    or AUCTION.search(' '.join(str(x.get(k) or '') for k in ('t', 'sn', 'loc'))))
     # adverts the user asked to ignore (remark marked 'x': gone, restomod, RHD, no real price) stay in the history only
     live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x') and not x.get('dup') and not x.get('gone')
-            and x.get('cc') in EU_CC]   # sold/removed: history and analysis only
+            and x.get('cc') in EU_CC and not auction(x)]   # sold/removed: history and analysis only
     radar = {'updated': datetime.date.today().strftime('%d %b %Y'),
              'source': 'Old Cars Data (Car & Classic) and AutoScout24 / mobile.de / Classic Driver saved-search alerts',
              'listings': live}
