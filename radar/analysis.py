@@ -138,7 +138,7 @@ def main():
     T = json.load(open(os.path.join(HERE, 'table.json')))
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
-    H = json.load(open(os.path.join(HERE, 'history.json')))['listings']
+    H = [x for x in json.load(open(os.path.join(HERE, 'history.json')))['listings'] if not x.get('dup')]   # same car seen twice: counted once
     rows, n_auc, n_lim = [], 0, 0
     for x in H:
         if is_auction(x):

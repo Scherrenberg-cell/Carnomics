@@ -13,7 +13,7 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 
 ## History and market analysis
 
-- `history.json` — every advert ever seen, with first and last seen date and price history. `update_radar.py` maintains it; `radar.json` is the part seen in the last 45 days.
+- `history.json` — every advert ever seen, with first and last seen date and price history. `update_radar.py` maintains it; `radar.json` is the part seen in the last 45 days. The same car advertised twice (two platforms, or re-listed under a new advert id: same year, asking price, mileage and model) is kept once: the copy gets `dup` (URL of the first advert) and is listed in that advert's `alt`; copies are left out of `radar.json` and of the analysis.
 - `analysis.py` — builds `../market.json`: asking-price median and spread per model, asking price relative to the Carnomics value, car types not yet in the database (with a rough value estimate), and Carnomics-database models whose values may need review. It also lists adverts with a large price gap (asking ÷ value 2× the typical ratio or more, or half or less) with possible reasons read from the advert; the app highlights them in the Deal Radar and in Market analysis. Nothing in the app database is changed automatically; Classic-Analytics data is never changed.
 
 ## Photo check

@@ -98,6 +98,23 @@ def apply_overrides(H):
             x['k'] = best[0]; x['cf'] = best[1]; x['i'] = KEYS[best[0]]['i']; m += 1
     print(f'main match refreshed: {m}')
 
+# The same car advertised twice (on two platforms, e.g. a dealer on Classic Driver and Classic Trader, or re-listed
+# under a new advert id): same build year, asking price and mileage, and the same matched model (or, for an unmatched car, the same title). The copy stays in
+# history.json with dup = URL of the first advert (and is listed in that advert's 'alt'), but is left out of radar.json
+# and of the market analysis. Without a mileage there is too little to tell two cars apart, so those are not merged.
+def mark_duplicates(H):
+    first = {}; n = 0
+    for x in sorted(H, key=lambda x: (x.get('first') or '', x.get('u') or '')):
+        if x.get('dup') or not x.get('km') or not x.get('p'): continue
+        sig = (x.get('y'), x['p'], x['km'], x.get('k') or norm(x.get('t') or ''))   # unmatched car: same title
+        o = first.get(sig)
+        if o is None: first[sig] = x; continue
+        x['dup'] = o['u']; n += 1
+        alt = o.setdefault('alt', [])
+        if not any(a.get('u') == x['u'] for a in alt): alt.append({'u': x['u'], 'src': x.get('src'), 'first': x.get('first')})
+        if (x.get('last') or '') > (o.get('last') or ''): o['last'] = x['last']; o['seen'] = x['last']
+    return n
+
 def load(path, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
@@ -152,12 +169,14 @@ def main(mail_dir):
             H.append(x); byk[k] = x; added += 1
     for x in H: match_per_db(x)
     apply_overrides(H)
+    nd = mark_duplicates(H)
+    if nd: print(f'duplicates marked (same car twice): {nd}')
     json.dump(hist, open(hist_path, 'w'), ensure_ascii=False, separators=(',', ':'))
     cutoff = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
     try: REM = json.load(open(os.path.join(HERE, 'remarks.json')))
     except Exception: REM = {}
     # adverts the user asked to ignore (remark marked 'x': gone, restomod, RHD, no real price) stay in the history only
-    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x')]
+    live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x') and not x.get('dup')]
     radar = {'updated': datetime.date.today().strftime('%d %b %Y'),
              'source': 'Old Cars Data (Car & Classic) and AutoScout24 / mobile.de / Classic Driver saved-search alerts',
              'listings': live}
