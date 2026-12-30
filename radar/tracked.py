@@ -1,0 +1,84 @@
+"""Tracked models: asking prices of a few exact models over time (user's request, 30 Dec 2026), to improve their values.
+
+tracked_base.json holds the complete AutoScout24 offering on 30 Dec 2026 (EU countries of the saved searches: D A B E F I L NL).
+New adverts come in through the daily alert mails (history.json) and are recognised by TRACK. analysis.py calls build()
+and writes the result to market.json ("tracked"), so the daily task needs no extra step.
+The usual asking price at a mileage comes from a line through log(asking price) against mileage. Adverts count for
+WINDOW days after they were last seen. "n" in the base: 1.8 / special / turbo / bad-km = left out of the line.
+Asking prices are not sale prices. Values in the database are never changed by this script.
+"""
+import json, os, re, math, datetime, statistics as st
+HERE = os.path.dirname(os.path.abspath(__file__)); WINDOW = 180; MIN_FIT = 5
+TRACK = [
+    {'c': 'fl5', 'mk': 'Honda', 'md': 'Civic Type R FL5', 'rows': [('Honda', 'Civic Type R FL5')], 'kms': [5000, 20000, 50000],
+     'mkre': r'honda', 're': r'civic.*type[ -]?r|type[ -]?r.*civic', 'not': None, 'y': (2022, 2027)},
+    {'c': 'elise240', 'mk': 'Lotus', 'md': 'Elise 240 Final Edition', 'rows': [('Lotus', 'Elise 240 Final Edition')], 'kms': [5000, 10000, 20000],
+     'mkre': r'lotus', 're': r'elise.*\b240\b|\b240\b.*elise', 'not': None, 'y': (2020, 2023)},
+    {'c': 'mx5na', 'mk': 'Mazda', 'md': 'MX-5 NA 1.6', 'rows': [('Mazda', 'MX-5'), ('Mazda', 'MX-5 NA')], 'kms': [60000, 100000, 160000],
+     'mkre': r'mazda', 're': r'mx[ -]?5|miata|eunos', 'y': (1989, 1994),
+     'not': r'turbo|\b1[.,][89]|131 ?p|\bspecial|speciale|limited|british racing|\bbrg\b|black|mata hari'},
+]
+KM = [10000, 30000, 50000, 70000, 100000, 130000, 170000]
+
+
+def which(x):
+    t = ((x.get('mk') or '') + ' ' + (x.get('t') or '')).lower()
+    for d in TRACK:
+        if re.search(d['mkre'], t) and re.search(d['re'], t) and d['y'][0] <= (x.get('y') or 0) <= d['y'][1]: return d
+    return None
+
+
+def mf(a, km):
+    if km <= KM[0]: return a[0]
+    for i in range(1, len(KM)):
+        if km <= KM[i]: return a[i-1] + (km - KM[i-1]) / (KM[i] - KM[i-1]) * (a[i] - a[i-1])
+    return a[-1]
+
+
+def fit(R):
+    if len(R) < MIN_FIT: return None
+    x = [r['km'] / 1e4 for r in R]; y = [math.log(r['p']) for r in R]; mx, my = st.mean(x), st.mean(y)
+    sxx = sum((a - mx) ** 2 for a in x)
+    if not sxx: return None
+    b = min(0, sum((a - mx) * (c - my) for a, c in zip(x, y)) / sxx)
+    return lambda km: math.exp(my + b * (km / 1e4 - mx))
+
+
+def adverts(H):
+    """Base plus the adverts from the mails, each car once (same build year and mileage); the newest price counts."""
+    out = {}
+    for r in json.load(open(os.path.join(HERE, 'tracked_base.json'))):
+        out[(r['c'], r['y'], r['km'])] = dict(r, first=r['d'], last=r['d'], ok=not r.get('n'))
+    for x in H:
+        d = which(x)
+        if not d or x.get('src') != 'AutoScout24' or x.get('km') is None or not x.get('p') or x.get('rg'): continue
+        k = (d['c'], x['y'], x['km']); o = out.get(k)
+        ok = o['ok'] if o else not (d['not'] and re.search(d['not'], (x.get('t') or '').lower())) and x['km'] < 400000
+        out[k] = {'c': d['c'], 'p': x['p'], 'km': x['km'], 'y': x['y'], 'cc': x.get('cc') or (o or {}).get('cc'), 'ok': ok,
+                  'first': min(o['first'], x['first']) if o else x['first'], 'last': max(o['last'], x['last']) if o else x['last']}
+    return list(out.values())
+
+
+def build(H, T, today=None):
+    today = today or datetime.date.today(); A = adverts(H); res = []
+    for d in TRACK:
+        L = [r for r in A if r['c'] == d['c']]
+        def at(day):
+            lo = (day - datetime.timedelta(days=WINDOW)).isoformat()
+            return [r for r in L if r['ok'] and lo <= r['last'] and r['first'] <= day.isoformat()]
+        R = at(today); f = fit(R)
+        rows = [next((t for t in T if (t['mk'], t['md']) == k), None) for k in d['rows']]
+        # one point per month end since the start, plus today: usual asking price at the middle mileage
+        trend, m = [], datetime.date(2026, 12, 31)
+        while m < today:
+            g = fit(at(m))
+            if g: trend.append({'d': m.isoformat()[:7], 'n': len(at(m)), 'ask': round(g(d['kms'][1]), -2)})
+            m = (m + datetime.timedelta(days=32)).replace(day=1) - datetime.timedelta(days=1)
+        p = sorted(r['p'] for r in R)
+        res.append({'c': d['c'], 'mk': d['mk'], 'md': d['md'], 'n': len(R), 'out': len(L) - len(R),
+                    'new': sum(1 for r in L if r['first'] > '2026-12-30'), 'med': round(st.median(p)) if p else None,
+                    'min': p[0] if p else None, 'max': p[-1] if p else None, 'trend': trend,
+                    'at': [{'km': k, 'ask': round(f(k), -2) if f else None,
+                            'v': [{'ca': bool(t['ca']), 'v2': round(t['b'] * t['cf']['2'] * mf(t['mf'], k), -2),
+                                   'v3': round(t['b'] * mf(t['mf'], k), -2)} for t in rows if t]} for k in d['kms']]})
+    return res

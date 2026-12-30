@@ -38,6 +38,10 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 - `photos.json` — per advert URL: `c` = ok / model (photo shows a different model or generation) / special (special edition or modified car) / type (car type for an unmatched advert) / unclear, `a` = auction house banner on the photo (e.g. Route 66 Auctions), `n` = note, `d` = date checked.
 - `analysis.py` treats a photo banner as an auction and leaves adverts with a different model out of every ratio; the app shows the outcome under the car, never tags a wrong match as a deal, and treats a banner as an auction.
 
+## Tracked models
+
+- `tracked.py` + `tracked_base.json`: usual asking price per mileage for a few exact models (Honda Civic Type R FL5, Lotus Elise 240, Mazda MX-5 NA 1.6), from the full AutoScout24 offering of 30 Dec 2026 plus the daily alerts of the user's own searches. `analysis.py` writes the result to `market.json` (`tracked`); the app shows it in the market analysis. It never changes database values. Cars built after 2005 are left out of the general market ratios.
+
 ## Marktplaats and 2dehands
 
 - Their alert mails only give a count and a link to the saved search; the link opens without signing in. `classifieds.py links` prints per site the link that shows every advert since the last complete reading (`classifieds.json`), `js` prints the script that turns a result page into one line per advert, and `apply SITE FILE MAIL_DIR full|partial` writes the adverts as an item file that `update_radar.py` reads like a mail.

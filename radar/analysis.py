@@ -22,6 +22,7 @@ The reference ratio uses only adverts whose value is REF_MIN or more: the saved 
 EUR 10,000, so for cheaper models only the dearest examples are seen and their ratio is biased upwards.
 """
 import json, os, re, statistics as st, datetime, unicodedata
+import tracked
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 KM = [10000, 30000, 50000, 70000, 100000, 130000, 170000]
 MIN_MODEL, MIN_CAND, MIN_REVIEW = 2, 2, 3
@@ -157,6 +158,7 @@ def main():
     H = [x for x in json.load(open(os.path.join(HERE, 'history.json')))['listings'] if not x.get('dup')]   # same car seen twice: counted once
     rows, n_auc, n_lim, n_adj = [], 0, 0, 0
     for x in H:
+        if (x.get('y') or 0) > 2005: continue           # modern cars from the searches for tracked models (tracked.py): reported separately
         if is_auction(x):
             n_auc += 1; continue
         if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match':
@@ -306,7 +308,7 @@ def main():
            'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
            'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
-           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify}
+           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'tracked': tracked.build(H, T)}
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
