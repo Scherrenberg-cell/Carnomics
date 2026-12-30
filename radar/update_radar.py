@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 os.chdir(HERE)                      # match.py reads table.json from its own folder
 from mailparse import parse
 ns = {}; exec(open('match.py').read().split("FX=")[0], ns)
-best, norm, no_model = ns['best'], ns['norm'], ns['no_model']
+best, norm, only_model = ns['best'], ns['norm'], ns['only_model']
 T = json.load(open('table.json'))
 makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
 
@@ -55,8 +55,10 @@ def match_per_db(x):
         try: r, s, conf = best(q)
         finally: ns['bymake'] = BYMAKE_ALL
         x[kf] = mkey(r); x[cf] = conf if r else None
-    # A type that neither database has must not keep a stored match with a namesake (see no_model in match.py).
-    if no_model(mk, title, x.get('y')): x['k'] = x['i'] = x['cf'] = None
+    # A type with a namesake must not keep a stored match with that other model (see only_model in match.py);
+    # apply_overrides then takes the confident match with the right model.
+    lim, only = only_model(mk, title, x.get('y'))
+    if lim and (KEYS.get(x.get('k')) or {}).get('md') != only: x['k'] = x['i'] = x['cf'] = None
     # The listing's main match (k/cf, used everywhere else in the app) stays leading for its own database.
     p = KEYS.get(x.get('k'))
     if p is not None:
