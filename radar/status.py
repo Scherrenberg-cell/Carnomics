@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Online status of adverts (radar/status.json): still for sale, sold or removed, with the date it was checked.
 
-  python3 radar/status.py todo [MAX]   adverts on platforms whose pages can be read (Classic Driver, Car & Classic)
+  python3 radar/status.py todo [MAX] [browser]   adverts on platforms whose pages can be read (Classic Driver, Car & Classic;
+                                        with 'browser' also AutoScout24, mobile.de and Classic Trader, read in the browser
+                                        on the user's computer)
                                         that are not known to be gone and were not checked in the last 14 days,
                                         least recently checked first (never checked first)
   python3 radar/status.py apply FILE    FILE: JSON list or JSON Lines of {"u", "s"} with s = "online", "sold" or
@@ -32,18 +34,19 @@ def read_items(path):
     return [json.loads(l) for l in txt.splitlines() if l.strip().startswith('{')]
 
 
-def todo(n):
+def todo(n, browser=False):
     S = load(ST, {}); today = datetime.date.today()
+    sites = READABLE + (('AutoScout24', 'mobile.de', 'Classic Trader') if browser else ())
     lim = (today - datetime.timedelta(days=RECHECK_DAYS)).isoformat()
     out = []
     for x in load(os.path.join(HERE, 'history.json'), {'listings': []})['listings']:
-        if x.get('src') not in READABLE or x.get('dup'): continue
+        if x.get('src') not in sites or x.get('dup'): continue
         s = S.get(x['u']) or {}
         if s.get('gone'): continue
         if (s.get('d') or '') > lim: continue
         out.append((s.get('d') or '', x['u']))
     out.sort()
-    for d, u in out[:n]: print(u)
+    for d, u in out[:n]: print(u)   # one URL per line
     print(f'# {len(out)} adverts due for a status check; {min(n, len(out))} listed', file=sys.stderr)
 
 
@@ -61,6 +64,6 @@ def apply(path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) >= 2 and sys.argv[1] == 'todo': todo(int(sys.argv[2]) if len(sys.argv) > 2 else 20)
+    if len(sys.argv) >= 2 and sys.argv[1] == 'todo': todo(int(sys.argv[2]) if len(sys.argv) > 2 else 20, 'browser' in sys.argv[3:])
     elif len(sys.argv) >= 3 and sys.argv[1] == 'apply': apply(sys.argv[2])
     else: print(__doc__)

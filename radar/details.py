@@ -2,6 +2,9 @@
 """Advert details read from the advert page itself (Classic Driver alert mails give no mileage or specs).
 
   python3 radar/details.py todo            list Classic Driver adverts in history.json without page details
+  python3 radar/details.py todo browser [N] list AutoScout24, mobile.de and Classic Trader adverts shown in the Deal Radar
+                                           (not gone) without page details, newest first, at most N (default 40): read in
+                                           the browser on the user's computer (their pages cannot be read from the cloud)
   python3 radar/details.py apply FILE      FILE: JSON list or JSON Lines, one object per advert page:
         {"u", "mileage", "unit" (km/mi), "price" (text as shown), "auction", "trans", "fuel", "engine",
          "colour", "interior", "body", "drive", "cond", "seller", "seller_type", "loc", "notes"}
@@ -29,11 +32,21 @@ def read_items(path):
     return [json.loads(l) for l in txt.splitlines() if l.strip().startswith('{')]
 
 
-def todo():
+BROWSER_SITES = ('AutoScout24', 'mobile.de', 'Classic Trader')
+
+
+def todo(browser=False, n=40):
     H = load(HIST, {'listings': []})['listings']; D = load(DET, {})
-    for x in H:
-        if x.get('src') in PAGE_SITES and x['u'] not in D:
-            print(x['u'])
+    if not browser:
+        for x in H:
+            if x.get('src') in PAGE_SITES and x['u'] not in D:
+                print(x['u'])
+        return
+    radar = {x['u'] for x in load(os.path.join(os.path.dirname(HERE), 'radar.json'), {'listings': []})['listings']}
+    L = [x for x in H if x.get('src') in BROWSER_SITES and x['u'] in radar and x['u'] not in D and not x.get('dup')]
+    L.sort(key=lambda x: x.get('first') or '', reverse=True)
+    for x in L[:n]: print(x['src'] + '\t' + x['u'])
+    print(f'# {len(L)} adverts without page details; {min(n, len(L))} listed', file=sys.stderr)
 
 
 def apply(path):
@@ -54,7 +67,7 @@ def apply(path):
             nkm += 1
         for src, dst in (('trans', 'tr'), ('fuel', 'fu'), ('engine', 'eng'), ('colour', 'col'), ('body', 'body'),
                          ('seller', 'sn'), ('seller_type', 'sl'), ('loc', 'loc'), ('interior', 'int'),
-                         ('drive', 'drv'), ('cond', 'cnd'), ('notes', 'nt'), ('price', 'pg')):
+                         ('drive', 'drv'), ('cond', 'cnd'), ('notes', 'nt'), ('price', 'pg'), ('desc', 'ds')):
             if it.get(src) not in (None, ''):
                 x[dst] = it[src]
     json.dump(D, open(DET, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
@@ -63,6 +76,6 @@ def apply(path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) >= 2 and sys.argv[1] == 'todo': todo()
+    if len(sys.argv) >= 2 and sys.argv[1] == 'todo': todo(len(sys.argv) > 2 and sys.argv[2] == 'browser', int(sys.argv[3]) if len(sys.argv) > 3 else 40)
     elif len(sys.argv) >= 3 and sys.argv[1] == 'apply': apply(sys.argv[2])
     else: print(__doc__)

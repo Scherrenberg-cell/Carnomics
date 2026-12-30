@@ -16,7 +16,8 @@
      update_radar.py copies the proposals into the listings (ce, cec, cer). The app uses a proposal of medium or
      high confidence instead of the seller-type default; a condition set by hand (overrides.json "cond") wins.
      Adverts whose page cannot be read (mobile.de, often AutoScout24) get a proposal only when the title itself
-     carries strong facts (e.g. "Projekt", "Restaurationsobjekt", "Scheunenfund", "Vollrestauriert").
+     carries strong facts (e.g. "Projekt", "Restaurationsobjekt", "Scheunenfund", "Vollrestauriert"). A low-confidence
+     proposal is listed again once the advert page has been read (details.json) on or after its date.
 """
 import json, os, sys, datetime
 
@@ -41,14 +42,18 @@ def todo(n):
     T = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in load(os.path.join(HERE, 'table.json'), [])}
     out = []
     for x in load(os.path.join(ROOT, 'radar.json'), {'listings': []})['listings']:
-        if x['u'] in C or x.get('co'): continue
+        c0 = C.get(x['u'])
+        if x.get('co'): continue
+        if c0 and not (c0.get('cf') == 'low' and ((D.get(x['u']) or {}).get('d') or '') >= (c0.get('d') or '9')):
+            continue                      # has a proposal; a low one is redone once the advert page has been read since
         m = T.get(x.get('k'))
         if m and m['b'] * m['cf']['2.5'] < 10000: continue
         if not m and (x.get('p') or 0) < 10000: continue
         d = D.get(x['u']) or {}
         out.append({'u': x['u'], 't': x.get('t'), 'y': x.get('y'), 'km': x.get('km'), 'p': x.get('p'), 'src': x.get('src'),
                     'sl': x.get('sl'), 'first': x.get('first'), 'img': x.get('img'),
-                    'page': {k: d[k] for k in ('cond', 'notes', 'seller', 'loc', 'avail') if d.get(k)} or None})
+                    'page': {k: d[k] for k in ('cond', 'notes', 'desc', 'seller', 'loc', 'avail') if d.get(k)} or None,
+                    'photos': (d.get('photos') or [])[:8]})
     out = sorted(out, key=lambda o: o['first'] or '', reverse=True)
     out = sorted(out, key=lambda o: o['page'] is None)          # adverts with page details first, then newest first
     print(json.dumps(out[:n], ensure_ascii=False, indent=1))
