@@ -29,7 +29,7 @@ TRACK = [
      'y': (1995, 2001), 'not': TUNED},
     # Emira: the V6 is left out; the Turbo SE (about 406 hp) is followed apart from the 360-365 hp car (First Edition, Turbo).
     # New cars without registration, and cars without a mileage, are not in the starting stock.
-    {'c': 'emirase', 'mk': 'Lotus', 'md': 'Emira 2.0 Turbo SE', 'rows': [], 'kms': [2000, 10000, 20000], 'all': True, 'start': '2026-12-31',
+    {'c': 'emirase', 'mk': 'Lotus', 'md': 'Emira 2.0 Turbo SE', 'rows': [('Lotus', 'Emira 2.0 Turbo SE')], 'kms': [2000, 10000, 20000], 'all': True, 'start': '2026-12-31',
      'mkre': r'lotus', 're': r'^(?!.*(v6|3[.,]5)).*\bemira\b.*(\bse\b|\b40[056] ?(cv|ps|hp|pk))', 'y': (2024, 2028), 'not': None, 'need': FOUR},
     {'c': 'emira20', 'mk': 'Lotus', 'md': 'Emira 2.0 (360-365 hp)', 'rows': [('Lotus', 'Emira 4-Cylinder')], 'kms': [2000, 10000, 25000], 'all': True, 'start': '2026-12-31',
      'mkre': r'lotus', 're': r'^(?!.*(v6|3[.,]5)).*\bemira\b', 'y': (2022, 2028), 'not': r'\b420\b|1 of 12|type 25', 'need': FOUR},
@@ -44,7 +44,11 @@ def which(x):
     return None
 
 
-def mf(a, km):
+def mf(a, km, K=None):
+    if K:                                          # the model's own mileage factors, as in MARKET_CURVE of the app
+        for (p, f), (q, g) in zip(K, K[1:]):
+            if km <= q: return f + (g - f) * (km - p) / (q - p)
+        return K[-1][1]
     if km <= KM[0]: return a[0]
     for i in range(1, len(KM)):
         if km <= KM[i]: return a[i-1] + (km - KM[i-1]) / (KM[i] - KM[i-1]) * (a[i] - a[i-1])
@@ -96,6 +100,6 @@ def build(H, T, today=None):
                     'new': sum(1 for r in L if r['first'] > d.get('start', '2026-12-30')), 'med': round(st.median(p)) if p else None,
                     'min': p[0] if p else None, 'max': p[-1] if p else None, 'trend': trend,
                     'at': [{'km': k, 'ask': round(f(k), -2) if f else None,
-                            'v': [{'ca': bool(t['ca']), 'v2': round(t['b'] * t['cf']['2'] * mf(t['mf'], k), -2),
-                                   'v3': round(t['b'] * mf(t['mf'], k), -2)} for t in rows if t]} for k in d['kms']]})
+                            'v': [{'ca': bool(t['ca']), 'v2': round(t['b'] * t['cf']['2'] * mf(t['mf'], k, t.get('k')), -2),
+                                   'v3': round(t['b'] * mf(t['mf'], k, t.get('k')), -2)} for t in rows if t]} for k in d['kms']]})
     return res

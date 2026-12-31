@@ -37,7 +37,16 @@ ONLY=[('bmw',re.compile(r'318 ?i ?s\b'),1992,1999,'318is Coupé (E36)'),
       ('pontiac',re.compile(r'trans[ -]?am\b(?!.*gta)'),1982,1992,None),
       ('citroen',re.compile(r'\bburton\b'),0,2100,None),
       ('ac',re.compile(r'look|replica|kit ?car'),1975,2100,None),
+      # Lotus Emira: V6, Turbo SE (406 hp) and the 360-365 hp four-cylinder apart (31 Dec 2026); the 420 Sport is not in Carnomics
+      ('lotus',re.compile(r'\bemira\b.*(v6|3[.,]5)'),2021,2100,'Emira V6'),
+      ('lotus',re.compile(r'\bemira\b.*\b420\b'),2021,2100,None),
+      ('lotus',re.compile(r'\bemira\b.*(\bse\b|\b40[056] ?(cv|ps|hp|pk))'),2024,2100,'Emira 2.0 Turbo SE'),
+      ('lotus',re.compile(r'\bemira\b.*(\b2[.,]0|\bi4\b|turbo|\bamg\b|\bdct\b|4[ -]?cyl|four[ -]?cyl)'),2021,2100,'Emira 4-Cylinder'),
+      ('honda',re.compile(r'\bs[ -]?2000\b'),1999,2003,'S2000 AP1'),
+      ('honda',re.compile(r'\bs[ -]?2000\b'),2004,2010,'S2000 AP2'),
       ('ferrari',re.compile(r'mondial.*(quattrovalvole|\bqv\b)'),1982,1986,'Mondial QV')]
+# Of these the title and the year alone settle the model: the match counts as high.
+SURE={'S2000 AP1','S2000 AP2','Emira V6','Emira 2.0 Turbo SE','Emira 4-Cylinder'}
 def only_model(mk,title,year):
     """(True, model name or None) when the advert is one of these types, else (False, None)."""
     for m,p,y0,y1,md in ONLY:
@@ -97,6 +106,7 @@ def best(l):
     if not out: return None,0,'model not matched'
     out.sort(key=lambda x:-x[0]); s,r,hit,yok=out[0]
     conf='high' if s>=1.4 and yok else 'medium' if s>=1.0 and yok else 'low'
+    if lim and only in SURE: conf='high'
     return r,round(s,2),conf
 FX={'EUR':1,'GBP':1.17,'USD':0.86}
 res=[]
