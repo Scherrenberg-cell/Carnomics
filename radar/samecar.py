@@ -167,7 +167,8 @@ def fits(title, year, info, r, siblings=()):
 NAMEWORDS = set('serie series gen mk typ type the kat coupe cabrio cabriolet convertible roadster spider spyder targa touring estate avant limousine saloon sedan berlina kombi glx gle turbo carrera ohne mit und kanister gli scala delorean chrom fb gummi injection sport kabrio overzicht class klasse classic range rover spec cat gullwing edition beetle kafer'.split())
 
 # names that look alike but are other cars (checked by hand, 31 Dec 2026): (Carnomics model, Classic-Analytics model)
-DIFFERENT = {('Sport Prinz', 'Prinz 4'), ('3200 CS', '3200 S'), ('E9 3.0 CS', '3.0 Si (D-jet.)'), ('Range Rover P38', 'Range Rover'), ('Isabella TS', 'Isabella Coupé'), ('Miura', 'Miura SV'),
+SAME = {('SZ', 'S.Z. (ES 30)'), ('RZ', 'R.Z.'), ('Z3 M', 'M Roadster')}          # other name, same car
+DIFFERENT = {('Z3 M', 'Z3 M Coupé'), ('Sport Prinz', 'Prinz 4'), ('3200 CS', '3200 S'), ('E9 3.0 CS', '3.0 Si (D-jet.)'), ('Range Rover P38', 'Range Rover'), ('Isabella TS', 'Isabella Coupé'), ('Miura', 'Miura SV'),
              ('Esprit S4s', 'Esprit S4'), ('Xantia Activa V6', 'Xantia Activa 16V'), ('Diablo SV', 'Diablo'), ('Diablo SV', 'Diablo SE 30'), ('Diablo SV', 'Diablo VT'), ('Giulietta Sprint Veloce', 'Giulietta Sprint Veloce S2'),
              ('Gamma Coupe', 'Gamma I.E. Berlina'), ('Countach', 'Countach LP400'), ('Manta A GT/E', 'Manta B GT/E'), ('Vanquish S', 'V12 Vanquish'), ('CX 2400 GTi', 'CX 2000'), ('4/4', '4/4 1600'),
              ('Lancer Evolution V', 'Lancer Evolution VI'), ('Fulvia Coupe', 'Fulvia 1.3 S'), ('Fulvia Coupe', 'Fulvia Sport 1.3')}
@@ -176,6 +177,7 @@ def same(c, a):
     if c['mk'] != a['mk'] and {c['mk'], a['mk']} != {'Land Rover', 'Range Rover'}: return False
     n, m = norm(c['mk']) + ' ' + norm(c['md']), norm(c['mk']) + ' ' + norm(a['md'])
     if (c['md'], a['md']) in DIFFERENT: return False
+    if (c['md'], a['md']) in SAME: return True
     (a0, a1), (c0, c1) = row_years(a), row_years(c)
     if (min(a1, c1) - max(a0, c0) + 1) < 0.5 * (min(a1 - a0, c1 - c0) + 1): return False   # half of the shorter production run in common
     if c.get('disp') and a.get('disp') and abs(c['disp'] / a['disp'] - 1) > 0.03: return False

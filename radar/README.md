@@ -69,3 +69,14 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 - `samecar.partner()` pairs every Carnomics model with the same Classic-Analytics model; `market.json` -> `verify` (differences of 10% or more in condition 2) and `pairs` (summary), tab
   "Carnomics vs Classic-Analytics". Look-alikes that are other cars: `DIFFERENT` in `samecar.py`.
 - A photo verdict "different model" only counts as long as the advert is matched to the model it was given for (`k` in `photos.json`).
+
+## Classic-Analytics is not followed blindly (user's rule, 31 Dec 2026, v346)
+
+- Where Carnomics and Classic-Analytics differ by 10% or more (condition 2, 70,000 km), the market is checked before a value is taken over. Never set a Carnomics value equal to
+  Classic-Analytics without that check; an unverified difference stays as it is and is shown as "Not verified".
+- `verified.json`: the verdict per Carnomics model (`mk|md|y`): `v` = CN / CA (only that one lies in the market range), both, high / low (both values above / below the market), between;
+  `use` = the database whose value the radar uses; `lo`-`hi` market range, `na` / `ns` number of asking prices and sales, `d` date, `was` = the Carnomics value before a correction.
+- Method (`ca_check.py`): AutoScout24 asking prices per model, corrected to 70,000 km, divided by 1.07 (median asking price / value of 17 control models on which both databases agree;
+  quartiles 0.91-1.21), at least 8 adverts, range +-12%; with real sales the range runs from the lower to the higher of the two medians, +-5%.
+- `update_radar.py` (`choose_values`): a Carnomics row with `use` = CN goes before its Classic-Analytics counterpart when it fits the advert. `analysis.py` writes `checks` (per model, both databases) and
+  `verify[].chk` to `market.json`; the app shows the result under the value bar and in the tab "Carnomics vs Classic-Analytics". "Strong deal" also has to hold at the market's value (or at the lower of two unverified values).

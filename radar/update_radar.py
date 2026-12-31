@@ -123,6 +123,14 @@ def partner(r):
     if r['i'] not in PARTNER: PARTNER[r['i']] = samecar.partner(r, CA_ROWS)
     return PARTNER[r['i']]
 
+# Classic-Analytics is not followed blindly (user's rule, 31 Dec 2026): where the two databases differ by 10% or more and the market
+# check (verified.json, made with ca_check.py) supports Carnomics, the Carnomics row is used when it fits the advert.
+try: VERIFIED = json.load(open(os.path.join(HERE, 'verified.json')))
+except Exception: VERIFIED = {}
+CN_FIRST = {}
+for _r in T:
+    if not _r.get('ca') and (VERIFIED.get(_r['mk'] + '|' + _r['md'] + '|' + _r['y']) or {}).get('use') == 'CN' and partner(_r): CN_FIRST.setdefault(partner(_r)['i'], []).append(_r)
+
 def choose_values(H, DET):
     try: O = json.load(open(os.path.join(HERE, 'overrides.json')))
     except Exception: O = {}
@@ -162,6 +170,8 @@ def choose_values(H, DET):
                 p = via(cn[0])
                 if p: ca = (p, cn[1])
         r, conf = ca if ca[0] else cn
+        for c in (CN_FIRST.get(ca[0]['i'], []) if ca[0] else []):
+            if (cn[0] and cn[0]['i'] == c['i']) or (not cn[0] and not (samecar.fits(title, y, info, c) or '~').strip('~')): r, conf = c, ca[1]; cn = (c, ca[1]); break
         x['kca'], x['cfca'] = mkey(ca[0]), ca[1]; x['kcn'], x['cfcn'] = mkey(cn[0]), cn[1]
         old = x.get('k')
         x['k'], x['cf'], x['i'] = mkey(r), conf, r['i'] if r else None

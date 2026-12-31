@@ -39,7 +39,7 @@ AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b
 PHOTOS = {}           # radar/photos.json: photo check per advert URL (see photos.py)
 NOT_MARKET = {'modified', 'special', 'condition_top', 'condition_poor', 'price_off', 'auction', 'wrong_match'}
 ADVICE = {}           # radar/advice.json: proposal per car type without a valuation (add / extend / ignore, with the reason)
-CHECKED = {}          # radar/checked.json: Carnomics models whose value was checked and deliberately differs from CA
+VERIFIED = {}         # radar/verified.json: market check per Carnomics model that differs 10% or more from Classic-Analytics
 US_MAKES = {'Buick', 'Chevrolet', 'Pontiac', 'Cadillac', 'Chrysler', 'Dodge', 'Lincoln', 'Oldsmobile', 'Plymouth', 'Mercury', 'AMC'}
 REMARKS = {}          # radar/remarks.json: the user's remarks per advert URL or 'cand:make|type' (see remarks.py)
 REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stronger version', 'modified': 'modified, restomod or replica',
@@ -160,9 +160,9 @@ def main():
     except Exception: PHOTOS = {}
     try: REMARKS = json.load(open(os.path.join(HERE, 'remarks.json')))
     except Exception: REMARKS = {}
-    global CHECKED
-    try: CHECKED = json.load(open(os.path.join(HERE, 'checked.json')))
-    except Exception: CHECKED = {}
+    global VERIFIED
+    try: VERIFIED = json.load(open(os.path.join(HERE, 'verified.json')))
+    except Exception: VERIFIED = {}
     global ADVICE
     try: ADVICE = json.load(open(os.path.join(HERE, 'advice.json')))
     except Exception: ADVICE = {}
@@ -263,15 +263,24 @@ def main():
     ca_rows = [r for r in T if r['ca']]; cnt = {}
     for x in H:
         if x.get('v') == 'CA' and not x.get('gone'): cnt[x['k']] = cnt.get(x['k'], 0) + 1
-    verify = []; ratios = []
+    verify = []; ratios = []; checks = {}
     for c in T:
         a = None if c['ca'] else samecar.partner(c, ca_rows)
         if not a: continue
         vc, va = c['b'] * c['cf']['2'], a['b'] * a['cf']['2']; ratios.append(vc / va)
         verify.append({'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'base': c['b'], 'ca_model': a['md'] + ' (' + a['y'] + ')', 'vcn': round(vc), 'vca': round(va), 'ratio': round(vc / va, 2),
                        'implied_base': round(c['b'] * va / vc / 100) * 100, 'n': cnt.get(a['mk'] + '|' + a['md'] + '|' + a['y'] + '|' + str(a['b']), 0), 'same': True})
-        ck = CHECKED.get(c['mk'] + '|' + c['md'] + '|' + c['y'])
-        if ck: verify[-1]['checked'] = ck
+        key = c['mk'] + '|' + c['md'] + '|' + c['y']; ck = VERIFIED.get(key); dev = abs(vc / va - 1); use = (ck or {}).get('use', 'CA')
+        if ck: verify[-1]['chk'] = {z: ck[z] for z in ('v', 'lo', 'hi', 'na', 'ns', 'note') if ck.get(z)}
+        verify[-1]['use'] = use
+        # checks: what the app says under the value of an advert (s: ok / high / low / open), f = factor on the value used for a cautious deal
+        if ck or dev >= 0.10:
+            used = vc if use == 'CN' else va
+            s = 'open' if not ck else ck['v'] if ck['v'] in ('high', 'low') else 'ok'
+            e = {'s': s, 'cn': round(vc), 'ca': round(va), 'f': round(min(1, min(vc, va) / used if s == 'open' else ((ck['lo'] + ck['hi']) / 2) / used if s == 'high' else 1), 3)}
+            if ck: e.update({z: ck[z] for z in ('lo', 'hi', 'na', 'ns', 'd') if ck.get(z)})
+            checks[key] = e; ak = a['mk'] + '|' + a['md'] + '|' + a['y']
+            if ak not in checks or (ck and checks[ak]['s'] == 'open'): checks[ak] = e
     verify.sort(key=lambda v: -abs(v['ratio'] - 1))
     pairs = {'n': len(verify), 'med': round(st.median(ratios), 2) if ratios else None, 'within10': sum(abs(r - 1) <= 0.10 for r in ratios), 'over20': sum(abs(r - 1) >= 0.20 for r in ratios)}
     verify = [v for v in verify if abs(v['ratio'] - 1) >= 0.10]
@@ -303,7 +312,7 @@ def main():
            'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
            'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
-           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'pairs': pairs, 'values': {k: sum(1 for x in H if not x.get('gone') and x.get('v') == k) for k in ('CA', 'CN')}, 'tracked': tracked.build(H, T)}
+           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'checks': checks, 'pairs': pairs, 'values': {k: sum(1 for x in H if not x.get('gone') and x.get('v') == k) for k in ('CA', 'CN')}, 'tracked': tracked.build(H, T)}
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
