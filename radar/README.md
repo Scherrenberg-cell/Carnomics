@@ -70,13 +70,12 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
   "Carnomics vs Classic-Analytics". Look-alikes that are other cars: `DIFFERENT` in `samecar.py`.
 - A photo verdict "different model" only counts as long as the advert is matched to the model it was given for (`k` in `photos.json`).
 
-## Classic-Analytics is not followed blindly (user's rule, 31 Dec 2026, v346)
+## Classic-Analytics, market and Carnomics (user's rules, 31 Dec 2026, v346-v347)
 
-- Where Carnomics and Classic-Analytics differ by 10% or more (condition 2, 70,000 km), the market is checked before a value is taken over. Never set a Carnomics value equal to
-  Classic-Analytics without that check; an unverified difference stays as it is and is shown as "Not verified".
-- `verified.json`: the verdict per Carnomics model (`mk|md|y`): `v` = CN / CA (only that one lies in the market range), both, high / low (both values above / below the market), between;
-  `use` = the database whose value the radar uses; `lo`-`hi` market range, `na` / `ns` number of asking prices and sales, `d` date, `was` = the Carnomics value before a correction.
-- Method (`ca_check.py`): AutoScout24 asking prices per model, corrected to 70,000 km, divided by 1.07 (median asking price / value of 17 control models on which both databases agree;
-  quartiles 0.91-1.21), at least 8 adverts, range +-12%; with real sales the range runs from the lower to the higher of the two medians, +-5%.
-- `update_radar.py` (`choose_values`): a Carnomics row with `use` = CN goes before its Classic-Analytics counterpart when it fits the advert. `analysis.py` writes `checks` (per model, both databases) and
-  `verify[].chk` to `market.json`; the app shows the result under the value bar and in the tab "Carnomics vs Classic-Analytics". "Strong deal" also has to hold at the market's value (or at the lower of two unverified values).
+- Classic-Analytics is always shown when it has the car. Where it is 10% or more off a reliable market value, the Carnomics value is shown too and is used for the verdict and ratings.
+- The Carnomics value weighs the market value and Classic-Analytics; never ignore Classic-Analytics, never copy it unchecked. Weights, clip and reliability: top of `weigh.py`.
+- `market_check.py` DUMP: assigns AutoScout24 asking prices (read in the browser; no seller data) to the models with `samecar.fits`, writes `market_raw.json`. `ca_check.py`: hand-made filters per model (`f: hand`),
+  which go first; do not overwrite those rows. `sales.json`: real sales, or `value` + `note` for models checked against sales on 28-29 Dec.
+- `weigh.py` writes `verified.json`: `m` market value (condition 2, 70,000 km), `rel` reliability, `p` proposed Carnomics value, `cn0` value before, `use` = CN when both are shown.
+- Applied in the database (v347): the proposals of the models with `use` = CN. Other proposals wait for the user's OK. After applying: change `b`, `cf`, `mf` in `table.json` and the keys in `history.json`.
+- `analysis.py` writes `checks` (per model, for the app) and `verify` (all models in both databases) to `market.json`.

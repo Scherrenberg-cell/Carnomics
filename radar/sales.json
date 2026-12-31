@@ -1,0 +1,223 @@
+{
+"Ford|Escort RS Cosworth|1992-1996": {
+"s": [
+[
+69215,
+107800
+],
+[
+82225,
+54700
+],
+[
+68569,
+61000
+],
+[
+44250,
+36259
+],
+[
+60950,
+80542
+],
+[
+62746,
+112600
+],
+[
+64687,
+170600
+],
+[
+48515,
+136800
+],
+[
+60950,
+91700
+],
+[
+63250,
+74000
+]
+]
+},
+"Audi|RS2 Avant|1994-1995": {
+"s": [
+[
+55775,
+220063
+],
+[
+48012,
+216451
+],
+[
+35500,
+166935
+],
+[
+56000,
+160000
+],
+[
+48000,
+201000
+],
+[
+93150,
+61000
+]
+]
+},
+"Volkswagen|Golf GTI Mk1|1976-1983": {
+"s": [
+[
+34568,
+67000
+],
+[
+17500,
+82000
+],
+[
+23546,
+214000
+],
+[
+20700,
+91700
+],
+[
+13225,
+264000
+],
+[
+12290,
+370000
+]
+]
+},
+"Mercedes-Benz|R129 500SL|1989-2001": {
+"s": [
+[
+26739,
+80786
+],
+[
+20691,
+142075
+],
+[
+10500,
+225408
+],
+[
+20412,
+75303
+],
+[
+22138,
+58754
+]
+]
+},
+"Ferrari|F355 Berlinetta|1994-1999": {
+"s": [
+[
+172270,
+71413
+],
+[
+121500,
+91000
+],
+[
+112700,
+66000
+]
+]
+},
+"Porsche|928 GTS|1991-1995": {
+"s": [
+[
+37000,
+208000
+],
+[
+41000,
+146000
+],
+[
+29761,
+190066
+]
+]
+},
+"Volkswagen|Phaeton W12|2002-2011": {
+"value": 17416,
+"note": "German W12 adverts with 140-260k km ask EUR15-20k (sale ~EUR14-17k); CA EUR4,500 looks like an old depreciation-trough value, and the current figure is a little low. Low-mileage UK/US cars at EUR19-29k are condition 2.",
+"d": "2026-12-29"
+},
+"Ferrari|575M Maranello|2002-2006": {
+"value": 144020,
+"note": "F1 cars with 40-80k km are offered in DE/NL/FR at EUR 99-130k and US 20k-mile F1 cars sold for USD 126-134k (EUR 111-118k); CA's EUR 180k is pulled up by manual cars (EU asks EUR 240-285k, BaT 11k-mile manual GBP 435k) —",
+"d": "2026-12-29"
+},
+"Lancia|Delta HF Turbo|1983-1986": {
+"value": 14954,
+"note": "EU asks for 1.6 HF Turbo cars are EUR 14.5-17k (163-237k km, some restored), giving a condition-3 sale price around EUR 12-14k; CA's EUR 7.4k looks like an old band from before Delta values rose, and current EUR 17.9k is",
+"d": "2026-12-29"
+},
+"Saab|99 Turbo|1977-1980": {
+"value": 20042,
+"note": "Current EUR4.75k and CA's EUR8.1k are old bands or project-car levels (a UK project sold for GBP6.3k); Swedish reserve-met sales of driver cars in 2024-26 are SEK190-236k (about EUR17-21k), so condition 3 is about EUR17k",
+"d": "2026-12-29"
+},
+"Triumph|TR5 PI|1967-1968": {
+"value": 41462,
+"note": "German adverts ask EUR34.5-35.5k for driver cars and EUR45-60k for better ones, and a 7/10 UK car sold for GBP45k (EUR53k). Even a non-running project made GBP21k, which puts C3 near EUR35-40k. CA EUR19,900 and the curre",
+"d": "2026-12-29"
+},
+"BMW|Z4 M Coupe E86|2006-2008": {
+"value": 44089,
+"note": "A German Kickdown auction sold an 83k-mile car for EUR 37.5k (April 2026). US sales median about USD 38k (EUR 33k), and German adverts for 70-130k km cars ask EUR 40-49k. UK RHD cars sell much lower, at GBP 15-18k, which",
+"d": "2026-12-29"
+},
+"Mazda|MX-5 NA|1989-1997": {
+"value": 13768,
+"note": "EU dealer asks cluster around EUR13-15k for high-mileage cars, private asks around EUR7.5-8k, and a 117k km Swedish driver sold at about EUR9k. So condition 3 sits around EUR10k, matching the current value and the first",
+"d": "2026-12-29"
+},
+"Subaru|SVX|1991-1996": {
+"value": 12176,
+"note": "EU asks are EUR 6.1k (240k km) to EUR 9k (102k km) with one Swedish dealer at EUR 12.5k, and US 2026 sales for normal-mileage cars are USD 5-9.5k (EUR 4.4-8.4k); a condition-3 car is about EUR 7k. Current EUR 4.5k is an",
+"d": "2026-12-29"
+},
+"Alfa Romeo|164 3.0 V6|1987-1998": {
+"value": 10252,
+"note": "German adverts for 3.0 V6 12V/24V Supers with 100-200k km ask EUR7-13k (sale ~EUR6.5-9k), and only low-mileage or QV cars ask EUR17-21k. Scandinavian and US sales are much lower (EUR1.5-4k) but are not representative of",
+"d": "2026-12-29"
+},
+"Audi|Coupe Quattro|1984-1991": {
+"value": 23136,
+"note": "UK sales GBP9.1-12.9k (EUR10.6-15.1k) and German asks EUR24.6-40k put condition 3 at roughly EUR15-20k; current EUR6k is an old/FWD Coupé band, CA's 'Coupé GT quattro' label mixes in the cheaper FWD GT.",
+"d": "2026-12-29"
+},
+"BMW|E9 3.0 CSi|1971-1975": {
+"value": 66959,
+"note": "2026 EU sales of fully restored cars were EUR 66-75k and a UK LHD car made GBP 62k (EUR 73k); these are condition 2 cars, so condition 3 sits around EUR 50-60k, close to the current EUR 54.5k, while CA's EUR 35k looks li",
+"d": "2026-12-29"
+},
+"Ferrari|360 Modena|1999-2005": {
+"value": 91006,
+"note": "An F1 coupe in condition 3 sells at about EUR 65-75k: EU asks start at EUR 72-75k, and a 2001 F1 sold for GBP 59k. Manuals sell at EUR 95k+. Both the current EUR 40k and CA EUR 55k are old value bands from before the 202",
+"d": "2026-12-29"
+},
+"Mercedes-Benz|R129 300SL|1989-1993": {
+"value": 23136,
+"note": "A good German 300 SL-24 sold at EUR 15.7k (no reserve, 2026), and mobile.de asks run EUR 11-21k (median about EUR 19.6k); the current EUR 8k is close only to UK RHD auction results. CA EUR 14.2k is nearly as close as the",
+"d": "2026-12-29"
+}
+}

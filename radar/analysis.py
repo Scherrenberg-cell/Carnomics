@@ -12,9 +12,7 @@ writes market.json in the repository root:
               less), with possible reasons read from the advert, so they can be checked
   review      Carnomics-database models (never Classic-Analytics ones) whose adverts ask far more or less
               than the Classic-Analytics reference ratio; listed for review only, nothing is changed
-  verify      Carnomics-database models compared with the Classic-Analytics value of the SAME adverts
-              (where both databases have a confident match); a large difference suggests the Carnomics
-              base value needs checking
+  verify      every model in both databases: Classic-Analytics, market value and proposed Carnomics value (weigh.py)
 Asking prices are not sale prices: treat all of this as market indication.
 Auction adverts (e.g. Route 66 Auctions) show a starting bid or estimate, not an asking price: they are
 left out of every ratio, the models, the gaps and the review.
@@ -39,7 +37,7 @@ AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b
 PHOTOS = {}           # radar/photos.json: photo check per advert URL (see photos.py)
 NOT_MARKET = {'modified', 'special', 'condition_top', 'condition_poor', 'price_off', 'auction', 'wrong_match'}
 ADVICE = {}           # radar/advice.json: proposal per car type without a valuation (add / extend / ignore, with the reason)
-VERIFIED = {}         # radar/verified.json: market check per Carnomics model that differs 10% or more from Classic-Analytics
+VERIFIED = {}         # radar/verified.json: market value and proposed Carnomics value per model in both databases (weigh.py)
 US_MAKES = {'Buick', 'Chevrolet', 'Pontiac', 'Cadillac', 'Chrysler', 'Dodge', 'Lincoln', 'Oldsmobile', 'Plymouth', 'Mercury', 'AMC'}
 REMARKS = {}          # radar/remarks.json: the user's remarks per advert URL or 'cand:make|type' (see remarks.py)
 REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stronger version', 'modified': 'modified, restomod or replica',
@@ -270,20 +268,19 @@ def main():
         vc, va = c['b'] * c['cf']['2'], a['b'] * a['cf']['2']; ratios.append(vc / va)
         verify.append({'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'base': c['b'], 'ca_model': a['md'] + ' (' + a['y'] + ')', 'vcn': round(vc), 'vca': round(va), 'ratio': round(vc / va, 2),
                        'implied_base': round(c['b'] * va / vc / 100) * 100, 'n': cnt.get(a['mk'] + '|' + a['md'] + '|' + a['y'] + '|' + str(a['b']), 0), 'same': True})
-        key = c['mk'] + '|' + c['md'] + '|' + c['y']; ck = VERIFIED.get(key); dev = abs(vc / va - 1); use = (ck or {}).get('use', 'CA')
-        if ck: verify[-1]['chk'] = {z: ck[z] for z in ('v', 'lo', 'hi', 'na', 'ns', 'note') if ck.get(z)}
-        verify[-1]['use'] = use
-        # checks: what the app says under the value of an advert (s: ok / high / low / open), f = factor on the value used for a cautious deal
-        if ck or dev >= 0.10:
-            used = vc if use == 'CN' else va
-            s = 'open' if not ck else ck['v'] if ck['v'] in ('high', 'low') else 'ok'
-            e = {'s': s, 'cn': round(vc), 'ca': round(va), 'f': round(min(1, min(vc, va) / used if s == 'open' else ((ck['lo'] + ck['hi']) / 2) / used if s == 'high' else 1), 3)}
-            if ck: e.update({z: ck[z] for z in ('lo', 'hi', 'na', 'ns', 'd') if ck.get(z)})
-            checks[key] = e; ak = a['mk'] + '|' + a['md'] + '|' + a['y']
-            if ak not in checks or (ck and checks[ak]['s'] == 'open'): checks[ak] = e
-    verify.sort(key=lambda v: -abs(v['ratio'] - 1))
+        key = c['mk'] + '|' + c['md'] + '|' + c['y']; ck = VERIFIED.get(key) or {'rel': 'none', 'use': 'CA'}; use = ck['use']; m = ck.get('m')
+        # e: what the app says under the value of an advert; f = factor on the value used, for a cautious 'Strong deal'
+        used = vc if use == 'CN' else va; low = min(vc, va) if ck['rel'] == 'none' else min(ck['p'], va) if use == 'CA' and m else used
+        if ck['rel'] in ('high', 'medium') and use == 'CA': low = used
+        e = {'r': ck['rel'], 'cn': round(vc), 'ca': round(va), 'f': round(min(1, low / used), 3)}
+        e.update({z: ck[z] for z in ('m', 'lo', 'hi', 'p', 'na', 'ns', 'why') if ck.get(z)})
+        if m: e['dev'] = round(va / m - 1, 3)
+        if ck.get('note'): e['e'] = 1
+        checks[key] = e; ak = a['mk'] + '|' + a['md'] + '|' + a['y']; order = ('none', 'low', 'medium', 'high')
+        if ak not in checks or order.index(checks[ak]['r']) < order.index(e['r']): checks[ak] = e
+        verify[-1].update({'use': use, 'chk': {z: e[z] for z in ('r', 'm', 'lo', 'hi', 'p', 'na', 'ns', 'why', 'e') if z in e}, 'dev': e.get('dev')})
+    verify.sort(key=lambda v: (-abs(v['dev'] or 0), v['mk'], v['md']))
     pairs = {'n': len(verify), 'med': round(st.median(ratios), 2) if ratios else None, 'within10': sum(abs(r - 1) <= 0.10 for r in ratios), 'over20': sum(abs(r - 1) >= 0.20 for r in ratios)}
-    verify = [v for v in verify if abs(v['ratio'] - 1) >= 0.10]
     srcs = {}
     for x, m, f3 in rows:
         s = srcs.setdefault(x['src'], {'n': 0, 'q': []}); s['n'] += 1

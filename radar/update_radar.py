@@ -123,8 +123,8 @@ def partner(r):
     if r['i'] not in PARTNER: PARTNER[r['i']] = samecar.partner(r, CA_ROWS)
     return PARTNER[r['i']]
 
-# Classic-Analytics is not followed blindly (user's rule, 31 Dec 2026): where the two databases differ by 10% or more and the market
-# check (verified.json, made with ca_check.py) supports Carnomics, the Carnomics row is used when it fits the advert.
+# User's rule (31 Dec 2026): Classic-Analytics is always shown; where it is 10% or more off the market (verified.json, use = CN, made by
+# weigh.py) the Carnomics value is shown too and is the one used for the verdict, when that row fits the advert.
 try: VERIFIED = json.load(open(os.path.join(HERE, 'verified.json')))
 except Exception: VERIFIED = {}
 CN_FIRST = {}
