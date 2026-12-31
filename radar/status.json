@@ -1,4 +1,16 @@
 {
+"https://www.almostclassiccars.nl/product-page/bmw-318is-coup%C3%A9-e36": {
+"d": "2026-12-31",
+"s": "online"
+},
+"https://www.almostclassiccars.nl/product-page/citro%C3%ABn-acadiane": {
+"d": "2026-12-31",
+"s": "online"
+},
+"https://www.almostclassiccars.nl/product-page/mercedes-benz-clk-55-amg": {
+"d": "2026-12-31",
+"s": "online"
+},
 "https://www.carandclassic.com/l/C1548490": {
 "d": "2026-12-30",
 "s": "online"
@@ -51,6 +63,10 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.carandclassic.com/l/C2044121": {
+"d": "2026-12-31",
+"s": "online"
+},
 "https://www.carandclassic.com/l/C2046473": {
 "d": "2026-12-30",
 "s": "online"
@@ -69,6 +85,10 @@
 },
 "https://www.carandclassic.com/l/C2063748": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.carandclassic.com/l/C2075720": {
+"d": "2026-12-31",
 "s": "online"
 },
 "https://www.carandclassic.com/l/C2082620": {
@@ -91,6 +111,11 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.carandclassic.com/l/C2105178": {
+"d": "2026-12-31",
+"gone": "2026-12-31",
+"s": "removed"
+},
 "https://www.carandclassic.com/l/C2112809": {
 "d": "2026-12-30",
 "gone": "2026-12-30",
@@ -112,6 +137,10 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.carandclassic.com/l/C2174321": {
+"d": "2026-12-31",
+"s": "online"
+},
 "https://www.carandclassic.com/l/C2174340": {
 "d": "2026-12-30",
 "s": "online"
@@ -122,6 +151,10 @@
 },
 "https://www.carandclassic.com/l/C2177494": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.carandclassic.com/l/C2177498": {
+"d": "2026-12-31",
 "s": "online"
 },
 "https://www.carandclassic.com/l/C2177499": {
@@ -144,6 +177,10 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.carandclassic.com/l/C2193325": {
+"d": "2026-12-31",
+"s": "online"
+},
 "https://www.carandclassic.com/l/C2194361": {
 "d": "2026-12-30",
 "s": "online"
@@ -155,6 +192,10 @@
 },
 "https://www.carandclassic.com/l/C2197000": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.carandclassic.com/l/C2197002": {
+"d": "2026-12-31",
 "s": "online"
 },
 "https://www.carandclassic.com/l/C2197006": {
@@ -181,12 +222,20 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.carandclassic.com/l/C2203313": {
+"d": "2026-12-31",
+"s": "online"
+},
 "https://www.carandclassic.com/l/C2203371": {
 "d": "2026-12-30",
 "s": "online"
 },
 "https://www.carandclassic.com/l/C2206436": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.carandclassic.com/l/C2207649": {
+"d": "2026-12-31",
 "s": "online"
 },
 "https://www.carandclassic.com/l/C2209965": {
@@ -252,6 +301,10 @@
 "gone": "2026-12-30",
 "s": "removed"
 },
+"https://www.carandclassic.com/l/C2221929": {
+"d": "2026-12-31",
+"s": "online"
+},
 "https://www.carandclassic.com/l/C2222771": {
 "d": "2026-12-30",
 "s": "online"
@@ -274,6 +327,10 @@
 },
 "https://www.carandclassic.com/l/C2223828": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.carandclassic.com/l/C2223830": {
+"d": "2026-12-31",
 "s": "online"
 },
 "https://www.carandclassic.com/l/C2223831": {
@@ -316,6 +373,10 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.carandclassic.com/l/C2225648": {
+"d": "2026-12-31",
+"s": "online"
+},
 "https://www.carandclassic.com/l/C2225656": {
 "d": "2026-12-30",
 "s": "online"
@@ -330,6 +391,10 @@
 },
 "https://www.carandclassic.com/l/C2226529": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.carandclassic.com/l/C2226534": {
+"d": "2026-12-31",
 "s": "online"
 },
 "https://www.carandclassic.com/l/C2227561": {
@@ -363,6 +428,11 @@
 "https://www.carandclassic.com/l/C2234520": {
 "d": "2026-12-30",
 "s": "online"
+},
+"https://www.carandclassic.com/l/C2234746": {
+"d": "2026-12-31",
+"gone": "2026-12-31",
+"s": "removed"
 },
 "https://www.carandclassic.com/l/C2234823": {
 "d": "2026-12-30",
@@ -448,6 +518,14 @@
 },
 "https://www.classicdriver.com/en/car/alfa-romeo/166/2005/1140820": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.classicdriver.com/en/car/alfa-romeo/alfetta/1978/1142788": {
+"d": "2026-12-31",
+"s": "online"
+},
+"https://www.classicdriver.com/en/car/alfa-romeo/gt/1976/1142780": {
+"d": "2026-12-31",
 "s": "online"
 },
 "https://www.classicdriver.com/en/car/alfa-romeo/spider/1991/1105552": {
