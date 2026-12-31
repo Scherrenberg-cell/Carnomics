@@ -52,6 +52,8 @@ def only_model(mk,title,year):
     for m,p,y0,y1,md in ONLY:
         if ALIAS.get(norm(mk),norm(mk))==m and p.search(norm(title)) and y0<=(year or 0)<=y1: return True,md
     return False,None
+# Classic-Analytics writes these names with dots, so an advert that says SZ, RZ or ES30 never met them (31 Dec 2026, user remark)
+MATCHNAME={('alfa romeo','S.Z. (ES 30)'):'SZ',('alfa romeo','R.Z.'):'RZ'}
 def best(l):
     mk=norm(l.get('ocd_make_name') or l.get('listing_make')); mk=ALIAS.get(mk,mk)
     cands=bymake.get(mk,[])
@@ -65,13 +67,18 @@ def best(l):
     raw=toks(' '.join([l.get('listing_model') or '',l.get('title') or '']))
     lt|={raw[k]+raw[k+1] for k in range(len(raw)-1)}
     lt={x for x in lt if not re.fullmatch(r'(19|20)\d\d',x)}
+    if mk=='alfa romeo':
+        ti=norm((l.get('listing_model') or '')+' '+(l.get('title') or ''))
+        if re.search(r'\bs\. ?z\b|\bes[ -]?30\b',ti): lt.add('sz')
+        if re.search(r'\br\. ?z\b',ti): lt.add('rz')
     lnum={x for x in lt if re.fullmatch(r'\d{2,3}',x)}
     PERF={'amg','rs','m3','m5','turbo','gti','cosworth','integrale','evo','gtr'}
     y=l.get('year') or 0; out=[]
     lbody={BODY[x] for x in lt if x in BODY}
     for r in cands:
-      core_all=re.sub(r'\([^)]*\)','',r['md'])
-      variants=[v for v in core_all.split('/')] if '/' in core_all else [r['md']]
+      name=MATCHNAME.get((norm(r['mk']),r['md']),r['md'])
+      core_all=re.sub(r'\([^)]*\)','',name)
+      variants=[v for v in core_all.split('/')] if '/' in core_all else [name]
       for vname in variants:
         mt=[x for x in toks(vname) if x not in STOP and x not in BODY]
         mbody={BODY[x] for x in toks(r['md']) if x in BODY}

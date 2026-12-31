@@ -312,7 +312,8 @@
 "d": "2026-12-30",
 "m": "1a2c89d552563610",
 "r": "",
-"t": "Why is the Classic-Analytics value so low. In the CA database the value is about 70k€"
+"t": "Why is the Classic-Analytics value so low. In the CA database the value is about 70k€",
+"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before"
 },
 "https://www.carandclassic.com/l/C1785714": {
 "d": "2026-12-29",
@@ -406,7 +407,8 @@
 "d": "2026-12-30",
 "m": "1a2c8a0b004de95e",
 "r": "",
-"t": "There is also a Classic Analytics valuation for the Alfa Romeo SZ"
+"t": "There is also a Classic Analytics valuation for the Alfa Romeo SZ",
+"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before"
 },
 "https://www.classicdriver.com/en/car/bmw/z3/1998/1142253": {
 "d": "2026-12-27",
@@ -462,7 +464,8 @@
 "d": "2026-12-30",
 "m": "1a2c8aa3e170d5de",
 "r": "",
-"t": "In CA is should be match with the Alfa Romeo SZ"
+"t": "In CA is should be match with the Alfa Romeo SZ",
+"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before"
 },
 "var:Fiat|124 Spider|124 US-Spider Injection (1976-1981)": {
 "d": "2026-12-30",
