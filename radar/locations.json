@@ -224,6 +224,20 @@
 "sl": "dealer",
 "why": "advert page"
 },
+"https://links.autoscout24.com/a/zc/333/4562c50da12449179e30aabb90c1eb9c/48adf94874834f2bb54bb1f7f47bd208": {
+"cc": null,
+"conf": "medium",
+"d": "2026-12-31",
+"how": "photo",
+"why": "no evidence"
+},
+"https://links.autoscout24.com/a/zc/333/4562c50da12449179e30aabb90c1eb9c/80b6146a89e446e2ba18c29940c13b82": {
+"cc": "DE",
+"conf": "medium",
+"d": "2026-12-31",
+"how": "photo",
+"why": "advert page title names Borken"
+},
 "https://links.autoscout24.com/a/zc/333/5271510b2446454c8b402fb3ffb07f21/285849bab4634d0fbfba42481db56a97": {
 "cc": "BE",
 "d": "2026-12-30",
@@ -672,6 +686,76 @@
 "d": "2026-12-30",
 "how": "photo",
 "why": "Belgian classic plate (O-)"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/05249e1a72134511979e387be8246f88": {
+"cc": "ES",
+"conf": "high",
+"d": "2026-12-31",
+"how": "photo",
+"why": "old Spanish Madrid plate"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/17f12822a6b34fa38c3044208adfad73": {
+"cc": "DE",
+"conf": "high",
+"d": "2026-12-31",
+"how": "photo",
+"why": "German Heilbronn plate"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/45c98281fdef4d8abe35fe2c942d94ff": {
+"cc": "IT",
+"conf": "high",
+"d": "2026-12-31",
+"how": "photo",
+"why": "Italian Bologna province plate"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/49f55da67af6483296c6cc39579d86d7": {
+"cc": null,
+"conf": "medium",
+"d": "2026-12-31",
+"how": "photo",
+"why": "nothing decisive"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/57bebd72f532459580a0416f9e1c4775": {
+"cc": "ES",
+"conf": "high",
+"d": "2026-12-31",
+"how": "photo",
+"why": "Spanish plate on car behind"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/5a6e1644508a42eea100395047909ce5": {
+"cc": "DE",
+"conf": "high",
+"d": "2026-12-31",
+"how": "photo",
+"why": "German plates on cars behind"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/c983cded2e9b43e0b1c03843776035bf": {
+"cc": "ES",
+"conf": "medium",
+"d": "2026-12-31",
+"how": "photo",
+"why": "Spanish flag, palms, plate layout"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/d38f6731a1d645a5ba70cdcf266bf8de": {
+"cc": null,
+"conf": "medium",
+"d": "2026-12-31",
+"how": "photo",
+"why": "Dutch title only"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/d458d295655d4225ba1596e6d41e9b9d": {
+"cc": null,
+"conf": "medium",
+"d": "2026-12-31",
+"how": "photo",
+"why": "nothing visible"
+},
+"https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/daaa903d1c464145bb5b522b75b820c3": {
+"cc": "NL",
+"conf": "high",
+"d": "2026-12-31",
+"how": "photo",
+"why": "yellow Dutch plate"
 },
 "https://links.autoscout24.com/a/zc/333/eab1b9ad883046b7970e0644641d5daf/20792968060d4c188db0c0a87e216733": {
 "cc": "BE",
