@@ -239,6 +239,12 @@
 "d": "2026-12-30",
 "n": "Mercedes-Benz E-Class W211 saloon (E 240)"
 },
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYTbFmHmGrFQEYHMfuDnjyF75ox_3AOwXPyFaCvqfHMouIwSbecH-XjFM8Spq-WKx8O840ZJmh3Qx4LOhB0WRjfii3pVjgGcxTpjtDt7wzPt62UA": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "E46 325Ci convertible with M pack"
+},
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGZTHqClp4BcTYekEEVNOpgn-m35cdoC15UR_zzB8oQmMQN6qx4mSo-Ux6eryNxLGegVAYIpDoEgiR79N3ir0S7H4rXoqXX-oUSk3Jmz0g9K7lFUA": {
 "a": false,
 "c": "ok",
@@ -436,6 +442,12 @@
 "c": "ok",
 "d": "2026-12-30",
 "n": "Ford Fiesta Mk1"
+},
+"https://links.autoscout24.com/a/zc/333/6de214e0768e41ae80d4dd7e1905e4f8/4ae8db51a05a41ba8fd54615a6bf5438": {
+"a": false,
+"c": "special",
+"d": "2026-12-31",
+"n": "2CV 4x4 Voisin conversion, stored in a barn"
 },
 "https://links.autoscout24.com/a/zc/333/6de214e0768e41ae80d4dd7e1905e4f8/4ed1b18aef414654b34dced69ed0dda5": {
 "a": false,
@@ -845,6 +857,18 @@
 "d": "2026-12-29",
 "n": "Alfa Romeo 166 saloon, not a Brera"
 },
+"https://www.classicdriver.com/en/car/alfa-romeo/alfetta/1978/1142788": {
+"a": true,
+"c": "model",
+"d": "2026-12-31",
+"n": "Alfetta saloon, not the GTV coupé"
+},
+"https://www.classicdriver.com/en/car/alfa-romeo/gt/1976/1142780": {
+"a": true,
+"c": "model",
+"d": "2026-12-31",
+"n": "Alfa Romeo 105 GT Bertone coupé, not an Alfetta GT"
+},
 "https://www.classicdriver.com/en/car/alfa-romeo/spider/1991/1105552": {
 "a": false,
 "c": "model",
@@ -869,6 +893,12 @@
 "d": "2026-12-27",
 "n": "Alpine V6 Turbo"
 },
+"https://www.classicdriver.com/en/car/bentley/turbo/1992/1142791": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Bentley Turbo R"
+},
 "https://www.classicdriver.com/en/car/bmw/3-series/1989/1139068": {
 "a": true,
 "c": "ok",
@@ -880,6 +910,18 @@
 "c": "ok",
 "d": "2026-12-29",
 "n": "BMW E23 7 Series"
+},
+"https://www.classicdriver.com/en/car/bmw/m3/1996/1140117": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "E36 M3 saloon, black"
+},
+"https://www.classicdriver.com/en/car/bmw/z1/1989/1142777": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "BMW Z1"
 },
 "https://www.classicdriver.com/en/car/bmw/z3/1997/1132467": {
 "a": false,
@@ -899,6 +941,18 @@
 "d": "2026-12-27",
 "n": "C3 coupé with T-top (1980), not a 1973 convertible"
 },
+"https://www.classicdriver.com/en/car/chevrolet/corvette/2005/1141732": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Corvette C6 coupé"
+},
+"https://www.classicdriver.com/en/car/citroen/hy/1978/1142758": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Citroën HY van, camper/food-truck body"
+},
 "https://www.classicdriver.com/en/car/dmc/dmc-12/1981/1142238": {
 "a": false,
 "c": "type",
@@ -911,11 +965,47 @@
 "d": "2026-12-29",
 "n": "Ferrari 208/308 GTB-style two-seat berlinetta, not the 208 GT4 2+2"
 },
+"https://www.classicdriver.com/en/car/ferrari/308/1980/1128954": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "308 GTS"
+},
+"https://www.classicdriver.com/en/car/ferrari/328/1986/1088291": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "328 GTS"
+},
+"https://www.classicdriver.com/en/car/ferrari/328/1986/1115446": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "328 GTS"
+},
 "https://www.classicdriver.com/en/car/ferrari/328/1989/1119157": {
 "a": false,
 "c": "ok",
 "d": "2026-12-27",
 "n": "328 GTB"
+},
+"https://www.classicdriver.com/en/car/ferrari/348/1992/1080998": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "348 ts"
+},
+"https://www.classicdriver.com/en/car/ferrari/456/2000/1103650": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "456 GT in courtyard, distant shot"
+},
+"https://www.classicdriver.com/en/car/ferrari/456/2000/1111351": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "456 M GT"
 },
 "https://www.classicdriver.com/en/car/ferrari/512/1983/1142498": {
 "a": false,
@@ -941,11 +1031,41 @@
 "d": "2026-12-30",
 "n": "Ferrari 550 Maranello"
 },
+"https://www.classicdriver.com/en/car/ferrari/f355/1995/1142722": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "F355 Berlinetta"
+},
 "https://www.classicdriver.com/en/car/ferrari/gts-turbo/1989/1140878": {
 "a": true,
 "c": "model",
 "d": "2026-12-27",
 "n": "Ferrari 208/328-shape targa (GTS Turbo), not a 348"
+},
+"https://www.classicdriver.com/en/car/ferrari/mondial/1992/1110379": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Mondial t cabriolet"
+},
+"https://www.classicdriver.com/en/car/ferrari/mondial/1993/1140281": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Mondial t cabriolet"
+},
+"https://www.classicdriver.com/en/car/ferrari/testarossa/1985/1126804": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Testarossa monospecchio"
+},
+"https://www.classicdriver.com/en/car/ferrari/testarossa/1987/1103673": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Testarossa, yellow, rear view"
 },
 "https://www.classicdriver.com/en/car/ferrari/testarossa/1988/1142109": {
 "a": false,
@@ -959,6 +1079,12 @@
 "d": "2026-12-28",
 "n": "Ferrari Testarossa"
 },
+"https://www.classicdriver.com/en/car/ford/escort/1984/1142786": {
+"a": true,
+"c": "model",
+"d": "2026-12-31",
+"n": "Escort Mk3 hatchback, not the cabriolet"
+},
 "https://www.classicdriver.com/en/car/jaguar/daimler/1991/1139264": {
 "a": false,
 "c": "ok",
@@ -970,6 +1096,12 @@
 "c": "ok",
 "d": "2026-12-27",
 "n": "photo shows an XJS Convertible, although the title says XJ X300"
+},
+"https://www.classicdriver.com/en/car/jaguar/xjr/2004/1142737": {
+"a": true,
+"c": "model",
+"d": "2026-12-31",
+"n": "X350 XJR (2003-2009), not the X300"
 },
 "https://www.classicdriver.com/en/car/jaguar/xjs/1990/1140074": {
 "a": true,
@@ -1001,11 +1133,29 @@
 "d": "2026-12-29",
 "n": "Lancia Delta Integrale Evo hatchback"
 },
+"https://www.classicdriver.com/en/car/land-rover/defender/1997/1142744": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Defender 90 station wagon"
+},
 "https://www.classicdriver.com/en/car/land-rover/range-rover/1995/1140865": {
 "a": true,
 "c": "ok",
 "d": "2026-12-27",
 "n": "classic Range Rover"
+},
+"https://www.classicdriver.com/en/car/maserati/biturbo/1989/1121981": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Biturbo Spyder Zagato convertible, red"
+},
+"https://www.classicdriver.com/en/car/maserati/quattroporte/2004/1142729": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Quattroporte V"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
 "a": false,
@@ -1031,6 +1181,18 @@
 "d": "2026-12-27",
 "n": "W124 estate (230 TE), not a G-Class"
 },
+"https://www.classicdriver.com/en/car/mercedes-benz/e-class/1994/1142682": {
+"a": false,
+"c": "model",
+"d": "2026-12-31",
+"n": "W124 E500 saloon, not a 190 E 2.6"
+},
+"https://www.classicdriver.com/en/car/mercedes-benz/g-class/1996/1142765": {
+"a": true,
+"c": "type",
+"d": "2026-12-31",
+"n": "Mercedes-Benz G-Class (W461) pick-up"
+},
 "https://www.classicdriver.com/en/car/mercedes-benz/s-class/1980/1142309": {
 "a": false,
 "c": "ok",
@@ -1055,6 +1217,12 @@
 "d": "2026-12-27",
 "n": "C126 500 SEC coupé (S-Class), not an R107 500 SL"
 },
+"https://www.classicdriver.com/en/car/mercedes-benz/sl/1987/1142683": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "R107 300 SL roadster"
+},
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1997/1138843": {
 "a": false,
 "c": "ok",
@@ -1066,6 +1234,18 @@
 "c": "ok",
 "d": "2026-12-29",
 "n": "Mercedes C107 SLC coupe"
+},
+"https://www.classicdriver.com/en/car/mg/b/1977/1142789": {
+"a": true,
+"c": "type",
+"d": "2026-12-31",
+"n": "MG B roadster, chrome-bumper conversion look"
+},
+"https://www.classicdriver.com/en/car/nissan/240-sx/1994/1142790": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Nissan 240SX S13 convertible"
 },
 "https://www.classicdriver.com/en/car/nissan/sunny/1992/1133319": {
 "a": false,
@@ -1079,6 +1259,12 @@
 "d": "2026-12-28",
 "n": "Peugeot 405 Mi16 saloon"
 },
+"https://www.classicdriver.com/en/car/porsche/911-964-carrera-rs/1992/1137222": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "964 Carrera RS"
+},
 "https://www.classicdriver.com/en/car/porsche/911-964-carrera/1990/1142557": {
 "a": false,
 "c": "ok",
@@ -1091,11 +1277,29 @@
 "d": "2026-12-27",
 "n": "964 coupé on non-standard wheels"
 },
+"https://www.classicdriver.com/en/car/porsche/911-993-carrera-rs/1995/1112185": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "993 Carrera RS"
+},
+"https://www.classicdriver.com/en/car/porsche/911-993-carrera/1994/1106881": {
+"a": false,
+"c": "ok",
+"d": "2026-12-31",
+"n": "993 Carrera cabriolet"
+},
 "https://www.classicdriver.com/en/car/porsche/911-993-carrera/1995/1109801": {
 "a": false,
 "c": "ok",
 "d": "2026-12-27",
 "n": "993 Cabriolet"
+},
+"https://www.classicdriver.com/en/car/porsche/911-993-carrera/1996/1116638": {
+"a": false,
+"c": "special",
+"d": "2026-12-31",
+"n": "993 Turbo with factory WLS/X50 power kit"
 },
 "https://www.classicdriver.com/en/car/porsche/911-993-turbo/1996/1142226": {
 "a": false,
@@ -1115,6 +1319,12 @@
 "d": "2026-12-30",
 "n": "996 GT3 R race car in racing livery"
 },
+"https://www.classicdriver.com/en/car/porsche/911-g/1987/1069168": {
+"a": false,
+"c": "special",
+"d": "2026-12-31",
+"n": "911 Carrera 3.2 Jubilee special edition"
+},
 "https://www.classicdriver.com/en/car/porsche/911-sc/1983/1138082": {
 "a": false,
 "c": "ok",
@@ -1127,17 +1337,47 @@
 "d": "2026-12-29",
 "n": "Porsche 935 race car (hillclimb), not a 964"
 },
+"https://www.classicdriver.com/en/car/porsche/944/1985/1142783": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "944 coupé"
+},
 "https://www.classicdriver.com/en/car/porsche/944/1988/1140870": {
 "a": true,
 "c": "ok",
 "d": "2026-12-27",
 "n": "944"
 },
+"https://www.classicdriver.com/en/car/rolls-royce/phantom-vii/2004/1142728": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Phantom VII"
+},
 "https://www.classicdriver.com/en/car/subaru/impreza/1999/1140897": {
 "a": true,
 "c": "ok",
 "d": "2026-12-27",
 "n": "first-generation Impreza (GC8) with gold wheels"
+},
+"https://www.classicdriver.com/en/car/toyota/supra/1989/1142776": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "Toyota Supra Mk3 (A70)"
+},
+"https://www.classicdriver.com/en/car/volvo/c303/1979/1142757": {
+"a": true,
+"c": "type",
+"d": "2026-12-31",
+"n": "Volvo C303 (Tgb 11) military 4x4"
+},
+"https://www.classicdriver.com/en/car/vw/beetle/1978/1142787": {
+"a": true,
+"c": "ok",
+"d": "2026-12-31",
+"n": "VW 1303 cabriolet"
 },
 "https://www.classicdriver.com/en/car/vw/t1/1975/1140863": {
 "a": true,

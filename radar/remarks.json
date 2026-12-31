@@ -1,4 +1,10 @@
 {
+"cand:AC|COBRA SHELBY": {
+"d": "2026-12-30",
+"m": "1a2c8b5488d1d315",
+"r": "",
+"t": "This is a restomod. Please remove"
+},
 "cand:Alfa Romeo|ALFA ROMEO": {
 "d": "2026-12-27",
 "m": "1a2bc5c7f072fd4a",
@@ -28,6 +34,36 @@
 "r": "add",
 "resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "BMW 523i"
+},
+"cand:Bentley|ARNAGE T": {
+"d": "2026-12-30",
+"m": "1a2c8b61e0dbf0d7",
+"r": "",
+"t": "Add to Carnomics database. Check if available in CA database"
+},
+"cand:Bugatti|TYPE 35": {
+"d": "2026-12-30",
+"m": "1a2c8b6c3b8d253a",
+"r": "",
+"t": "This a restomod. Please remove."
+},
+"cand:Buick|COUPE LESABRE": {
+"d": "2026-12-30",
+"m": "1a2c8b73c1f0a7ce",
+"r": "",
+"t": "US car. Please remove"
+},
+"cand:Chevrolet|LANDAU MONTE": {
+"d": "2026-12-30",
+"m": "1a2c8b7ba911490b",
+"r": "",
+"t": "US car. Please remove"
+},
+"cand:Citroën|2CV BURTON": {
+"d": "2026-12-30",
+"m": "1a2c8b85587fa77d",
+"r": "",
+"t": "Restomod. Please remove"
 },
 "cand:Citroën|C15 60": {
 "d": "2026-12-28",
@@ -100,6 +136,12 @@
 "resolved": "the 818 is the export name of the RX-3; advert linked to the existing model Mazda RX-3 (1971-1978) (29 Dec 2026)",
 "t": "Mazda 818 rotary version"
 },
+"cand:Mercedes-Benz|C240 V6": {
+"d": "2026-12-30",
+"m": "1a2c8b9aaee7cdbc",
+"r": "",
+"t": "Mercedes C-class 2.6"
+},
 "cand:Mini|CLASSIC": {
 "d": "2026-12-27",
 "m": "1a2bc5e48858d9c9",
@@ -114,6 +156,30 @@
 "resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Restomod. Please ignore"
 },
+"cand:Pontiac|FIREBIRD TRANS": {
+"d": "2026-12-30",
+"m": "1a2c8ba3be32fd25",
+"r": "",
+"t": "US car. Please remove"
+},
+"cand:Pontiac|FORMULA FIREBIRD": {
+"d": "2026-12-30",
+"m": "1a2c8ba9c045c861",
+"r": "",
+"t": "US car. Please remove"
+},
+"cand:Pontiac|TRANS AM": {
+"d": "2026-12-30",
+"m": "1a2c8ba6ac40b36a",
+"r": "",
+"t": "US car. Please remove"
+},
+"cand:Puch|PINZGAUER 710K": {
+"d": "2026-12-30",
+"m": "1a2c8bb2512dd015",
+"r": "",
+"t": "Military vehicle. Please remove"
+},
 "cand:Puma|VW GTE": {
 "d": "2026-12-27",
 "fixed": "added to the Carnomics database 28 Dec 2026",
@@ -121,6 +187,12 @@
 "r": "add",
 "resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "The 1976 Puma GTE Tubarão is one of the most distinctive and collectible Brazilian sports cars ever made—a lightweight, fiberglass-bodied coupe heavily inspired by 1960s Italian GT designs (especially the Lamborghini Miura and Ferrari 275 GTB), built on simple, bulletproof air-cooled Volkswagen mechanicals. Typical EU value (late 2026): driver €15,000–20,000; good EU-registered €21,000–29,000; con"
+},
+"cand:Smart|CROSSBLADE NR": {
+"d": "2026-12-30",
+"m": "1a2c8bd241c0e355",
+"r": "",
+"t": "Special and limited version (2000x). Please check the value and add to Carnomics database if a reliable value is available."
 },
 "cand:Talbot|1100 VF": {
 "d": "2026-12-27",
@@ -142,6 +214,12 @@
 "r": "irrelevant",
 "resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please ignore"
+},
+"cand:Volkswagen|GOLF WOLFSBURG": {
+"d": "2026-12-30",
+"m": "1a2c8bebbcb0c3f3",
+"r": "",
+"t": "Special version of the VW 1.8 GTI. However no real added value for this version."
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": {
 "d": "2026-12-27",
@@ -172,6 +250,12 @@
 "resolved": "match checked: it is the X300 XJR 4.0 Supercharged, as matched. The asking price is a dealer car with a 3-year warranty, so not a market price; left out of the price gaps and the market analysis (29 Dec 2026)",
 "t": "Jaguar XJR6 Supercharged"
 },
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYTbFmHmGrFQEYHMfuDnjyF75ox_3AOwXPyFaCvqfHMouIwSbecH-XjFM8Spq-WKx8O840ZJmh3Qx4LOhB0WRjfii3pVjgGcxTpjtDt7wzPt62UA": {
+"d": "2026-12-30",
+"m": "1a2c8a8a923884ca",
+"r": "",
+"t": "This a 325i cabriolet with M-package"
+},
 "https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/04f7604ec7f5442d89684ce045bf57ed": {
 "d": "2026-12-29",
 "m": "1a2c1fd780e9bab4",
@@ -194,6 +278,18 @@
 "t": "Please ignore. RHD",
 "x": true
 },
+"https://links.autoscout24.com/a/zc/333/6de214e0768e41ae80d4dd7e1905e4f8/4ae8db51a05a41ba8fd54615a6bf5438": {
+"d": "2026-12-30",
+"m": "1a2c8a3eabfa6bb2",
+"r": "",
+"t": "This is the rare 4x4 version"
+},
+"https://links.autoscout24.com/a/zc/333/7af83e2299be4bd1be7f7f07a015dc6d/8ed9a3bfd7a94ce7add971339b266014": {
+"d": "2026-12-30",
+"m": "1a2c88b7ecd9069c",
+"r": "",
+"t": "Location: Loosdorf, Germany"
+},
 "https://links.autoscout24.com/a/zc/333/b6934431e91a491b8c46ac4fbe66b6ea/05ef20736475488d9db12e4250dc31d7": {
 "d": "2026-12-29",
 "m": "1a2c1fd4f5d0d597",
@@ -205,6 +301,12 @@
 "m": "1a2c1fd1f149b069",
 "r": "",
 "t": "Seems to be correct but condition is rather poor >3."
+},
+"https://www.2dehands.be/v/auto-s/alfa-romeo/m2482429488-alfa-romeo-sz-3-0-v6-zagato-bj-1990": {
+"d": "2026-12-30",
+"m": "1a2c89d552563610",
+"r": "",
+"t": "Why is the Classic-Analytics value so low. In the CA database the value is about 70k€"
 },
 "https://www.carandclassic.com/l/C1785714": {
 "d": "2026-12-29",
@@ -294,6 +396,12 @@
 "resolved": "300 km Charleston, top condition: explains the gap; left out of the price gaps and the market analysis (29 Dec 2026)",
 "t": "Only 300 km. Charleston version"
 },
+"https://www.classicdriver.com/en/car/alfa-romeo/sz-coupe/1992/1142568": {
+"d": "2026-12-30",
+"m": "1a2c8a0b004de95e",
+"r": "",
+"t": "There is also a Classic Analytics valuation for the Alfa Romeo SZ"
+},
 "https://www.classicdriver.com/en/car/bmw/z3/1998/1142253": {
 "d": "2026-12-27",
 "m": "1a2bc57b12f2ea00",
@@ -337,5 +445,53 @@
 "m": "1a2c1fce473c1468",
 "r": "",
 "t": "Is an estimate for an auction so please remove."
+},
+"https://www.classicdriver.com/en/car/porsche/911-996-rsr/2000/955986": {
+"d": "2026-12-30",
+"m": "1a2c8a76c9d3e795",
+"r": "",
+"t": "This is one-off racing version. Please remove"
+},
+"var:Alfa Romeo|SZ|75 2.5 V6 (1986-1989)": {
+"d": "2026-12-30",
+"m": "1a2c8aa3e170d5de",
+"r": "",
+"t": "In CA is should be match with the Alfa Romeo SZ"
+},
+"var:Fiat|124 Spider|124 US-Spider Injection (1976-1981)": {
+"d": "2026-12-30",
+"m": "1a2c8b45944d11c4",
+"r": "",
+"t": "The CA and Carnomics models are from a different time period. This is a US model with injection. Time period is aligned with CA"
+},
+"var:Maserati|Biturbo Si|Biturbo Spider (1985-1987)": {
+"d": "2026-12-30",
+"m": "1a2c8b1bd80cff17",
+"r": "same",
+"t": ""
+},
+"var:Maserati|Quattroporte V|Quattroporte 4.2 (2003-2013)": {
+"d": "2026-12-30",
+"m": "1a2c8aff00c9d7e9",
+"r": "same",
+"t": ""
+},
+"var:Porsche|911 996|911 GT3 (996) (1999-2002)": {
+"d": "2026-12-30",
+"m": "1a2c8af44b1c80a0",
+"r": "special",
+"t": "Special racing variant. Please remove"
+},
+"var:Porsche|911 Carrera 3.0|911 Carrera 3.0 Coupé (1975-1977)": {
+"d": "2026-12-30",
+"m": "1a2c8b0f45c06c3e",
+"r": "same",
+"t": ""
+},
+"var:Porsche|911 Carrera 3.2|911 Carrera Speedster (1989)": {
+"d": "2026-12-30",
+"m": "1a2c8ad26deb9cca",
+"r": "",
+"t": "The CA comparison is not correct. It should be a regular Porsche 911 Carrera 3.2 cabrio. If not present in CA, please discard the CA value"
 }
 }
