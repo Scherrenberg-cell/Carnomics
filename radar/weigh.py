@@ -13,7 +13,11 @@ import samecar, tracked
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAL = 1.10            # asking price / value, median of 102 models with 8+ adverts on which both databases agree (quartiles 0.99-1.26)
 W = {'high': 2 / 3, 'medium': 0.6, 'low': 0.4}; CLIP = 0.30; SPREAD = {'high': .08, 'medium': .12, 'low': .18}
-DOUBT = {'Mazda|RX-7 FD|1992-2002': 'US sales are lower than the asking prices here'}
+DOUBT = {'Mazda|RX-7 FD|1992-2002': 'US sales are lower than the asking prices here',
+         'Porsche|928 GTS|1991-1995': 'the two EU sales found are far below the asking prices',
+         'Audi|Coupe Quattro|1984-1991': 'the earlier check leaned on UK sales'}
+# EU market only (user's rule, 31 Dec 2026): UK prices differ (right-hand drive, import duty and VAT). Asking prices come from D A B E F I L NL;
+# sales in pounds stay out of the calculation (kept under 'uk' in sales.json for reference). At least 3 EU sales are needed to count.
 
 def load(f): return json.load(open(os.path.join(HERE, f)))
 def main():
@@ -25,7 +29,7 @@ def main():
         if not a: continue
         k = '|'.join([c['mk'], c['md'], c['y']]); cn, ca = c['b'] * c['cf']['2'], a['b'] * a['cf']['2']; r, s = RAW.get(k), SALES.get(k) or {}
         first = (OLD.get(k) or {}).get('cn0') or cn              # Carnomics value before this rule changed it
-        ask = r['med'] / CAL if r else None; e = {'cn0': round(first), 'na': r['n'] if r else 0, 'ns': len(s.get('s', []))}
+        ask = r['med'] / CAL if r else None; e = {'cn0': round(first), 'na': r['n'] if r else 0, 'ns': len(s.get('s', [])) if len(s.get('s', [])) >= 3 else 0}
         sold = st.median(p / tracked.mf(c['mf'], km, c.get('k')) for p, km in s['s']) if e['ns'] >= 3 else s.get('value')
         ok = bool(r) and r['q3'] <= 2 * r['q1'] and 0.6 <= ask / (sold or (first + ca) / 2) <= 1.6
         rel = 'medium' if ok and r['n'] >= 8 else 'low' if ok else 'none'; m = ask if ok else None

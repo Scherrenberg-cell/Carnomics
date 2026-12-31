@@ -84,3 +84,9 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 
 - 14 new rows with a value from AutoScout24 asking prices / 1.10; `ONLY` in `match.py` ties their adverts to them. `IGNORE` in `analysis.py` and `irrelevant` remarks keep the 11 rejected types out of the list.
 - Donkervoort S7: approved, but without independent prices, so not added; never base a value on the advert that has to be judged.
+
+## EU market only (user's rule, 31 Dec 2026, v349)
+
+- Market values use EU prices only. AutoScout24 is read with `cy=D,A,B,E,F,I,L,NL` (the .com site shows a UK layout, but no UK cars come through this filter). Never add `GB`.
+- UK sales (pounds) stay out of `weigh.py`; they are kept under `uk` in `sales.json` for reference. At least 3 EU sales are needed before sales count.
+- v349 also: Boxster 2.7 (986) added; SLK 230 facelift (2001-2004) linked to the SLK 230.

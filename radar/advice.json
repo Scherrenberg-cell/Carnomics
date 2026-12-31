@@ -73,7 +73,7 @@
  },
  "cand:Mercedes-Benz|MERCEDES BENZ": {
   "a": "extend",
-  "w": "SLK 230 Kompressor facelift: same model, the Classic-Analytics row stops at 2000"
+  "w": "SLK 230 Kompressor facelift: same model, the Classic-Analytics row stops at 2000 (done, v349)"
  },
  "cand:Mercedes-Benz|MERCEDES S320": {
   "a": "ignore",
@@ -89,7 +89,7 @@
  },
  "cand:Porsche|BOXSTER TIPTRONIC": {
   "a": "extend",
-  "w": "Boxster 2.7 (986, 1999-2004); the database has the 2.5 and the S 3.2"
+  "w": "Boxster 2.7 (986, 1999-2004); the database has the 2.5 and the S 3.2 (done, v349)"
  },
  "cand:Rover|MINI BRITISH": {
   "a": "add",

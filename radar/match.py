@@ -73,6 +73,8 @@ ONLY=[('bmw',re.compile(r'318 ?i ?s\b'),1992,1999,'318is Coupé (E36)'),
       ('nissan',re.compile(r'\b300 ?-?zx\b.*turbo'),1984,1989,'300ZX Turbo Z31'),
       ('toyota',re.compile(r'\b[bfh]j ?-?45\b'),1960,1986,'Land Cruiser 45 Pick-up'),
       ('toyota',re.compile(r'\b[bf]j ?-?4[0236]\b|\b40 ?-?series\b'),1960,1986,'Land Cruiser 40 Series'),
+      ('porsche',re.compile(r'\bboxster\b.*\b2[.,]7'),1999,2004,'Boxster 2.7 (986)'),
+      ('mercedes-benz',re.compile(r'\bslk ?-?230\b'),2001,2004,('SLK 230',)),      # facelift: same car
       ('volkswagen',re.compile(r'golf.*\b25 ?-?(jahre|jaar|years|ans|anni|th)|golf.*jubi'),2001,2003,'Golf GTI 25 Jahre (Mk4)')]
 # Of these the title and the year alone settle the model: the match counts as high.
 SURE={'Arnage T','S2000 AP1','S2000 AP2','Emira V6','Emira 2.0 Turbo SE','Emira 4-Cylinder'}
