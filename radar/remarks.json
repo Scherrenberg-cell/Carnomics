@@ -2,7 +2,8 @@
 "cand:AC|COBRA SHELBY": {
 "d": "2026-12-30",
 "m": "1a2c8b5488d1d315",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "This is a restomod. Please remove"
 },
 "cand:Alfa Romeo|ALFA ROMEO": {
@@ -39,30 +40,35 @@
 "d": "2026-12-30",
 "m": "1a2c8b61e0dbf0d7",
 "r": "",
+"resolved": "not in Classic-Analytics; added to Carnomics at EUR 31,000 in condition 3 (about EUR 48,000 in condition 2) and advert linked (31 Dec 2026)",
 "t": "Add to Carnomics database. Check if available in CA database"
 },
 "cand:Bugatti|TYPE 35": {
 "d": "2026-12-30",
 "m": "1a2c8b6c3b8d253a",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "This a restomod. Please remove."
 },
 "cand:Buick|COUPE LESABRE": {
 "d": "2026-12-30",
 "m": "1a2c8b73c1f0a7ce",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "US car. Please remove"
 },
 "cand:Chevrolet|LANDAU MONTE": {
 "d": "2026-12-30",
 "m": "1a2c8b7ba911490b",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "US car. Please remove"
 },
 "cand:Citroën|2CV BURTON": {
 "d": "2026-12-30",
 "m": "1a2c8b85587fa77d",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "Restomod. Please remove"
 },
 "cand:Citroën|C15 60": {
@@ -140,6 +146,7 @@
 "d": "2026-12-30",
 "m": "1a2c8b9aaee7cdbc",
 "r": "",
+"resolved": "identified as the W203 C 240 (2.6 V6); not added: worth well below the EUR 10,000 limit; no longer linked to another model (31 Dec 2026)",
 "t": "Mercedes C-class 2.6"
 },
 "cand:Mini|CLASSIC": {
@@ -159,25 +166,29 @@
 "cand:Pontiac|FIREBIRD TRANS": {
 "d": "2026-12-30",
 "m": "1a2c8ba3be32fd25",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "US car. Please remove"
 },
 "cand:Pontiac|FORMULA FIREBIRD": {
 "d": "2026-12-30",
 "m": "1a2c8ba9c045c861",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "US car. Please remove"
 },
 "cand:Pontiac|TRANS AM": {
 "d": "2026-12-30",
 "m": "1a2c8ba6ac40b36a",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "US car. Please remove"
 },
 "cand:Puch|PINZGAUER 710K": {
 "d": "2026-12-30",
 "m": "1a2c8bb2512dd015",
-"r": "",
+"r": "irrelevant",
+"resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "Military vehicle. Please remove"
 },
 "cand:Puma|VW GTE": {
@@ -192,6 +203,7 @@
 "d": "2026-12-30",
 "m": "1a2c8bd241c0e355",
 "r": "",
+"resolved": "added to Carnomics (2,000 built) at EUR 9,000 in condition 3, about EUR 19,000 for a low-mileage car in condition 2; advert linked (31 Dec 2026)",
 "t": "Special and limited version (2000x). Please check the value and add to Carnomics database if a reliable value is available."
 },
 "cand:Talbot|1100 VF": {
@@ -219,6 +231,7 @@
 "d": "2026-12-30",
 "m": "1a2c8bebbcb0c3f3",
 "r": "",
+"resolved": "no extra value for this version: advert valued as a Golf II GTI (Classic-Analytics Golf GTI Kat) (31 Dec 2026)",
 "t": "Special version of the VW 1.8 GTI. However no real added value for this version."
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": {
@@ -254,13 +267,16 @@
 "d": "2026-12-30",
 "m": "1a2c8a8a923884ca",
 "r": "",
+"resolved": "confirmed as 325Ci Cabrio (E46). Not in Classic-Analytics as a cabrio; about 30 German asking prices give the same level as the 325Ci coupe, so that value is kept (31 Dec 2026)",
 "t": "This a 325i cabriolet with M-package"
 },
 "https://links.autoscout24.com/a/click?_t=cfc70070b01d4e948b32018f9d164d7b&_m=c6188f7a12c946c78d4840352e004425&_e=LKYkf8X090YM4a_pgikZ_XmWuOel9vN9xjnfia1h032g31FUO7sxw6DUBZVwJe0f3fxToUVQ8vf9V_rLKD8jB6jcunx9tNHs7UsVSAuvaZFU6z1Yuauit19Ln4zH2cRiRo0O5nf4I4Jw3NlmdzQ9wPDpsqYRVDemp2gZzKdIZjt7yPF6b93wj1xdO_w1V3gnpsWpnky8UE-bk4Ozi1qXPE_PJ_KDnUAjb9i01OvkY9YpIHkujp3vopjkeT62V3cE9QBvLh34cc4sMF9DJ8mH6O3kSZYJMhI6KfEelb4dSPPBmFrQxTtt3Tn-Q8CUvIE55riTetuA6oha3DHIyeJPAuJvqdXS8buAJeGA0A_5I73deOkrdPQ7xLkDmivrTiXl0GlWRTbAG_rsCUzxHA5vE_q0niRCqE25mJIgx_rge4BJFnx9N209LaYVK0CaUGj0wwGZVXD8AmnwsBxPfroC-MvezuzZx1qCxbol4C7mlcSkHTQ2QTu5ElAL5crKkuZEDlK3t2n2DRKAZiwvTSEYPQ%3D%3D": {
 "d": "2026-12-30",
 "m": "1a2c8a0020242936",
-"r": "",
-"t": "The car is considerably modified with crash bars in the interior and not original wheels."
+"r": "modified",
+"resolved": "heavily modified (cage, other wheels), not comparable with a standard M5: removed from the Deal Radar (31 Dec 2026)",
+"t": "The car is considerably modified with crash bars in the interior and not original wheels.",
+"x": true
 },
 "https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/04f7604ec7f5442d89684ce045bf57ed": {
 "d": "2026-12-29",
@@ -284,42 +300,127 @@
 "t": "Please ignore. RHD",
 "x": true
 },
+"https://links.autoscout24.com/a/zc/333/5f9294eaff134c6fb54bf37a5cb8a4f9/c6b2239b0add4d2f8446cc3057380e64": {
+"d": "2026-12-30",
+"m": "1a2c8ba6ac40b36a",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "US car. Please remove",
+"x": true
+},
 "https://links.autoscout24.com/a/zc/333/6de214e0768e41ae80d4dd7e1905e4f8/4ae8db51a05a41ba8fd54615a6bf5438": {
 "d": "2026-12-30",
 "m": "1a2c8a3eabfa6bb2",
-"r": "",
+"r": "special",
+"resolved": "Voisin 4x4 conversion, not the factory 2 CV Sahara: no longer valued as a normal 2CV; no reliable value available (31 Dec 2026)",
 "t": "This is the rare 4x4 version"
 },
 "https://links.autoscout24.com/a/zc/333/7af83e2299be4bd1be7f7f07a015dc6d/8ed9a3bfd7a94ce7add971339b266014": {
 "d": "2026-12-30",
 "m": "1a2c88b7ecd9069c",
 "r": "",
+"resolved": "the advert page says 3382 Loosdorf, Austria, so the country stays Austria; the car is now valued as an R129 instead of the older R107 (31 Dec 2026)",
 "t": "Location: Loosdorf, Germany"
+},
+"https://links.autoscout24.com/a/zc/333/87cea591674945679c0f16267f9fac55/8f33fc677f3b4db88ec982cd7812f531": {
+"d": "2026-12-30",
+"m": "1a2c8bb2512dd015",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "Military vehicle. Please remove",
+"x": true
 },
 "https://links.autoscout24.com/a/zc/333/b6934431e91a491b8c46ac4fbe66b6ea/05ef20736475488d9db12e4250dc31d7": {
 "d": "2026-12-29",
 "m": "1a2c1fd4f5d0d597",
 "r": "",
+"resolved": "now valued as the 520i (E28) (31 Dec 2026)",
 "t": "It is a BMW 520i (e28)"
 },
 "https://links.autoscout24.com/a/zc/333/c11043b1482e4198b5ed80c3f488b324/4c9d3c58d11d49e8809f47f1a6d82c06": {
 "d": "2026-12-29",
 "m": "1a2c1fd1f149b069",
-"r": "",
+"r": "condition_poor",
+"resolved": "condition set to 3.5 (31 Dec 2026)",
 "t": "Seems to be correct but condition is rather poor >3."
 },
 "https://www.2dehands.be/v/auto-s/alfa-romeo/m2482429488-alfa-romeo-sz-3-0-v6-zagato-bj-1990": {
 "d": "2026-12-30",
 "m": "1a2c89d552563610",
 "r": "",
-"t": "Why is the Classic-Analytics value so low. In the CA database the value is about 70k€",
-"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before"
+"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before",
+"t": "Why is the Classic-Analytics value so low. In the CA database the value is about 70k€"
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482264181-citroen-2cv-burton-cabriolet-bj-1990": {
+"d": "2026-12-30",
+"m": "1a2c8b85587fa77d",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "Restomod. Please remove",
+"x": true
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482313848-pontiac-formula-firebird-bj-1978-automaat": {
+"d": "2026-12-30",
+"m": "1a2c8ba9c045c861",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "US car. Please remove",
+"x": true
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482314140-buick-coupe-lesabre-bj-1976-automaat": {
+"d": "2026-12-30",
+"m": "1a2c8b73c1f0a7ce",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "US car. Please remove",
+"x": true
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482314146-pontiac-trans-am-firebird-bj-1992-automaat": {
+"d": "2026-12-30",
+"m": "1a2c8ba6ac40b36a",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "US car. Please remove",
+"x": true
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482314148-chevrolet-landau-monte-carlo-bj-1976-automaat": {
+"d": "2026-12-30",
+"m": "1a2c8b7ba911490b",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "US car. Please remove",
+"x": true
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482625446-bugatti-type-35-ruska-kit-car-bj-1976": {
+"d": "2026-12-30",
+"m": "1a2c8b6c3b8d253a",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "This a restomod. Please remove.",
+"x": true
+},
+"https://www.2dehands.be/v/auto-s/overige-auto-s/m2482592456-ac-cobra-shelby-427-ford-cosworth-look-2-9-12v": {
+"d": "2026-12-30",
+"m": "1a2c8b5488d1d315",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "This is a restomod. Please remove",
+"x": true
 },
 "https://www.carandclassic.com/l/C1785714": {
 "d": "2026-12-29",
 "m": "1a2c205e2f55dd4e",
-"r": "",
+"r": "condition_poor",
+"resolved": "condition set to 3.5 (the worse end of 3-3.5) (31 Dec 2026)",
 "t": "This the comment in the add \"Ex Scandinavian Norwegian Military Landrover. Series 3 Long wheel base. Military chassis, 2. 3 petrol, Military Diffs. Very low KM will be coming to the UK unless it sells in Germany or on the continent.\" Project will need some work but not very extensive (condition 3-3.5)"
+},
+"https://www.carandclassic.com/l/C2050859": {
+"d": "2026-12-30",
+"m": "1a2c8ba3be32fd25",
+"r": "other",
+"resolved": "removed from the Deal Radar (31 Dec 2026)",
+"t": "US car. Please remove",
+"x": true
 },
 "https://www.carandclassic.com/l/C2177498": {
 "d": "2026-12-27",
@@ -356,6 +457,7 @@
 "d": "2026-12-29",
 "m": "1a2c2042278f02c7",
 "r": "",
+"resolved": "no longer valued as the rotary RX-3; Mazda 818 Coupé added to Carnomics at EUR 9,000 in condition 3 (about EUR 15,000 in condition 2, thin evidence) and linked (31 Dec 2026)",
 "t": "You are right. It is not a rotary version. It has been restored. If this model is not in the database we could consider to add providing that there are more references to determine a relatively reliable value estimate"
 },
 "https://www.carandclassic.com/l/C2207649": {
@@ -407,8 +509,8 @@
 "d": "2026-12-30",
 "m": "1a2c8a0b004de95e",
 "r": "",
-"t": "There is also a Classic Analytics valuation for the Alfa Romeo SZ",
-"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before"
+"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before",
+"t": "There is also a Classic Analytics valuation for the Alfa Romeo SZ"
 },
 "https://www.classicdriver.com/en/car/bmw/z3/1998/1142253": {
 "d": "2026-12-27",
@@ -430,6 +532,7 @@
 "d": "2026-12-29",
 "m": "1a2c339032a0f95c",
 "r": "",
+"resolved": "valued as the C 36 AMG of Classic-Analytics (EUR 28,000 in condition 2), not as a regular C-Class; the wrong Carnomics match (E60 AMG) is removed (31 Dec 2026)",
 "t": "I don't understand. This Mercedes is special version of AMG with a different value as compared to the regular C-class. Please explore the best resolution."
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1983/1139049": {
@@ -451,56 +554,66 @@
 "https://www.classicdriver.com/en/car/porsche/911-993-turbo/1996/1142226": {
 "d": "2026-12-29",
 "m": "1a2c1fce473c1468",
-"r": "",
-"t": "Is an estimate for an auction so please remove."
+"r": "auction",
+"resolved": "auction estimate: removed from the Deal Radar (31 Dec 2026)",
+"t": "Is an estimate for an auction so please remove.",
+"x": true
 },
 "https://www.classicdriver.com/en/car/porsche/911-996-rsr/2000/955986": {
 "d": "2026-12-30",
 "m": "1a2c8a76c9d3e795",
-"r": "",
-"t": "This is one-off racing version. Please remove"
+"r": "special",
+"resolved": "race car: removed from the Deal Radar (31 Dec 2026)",
+"t": "This is one-off racing version. Please remove",
+"x": true
 },
 "var:Alfa Romeo|SZ|75 2.5 V6 (1986-1989)": {
 "d": "2026-12-30",
 "m": "1a2c8aa3e170d5de",
 "r": "",
-"t": "In CA is should be match with the Alfa Romeo SZ",
-"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before"
+"resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before",
+"t": "In CA is should be match with the Alfa Romeo SZ"
 },
 "var:Fiat|124 Spider|124 US-Spider Injection (1976-1981)": {
 "d": "2026-12-30",
 "m": "1a2c8b45944d11c4",
 "r": "",
+"resolved": "1976-1982 US cars are now valued only with the Classic-Analytics US-Spider Injection (31 Dec 2026)",
 "t": "The CA and Carnomics models are from a different time period. This is a US model with injection. Time period is aligned with CA"
 },
 "var:Maserati|Biturbo Si|Biturbo Spider (1985-1987)": {
 "d": "2026-12-30",
 "m": "1a2c8b1bd80cff17",
 "r": "same",
+"resolved": "the adverts are Spiders: valued only with the Classic-Analytics Spider, no longer with the Biturbo Si coupe (31 Dec 2026)",
 "t": ""
 },
 "var:Maserati|Quattroporte V|Quattroporte 4.2 (2003-2013)": {
 "d": "2026-12-30",
 "m": "1a2c8aff00c9d7e9",
 "r": "same",
+"resolved": "same car: Carnomics value set equal to Classic-Analytics (31 Dec 2026)",
 "t": ""
 },
 "var:Porsche|911 996|911 GT3 (996) (1999-2002)": {
 "d": "2026-12-30",
 "m": "1a2c8af44b1c80a0",
 "r": "special",
+"resolved": "race car removed; a GT3 is no longer valued as a normal 996 (31 Dec 2026)",
 "t": "Special racing variant. Please remove"
 },
 "var:Porsche|911 Carrera 3.0|911 Carrera 3.0 Coupé (1975-1977)": {
 "d": "2026-12-30",
 "m": "1a2c8b0f45c06c3e",
 "r": "same",
+"resolved": "same car: Carnomics value set equal to Classic-Analytics (31 Dec 2026)",
 "t": ""
 },
 "var:Porsche|911 Carrera 3.2|911 Carrera Speedster (1989)": {
 "d": "2026-12-30",
 "m": "1a2c8ad26deb9cca",
 "r": "",
+"resolved": "no Carrera 3.2 Cabrio in Classic-Analytics: that value is removed; only a real Speedster matches the Speedster (31 Dec 2026)",
 "t": "The CA comparison is not correct. It should be a regular Porsche 911 Carrera 3.2 cabrio. If not present in CA, please discard the CA value"
 }
 }

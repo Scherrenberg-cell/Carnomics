@@ -10,8 +10,11 @@
  },
  "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDAsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGT5_9CtCaDUj8ABGxOiVLYEtwW1e6NqsN_9yYeevMUSjjifoj-DE3puyWBIWG9Dwq9ka5XPisvJkLjUjS2l0uswDbkOWbj91xIJ12nrjl00cRIzg": "Alfa Romeo|Spider Series 4|1990-1993",
  "https://www.carandclassic.com/l/C2230038": "Land Rover|Series III|1971-1985",
- "https://www.carandclassic.com/l/C1785714": "Land Rover|Series III|1971-1985",
- "https://www.carandclassic.com/l/C2203371": "Mazda|RX-3|1971-1978",
+ "https://www.carandclassic.com/l/C1785714": {
+  "main": "Land Rover|Series III|1971-1985",
+  "cond": 3.5
+ },
+ "https://www.carandclassic.com/l/C2203371": "Mazda|818 Coupé|1971-1978",
  "https://www.carandclassic.com/l/C2123715": "Mini|Final Edition|2000-2000",
  "https://www.carandclassic.com/l/C2044121": "Audi|Cabriolet B3|1991-2000",
  "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": "Fiat|Spider 2000 Turbo|1981-1982",
@@ -35,8 +38,27 @@
  "https://www.2dehands.be/v/auto-s/jaguar/m2482404538-jaguar-xk-coupe-4-0-benzine-full-option-121-dkm-1-ste-e": "Jaguar|XK8|1996-2002",
  "https://www.2dehands.be/v/auto-s/oldtimers/m2482302606-rolls-royce-silver-spirit-2-1990": "Rolls-Royce|Silver Spirit II|1989-1993",
  "https://www.2dehands.be/v/auto-s/pontiac/m2482570456-pontiac-firebird-1994": "none",
- "https://www.marktplaats.nl/v/auto-s/volkswagen/m2482539755-volkswagen-golf-1-8-wolfsburg-edition-nieuwstaat": "none",
+ "https://www.marktplaats.nl/v/auto-s/volkswagen/m2482539755-volkswagen-golf-1-8-wolfsburg-edition-nieuwstaat": {
+  "main": "Volkswagen|Golf GTI (Kat)|1985-1991",
+  "cn": "Volkswagen|Golf GTI Mk2|1984-1992"
+ },
  "https://www.2dehands.be/v/auto-s/oldtimers/m2482313848-pontiac-formula-firebird-bj-1978-automaat": "none",
  "https://www.2dehands.be/v/auto-s/oldtimers/m2482625446-bugatti-type-35-ruska-kit-car-bj-1976": "none",
- "https://www.2dehands.be/v/auto-s/overige-auto-s/m2482592456-ac-cobra-shelby-427-ford-cosworth-look-2-9-12v": "none"
+ "https://www.2dehands.be/v/auto-s/overige-auto-s/m2482592456-ac-cobra-shelby-427-ford-cosworth-look-2-9-12v": "none",
+ "https://links.autoscout24.com/a/zc/333/3d756a422481412fb79153d30486e39a/caabcc5d5d434af18b89e29268112708": {
+  "main": "Mercedes-Benz|300 SL|1988-1993",
+  "cn": "Mercedes-Benz|R129 300SL|1989-1993"
+ },
+ "https://links.autoscout24.com/a/zc/333/c11043b1482e4198b5ed80c3f488b324/4c9d3c58d11d49e8809f47f1a6d82c06": {
+  "main": "Citroën|Méhari|1968-1988",
+  "cond": 3.5
+ },
+ "https://www.classicdriver.com/en/car/mercedes-benz/c-class/1994/1139095": {
+  "main": "Mercedes-Benz|C 36 AMG|1993-1997",
+  "cn": null
+ },
+ "https://www.carandclassic.com/l/C2084690": {
+  "main": "Porsche|911 Carrera 3.2|1984-1989",
+  "ca": null
+ }
 }

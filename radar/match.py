@@ -42,11 +42,31 @@ ONLY=[('bmw',re.compile(r'318 ?i ?s\b'),1992,1999,'318is Coupé (E36)'),
       ('lotus',re.compile(r'\bemira\b.*\b420\b'),2021,2100,None),
       ('lotus',re.compile(r'\bemira\b.*(\bse\b|\b40[056] ?(cv|ps|hp|pk))'),2024,2100,'Emira 2.0 Turbo SE'),
       ('lotus',re.compile(r'\bemira\b.*(\b2[.,]0|\bi4\b|turbo|\bamg\b|\bdct\b|4[ -]?cyl|four[ -]?cyl)'),2021,2100,'Emira 4-Cylinder'),
+      # user remarks of 30 Dec 2026, handled 31 Dec 2026. A tuple names the models of both databases ('model' or 'model|years')
+      ('mercedes-benz',re.compile(r'\b(300[ -]?sl|sl[ -]?300)\b'),1990,2001,('300 SL|1988-1993','R129 300SL')),
+      ('mercedes-benz',re.compile(r'\b(300[ -]?sl|sl[ -]?300)\b.*(r129|24)'),1989,1989,('300 SL|1988-1993','R129 300SL')),
+      ('mercedes-benz',re.compile(r'\b(300[ -]?sl|sl[ -]?300)\b'),1985,1988,('300 SL|1985-1989',)),
+      ('mercedes-benz',re.compile(r'\bc ?-?240\b'),1993,2007,None),
+      ('bmw',re.compile(r'\b520 ?i\b'),1982,1987,('520i (E28)','E28 520i')),
+      ('fiat',re.compile(r'\b124\b.*(spider|spyder)'),1975,1982,('124 US-Spider Injection',)),
+      ('maserati',re.compile(r'biturbo.*(spider|spyder|zagato)|(spider|spyder|zagato).*biturbo'),1984,1993,('Biturbo Spider','Biturbo Spyder')),
+      ('citroen',re.compile(r'\b2 ?cv\b.*(4 ?x ?4|voisin)'),1972,1992,None),
+      ('bentley',re.compile(r'\barnage t\b'),2002,2010,'Arnage T'),
+      ('bentley',re.compile(r'\barnage\b'),1998,2010,None),
       ('honda',re.compile(r'\bs[ -]?2000\b'),1999,2003,'S2000 AP1'),
       ('honda',re.compile(r'\bs[ -]?2000\b'),2004,2010,'S2000 AP2'),
       ('ferrari',re.compile(r'mondial.*(quattrovalvole|\bqv\b)'),1982,1986,'Mondial QV')]
 # Of these the title and the year alone settle the model: the match counts as high.
-SURE={'S2000 AP1','S2000 AP2','Emira V6','Emira 2.0 Turbo SE','Emira 4-Cylinder'}
+SURE={'Arnage T','S2000 AP1','S2000 AP2','Emira V6','Emira 2.0 Turbo SE','Emira 4-Cylinder'}
+def is_only(r,only):
+    names=only if isinstance(only,tuple) else (only,)
+    return r['md'] in names or r['md']+'|'+r['y'] in names
+# A 911 GT3, GT2, RS or Speedster is another car than a plain 911, in both directions (user remarks, 30 Dec 2026)
+P911={'gt3','gt2','rs','speedster'}
+def fits_911(r,lt):
+    if norm(r['mk'])!='porsche' or not re.search(r'911|996|993|964|997|991',r['md']): return True
+    a=lt&P911; b=set(toks(r['md']))&P911
+    return bool(a)==bool(b) and b<=a if (a or b) else True
 def only_model(mk,title,year):
     """(True, model name or None) when the advert is one of these types, else (False, None)."""
     for m,p,y0,y1,md in ONLY:
@@ -59,7 +79,7 @@ def best(l):
     cands=bymake.get(mk,[])
     lim,only=only_model(mk,(l.get('listing_model') or '')+' '+(l.get('title') or ''),l.get('year'))
     if lim:
-        cands=[r for r in cands if r['md']==only]
+        cands=[r for r in cands if is_only(r,only)]
         if not cands: return None,0,'model not in Carnomics'
     if mk=='land rover': cands=cands+bymake.get('range rover',[])
     if not cands: return None,0,'make not in Carnomics'
@@ -71,6 +91,8 @@ def best(l):
         ti=norm((l.get('listing_model') or '')+' '+(l.get('title') or ''))
         if re.search(r'\bs\. ?z\b|\bes[ -]?30\b',ti): lt.add('sz')
         if re.search(r'\br\. ?z\b',ti): lt.add('rz')
+    if re.search(r'\bamg[ -]*(velgen|felgen|wheels|rims|jantes|cerchi|styling|pakket|paket|package|line|look|optik)',norm(l.get('title') or '')): lt.discard('amg')   # only AMG parts
+    if mk=='porsche': cands=[r for r in cands if fits_911(r,lt)]
     lnum={x for x in lt if re.fullmatch(r'\d{2,3}',x)}
     PERF={'amg','rs','m3','m5','turbo','gti','cosworth','integrale','evo','gtr'}
     y=l.get('year') or 0; out=[]
@@ -113,7 +135,7 @@ def best(l):
     if not out: return None,0,'model not matched'
     out.sort(key=lambda x:-x[0]); s,r,hit,yok=out[0]
     conf='high' if s>=1.4 and yok else 'medium' if s>=1.0 and yok else 'low'
-    if lim and only in SURE: conf='high'
+    if lim and not isinstance(only,tuple) and only in SURE: conf='high'
     return r,round(s,2),conf
 FX={'EUR':1,'GBP':1.17,'USD':0.86}
 res=[]

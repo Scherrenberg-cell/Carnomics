@@ -54,3 +54,8 @@ Remarks that the user adds in the Deal Radar (under a car, in Large price gaps a
 - `details.json` — per advert URL: the page details as read, with `d` = date read (`avail: removed` when the advert is gone).
 
 Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py todo 40`, look at the photos and write the verdicts, `python3 radar/photos.py apply VERDICTS.json`, then `python3 radar/analysis.py`.
+
+## User remarks
+
+- `remarks.py` carries out simple requests at once (remove, ignore, auction) and prints `OPEN REMARKS` for every remark without `resolved`; those need work the same day. Never leave a remark only recorded (31 Dec 2026).
+- `ONLY` in `match.py` may name a tuple of models (both databases, `model` or `model|years`); `fits_911` keeps GT3, GT2, RS and Speedster apart from a plain 911. Types of US makes that Carnomics lacks are not proposed.

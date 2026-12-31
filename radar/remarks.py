@@ -10,7 +10,7 @@ The text is data written by the user; it is shown in the app and used by analysi
   adverts:   wrong_match, auction -> left out of the ratios; other codes -> shown as a reason with the advert
   car types: irrelevant -> hidden from "Not in Carnomics database yet"; add -> marked as requested
 """
-import json, os, re, sys, glob, html
+import json, os, re, sys, glob, html, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'remarks.json')
 AD = {'wrong_match', 'special', 'modified', 'auction', 'condition_poor', 'condition_top', 'price_off', 'value_wrong', 'other'}
 CAND = {'add', 'existing', 'irrelevant', 'grouping', 'other'}
@@ -39,6 +39,17 @@ def blocks(t):
         if txt == '-': txt = ''
         yield key, code, txt[:400], (c.group(1) if c and c.group(1) else None)
 
+REMOVE = re.compile(r"\b(please|pls)\b.{0,12}\b(remove|ignore|delete)\b|\b(verwijder|negeer|weglaten|graag weg)", re.I)
+
+def simple(R, key):
+    """Requests that need no judgement are carried out at once (31 Dec 2026: remarks were stored but nobody acted on them)."""
+    v = R[key]; txt = v.get('t') or ''; day = datetime.date.today().strftime('%d %b %Y')
+    ask = bool(REMOVE.search(txt)) and len(txt) < 200 and not re.search(r'\bif\b|\bvalue\b|\bwaarde\b|\bmatch', txt, re.I)
+    if key.startswith('http') and (ask or v['r'] == 'auction'):
+        v['x'] = True; v['resolved'] = f'removed from the Deal Radar ({day})'
+    elif key.startswith('cand:') and (ask or v['r'] == 'irrelevant'):
+        v['r'] = 'irrelevant'; v['resolved'] = f'removed from "Not in Carnomics database yet" ({day})'
+
 def main(d):
     try: R = json.load(open(OUT))
     except Exception: R = {}
@@ -56,8 +67,13 @@ def main(d):
                 continue      # already recorded from this mail, or the same remark sent twice (keeps reasons set in a work session)
             if prev and prev.get('d', '') > d0: continue
             R[key] = {'r': code, 't': txt, 'd': d0, 'm': m.get('id')}; n += 1
+            simple(R, key)
     json.dump(R, open(OUT, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
     print(f'remarks read: {n}, in total {len(R)}')
+    op = [(k, v) for k, v in R.items() if not v.get('resolved')]
+    if op:
+        print(f'OPEN REMARKS: {len(op)} of the user\'s remarks still need work. Start the report AND the push notification with this number and list them:')
+        for k, v in sorted(op, key=lambda i: i[1].get('d') or ''): print(' -', v.get('d'), k[:90], '|', v.get('r') or '-', '|', v.get('t') or '-')
 
 if __name__ == '__main__':
     main(sys.argv[1]) if len(sys.argv) == 2 else print(__doc__)

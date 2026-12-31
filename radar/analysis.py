@@ -39,6 +39,7 @@ AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b
 PHOTOS = {}           # radar/photos.json: photo check per advert URL (see photos.py)
 NOT_MARKET = {'modified', 'special', 'condition_top', 'condition_poor', 'price_off', 'auction', 'wrong_match'}
 CHECKED = {}          # radar/checked.json: Carnomics models whose value was checked and deliberately differs from CA
+US_MAKES = {'Buick', 'Chevrolet', 'Pontiac', 'Cadillac', 'Chrysler', 'Dodge', 'Lincoln', 'Oldsmobile', 'Plymouth', 'Mercury', 'AMC'}
 REMARKS = {}          # radar/remarks.json: the user's remarks per advert URL or 'cand:make|type' (see remarks.py)
 REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stronger version', 'modified': 'modified, restomod or replica',
           'auction': 'auction, no real asking price', 'condition_poor': 'project car or poor condition',
@@ -226,6 +227,7 @@ def main():
     for g in cands.values():
         rm = REMARKS.get('cand:' + g['mk'] + '|' + g['md']) or {}
         if rm.get('r') == 'irrelevant' or rm.get('resolved'): continue   # marked not relevant, or the user's remark has been dealt with
+        if g['mk'] in US_MAKES: continue        # US cars are not added to Carnomics (user remarks, 30 Dec 2026)
         n = len(g['p']); med = st.median(g['p'])
         out_c.append({'mk': g['mk'], 'md': g['md'], 'n': n, 'med': round(med),
                       'p25': round(q(g['p'], .25)), 'p75': round(q(g['p'], .75)),

@@ -62,7 +62,10 @@ def match_per_db(x):
     # A type with a namesake must not keep a stored match with that other model (see only_model in match.py);
     # apply_overrides then takes the confident match with the right model.
     lim, only = only_model(mk, title, x.get('y'))
-    if lim and (KEYS.get(x.get('k')) or {}).get('md') != only: x['k'] = x['i'] = x['cf'] = None
+    kr = KEYS.get(x.get('k'))
+    if lim and not (kr and ns['is_only'](kr, only)): x['k'] = x['i'] = x['cf'] = None
+    elif kr and norm(kr['mk']) == 'porsche' and not ns['fits_911'](kr, set(ns['toks'](title))): x['k'] = x['i'] = x['cf'] = None
+    elif kr and 'AMG' in kr['md'] and re.search(r'\bamg[ -]*(velgen|felgen|wheels|rims|jantes|cerchi|styling|pakket|paket|package|line|look|optik)', norm(title)): x['k'] = x['i'] = x['cf'] = None
     # The listing's main match (k/cf, used everywhere else in the app) stays leading for its own database.
     p = KEYS.get(x.get('k'))
     if p is not None:
