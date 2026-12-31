@@ -33,7 +33,7 @@
  },
  "cand:Donkervoort|SUPER SEVEN": {
   "a": "add",
-  "w": "valuable and followed by collectors, but few prices: needs market research"
+  "w": "Donkervoort S7 (1978-1983): approved, but no value yet. The only other asking price found (EUR 94,900, AutoScout24) seems to be this same car, so there is no independent evidence"
  },
  "cand:Excalibur|PHAETON V": {
   "a": "ignore",
@@ -57,7 +57,7 @@
  },
  "cand:Lotus|ELAN S1": {
   "a": "add",
-  "w": "Elan M100 (1989-1995), regularly offered"
+  "w": "Elan M100 (1989-1995), regularly offered (done: Elan M100 SE Turbo)"
  },
  "cand:Mercedes|S 55": {
   "a": "add",

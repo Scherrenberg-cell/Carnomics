@@ -57,7 +57,23 @@ ONLY=[('bmw',re.compile(r'318 ?i ?s\b'),1992,1999,'318is Coupé (E36)'),
       ('bentley',re.compile(r'\barnage\b'),1998,2010,None),
       ('honda',re.compile(r'\bs[ -]?2000\b'),1999,2003,'S2000 AP1'),
       ('honda',re.compile(r'\bs[ -]?2000\b'),2004,2010,'S2000 AP2'),
-      ('ferrari',re.compile(r'mondial.*(quattrovalvole|\bqv\b)'),1982,1986,'Mondial QV')]
+      ('ferrari',re.compile(r'mondial.*(quattrovalvole|\bqv\b)'),1982,1986,'Mondial QV'),
+      # new rows from the list "No valuation yet", approved by the user on 31 Dec 2026
+      ('bmw',re.compile(r'\bz3\b.*\b2[.,]2'),2000,2003,'Z3 2.2i'),
+      ('ferrari',re.compile(r'^(?!.*(gt ?/?4|dino)).*\b208\b.*turbo'),1982,1990,'208 GTB/GTS Turbo'),
+      ('ferrari',re.compile(r'^(?!.*(gt ?/?4|dino|turbo)).*\b208\b'),1980,1982,'208 GTB/GTS'),
+      ('ferrari',re.compile(r'^(?!.*(gt ?/?4|dino)).*\b208\b'),1983,1990,'208 GTB/GTS Turbo'),
+      ('fiat',re.compile(r'\buno\b.*turbo'),1990,1995,('Uno Turbo i.e. 1.4',)),
+      ('jaguar',re.compile(r'double ?six.*\b6[.,]0'),1992,1994,'Daimler Double Six 6.0 (XJ81)'),
+      ('lotus',re.compile(r'\belan\b.*(turbo|\bse\b)'),1989,1993,'Elan M100 SE Turbo'),
+      ('mercedes-benz',re.compile(r'^(?!.*(kompressor|coupe)).*(?<![a-z])s ?-?55\b'),1999,2002,'S 55 AMG (W220)'),
+      ('mercedes-benz',re.compile(r'\b(380 ?-?sl|sl ?-?380)\b'),1980,1986,'R107 380SL'),
+      ('mercedes-benz',re.compile(r'\b(280 ?-?sl|sl ?-?280)\b'),1993,2002,'R129 280SL'),
+      ('mercedes-benz',re.compile(r'^(?!.*(cabrio|coupe|\be ?220 ?(c|t|d|te|ce)\b|\b220 ?(te|ce)\b|kombi|t-modell|diesel|cdi)).*\b(e ?-?220|220 ?e)\b'),1993,1996,'W124 E 220'),
+      ('nissan',re.compile(r'\b300 ?-?zx\b.*turbo'),1984,1989,'300ZX Turbo Z31'),
+      ('toyota',re.compile(r'\b[bfh]j ?-?45\b'),1960,1986,'Land Cruiser 45 Pick-up'),
+      ('toyota',re.compile(r'\b[bf]j ?-?4[0236]\b|\b40 ?-?series\b'),1960,1986,'Land Cruiser 40 Series'),
+      ('volkswagen',re.compile(r'golf.*\b25 ?-?(jahre|jaar|years|ans|anni|th)|golf.*jubi'),2001,2003,'Golf GTI 25 Jahre (Mk4)')]
 # Of these the title and the year alone settle the model: the match counts as high.
 SURE={'Arnage T','S2000 AP1','S2000 AP2','Emira V6','Emira 2.0 Turbo SE','Emira 4-Cylinder'}
 def is_only(r,only):

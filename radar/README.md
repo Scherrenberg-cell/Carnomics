@@ -77,5 +77,10 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 - `market_check.py` DUMP: assigns AutoScout24 asking prices (read in the browser; no seller data) to the models with `samecar.fits`, writes `market_raw.json`. `ca_check.py`: hand-made filters per model (`f: hand`),
   which go first; do not overwrite those rows. `sales.json`: real sales, or `value` + `note` for models checked against sales on 28-29 Dec.
 - `weigh.py` writes `verified.json`: `m` market value (condition 2, 70,000 km), `rel` reliability, `p` proposed Carnomics value, `cn0` value before, `use` = CN when both are shown.
-- Applied in the database (v347): the proposals of the models with `use` = CN. Other proposals wait for the user's OK. After applying: change `b`, `cf`, `mf` in `table.json` and the keys in `history.json`.
+- Applied in the database: the proposals of all models with a high or medium reliability (v347 and v348, user's OK). Proposals with a low reliability are not applied. After applying: change `b`, `cf`, `mf` in `table.json` and the keys in `history.json`.
 - `analysis.py` writes `checks` (per model, for the app) and `verify` (all models in both databases) to `market.json`.
+
+## Models added from "No valuation yet" (v348, user's OK of 31 Dec 2026)
+
+- 14 new rows with a value from AutoScout24 asking prices / 1.10; `ONLY` in `match.py` ties their adverts to them. `IGNORE` in `analysis.py` and `irrelevant` remarks keep the 11 rejected types out of the list.
+- Donkervoort S7: approved, but without independent prices, so not added; never base a value on the advert that has to be judged.

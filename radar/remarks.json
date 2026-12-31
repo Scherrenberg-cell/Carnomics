@@ -1,4 +1,10 @@
 {
+"cand:AC|COBRA 427": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: ERA replica, not an original Cobra",
+"t": ""
+},
 "cand:AC|COBRA SHELBY": {
 "d": "2026-12-30",
 "m": "1a2c8b5488d1d315",
@@ -6,12 +12,30 @@
 "resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "This is a restomod. Please remove"
 },
+"cand:Acura|LEGEND V6": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: US version of the Honda Legend",
+"t": ""
+},
+"cand:Alfa Romeo|166 V6": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: Classic-Analytics values the 166 3.0 at about EUR 10,000 in condition 2; the 3.2 will be close to the lower limit",
+"t": ""
+},
 "cand:Alfa Romeo|ALFA ROMEO": {
 "d": "2026-12-27",
 "m": "1a2bc5c7f072fd4a",
 "r": "existing",
 "resolved": "advert linked to the existing Carnomics model Alfa Romeo Spider Series 4 (1990-1993) (29 Dec 2026)",
 "t": "Alfa Romeo Spider 1.6"
+},
+"cand:Alfa Romeo|ALFETTA ALFETTA": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: Alfetta saloon: probably worth less than EUR 10,000, the lower limit of the radar",
+"t": ""
 },
 "cand:Audi|CABRIOLET 5V": {
 "d": "2026-12-27",
@@ -27,6 +51,12 @@
 "r": "add",
 "resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "Audi S3 1.8 Turbo (8L)"
+},
+"cand:Austin-Healey|HMC MK4": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: modern recreation of the Healey 3000",
+"t": ""
 },
 "cand:BMW|523I EDITION": {
 "d": "2026-12-27",
@@ -93,12 +123,24 @@
 "resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "De Lorean DMC-12"
 },
+"cand:Excalibur|PHAETON V": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: US neo-classic",
+"t": ""
+},
 "cand:Excalibur|SERIE IV": {
 "d": "2026-12-28",
 "m": "1a2bcdab70b9affe",
 "r": "irrelevant",
 "resolved": "removed from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please remove"
+},
+"cand:Honda|CITY TURBO": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: Japanese-market car, not sold in the EU",
+"t": ""
 },
 "cand:Jaguar|SS100 REPLICA": {
 "d": "2026-12-27",
@@ -149,6 +191,12 @@
 "resolved": "identified as the W203 C 240 (2.6 V6); not added: worth well below the EUR 10,000 limit; no longer linked to another model (31 Dec 2026)",
 "t": "Mercedes C-class 2.6"
 },
+"cand:Mercedes-Benz|MERCEDES S320": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: Classic-Analytics values the S 320 (W220) well below EUR 10,000",
+"t": ""
+},
 "cand:Mini|CLASSIC": {
 "d": "2026-12-27",
 "m": "1a2bc5e48858d9c9",
@@ -183,6 +231,12 @@
 "r": "irrelevant",
 "resolved": "removed from the Deal Radar and from \"Not in Carnomics database yet\" (31 Dec 2026)",
 "t": "US car. Please remove"
+},
+"cand:Porsche|935 935": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: race car",
+"t": ""
 },
 "cand:Puch|PINZGAUER 710K": {
 "d": "2026-12-30",
@@ -227,12 +281,24 @@
 "resolved": "hidden from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please ignore"
 },
+"cand:Trabant|601 LX": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: one-off price for an unused jubilee car; normal 601s are far below EUR 10,000",
+"t": ""
+},
 "cand:Volkswagen|GOLF WOLFSBURG": {
 "d": "2026-12-30",
 "m": "1a2c8bebbcb0c3f3",
 "r": "",
 "resolved": "no extra value for this version: advert valued as a Golf II GTI (Classic-Analytics Golf GTI Kat) (31 Dec 2026)",
 "t": "Special version of the VW 1.8 GTI. However no real added value for this version."
+},
+"cand:Volkswagen|VW UP": {
+"d": "2026-12-31",
+"r": "irrelevant",
+"resolved": "ignored, approved by the user in the work session of 31 Dec 2026: modern car, build year in the advert is wrong",
+"t": ""
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFPbKA4JlrFw2hPJCz--mNHTXS5jbeTXNiYOazpG_QnsNwxTi4voo2JFi-rjrcOGLzoYMnpu3Pdbj0Y0laDV93lZtcTklcGp5gRqyjbviC-w": {
 "d": "2026-12-27",

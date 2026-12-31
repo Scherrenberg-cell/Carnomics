@@ -39,6 +39,7 @@ NOT_MARKET = {'modified', 'special', 'condition_top', 'condition_poor', 'price_o
 ADVICE = {}           # radar/advice.json: proposal per car type without a valuation (add / extend / ignore, with the reason)
 VERIFIED = {}         # radar/verified.json: market value and proposed Carnomics value per model in both databases (weigh.py)
 US_MAKES = {'Buick', 'Chevrolet', 'Pontiac', 'Cadillac', 'Chrysler', 'Dodge', 'Lincoln', 'Oldsmobile', 'Plymouth', 'Mercury', 'AMC'}
+IGNORE = re.compile(r'\bhmc\b|\bexcalibur\b|\bacura\b|\btrabant\b.*601|\bvw up\b|\bup!? gti\b|\b935\b.*(dp3|motorsport)|\bcity turbo\b|\bcobra\b.*\bera\b', re.I)   # ignored for good, approved by the user (31 Dec 2026)
 REMARKS = {}          # radar/remarks.json: the user's remarks per advert URL or 'cand:make|type' (see remarks.py)
 REASON = {'wrong_match': 'wrong model match', 'special': 'special, rarer or stronger version', 'modified': 'modified, restomod or replica',
           'auction': 'auction, no real asking price', 'condition_poor': 'project car or poor condition',
@@ -227,6 +228,7 @@ def main():
     cands = {}
     for x, m, f3 in rows:
         if m or x.get('k') or x.get('gone') or x.get('v'): continue     # only adverts still online without a valuation
+        if IGNORE.search(x.get('t') or ''): continue
         mk, md = cand_key(x, makes)
         g = cands.setdefault((mk, md), {'mk': mk, 'md': md, 'p': [], 'yrs': [], 'km': [], 'ex': []})
         g['p'].append(x['p']); g['yrs'].append(x.get('y'))
