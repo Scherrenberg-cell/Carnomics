@@ -1,0 +1,9101 @@
+{
+"Alfa Romeo|Stelvio Quadrifoglio|2017-2020": {
+"i": 1977,
+"cn": 41040,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alpine|A110 (2017)|2017-2020": {
+"i": 1978,
+"cn": 49248,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|One-77|2009-2012": {
+"i": 1979,
+"cn": 1636860,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|Rapide|2010-2017": {
+"i": 1980,
+"cn": 59508,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|DB9|2004-2016": {
+"i": 1981,
+"cn": 49204,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|R8 V10 Plus|2013-2015": {
+"i": 1982,
+"cn": 114605,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|R8 V10|2008-2015": {
+"i": 1983,
+"cn": 97543,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS7 (C7)|2014-2018": {
+"i": 1984,
+"cn": 41952,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS5 B8|2010-2016": {
+"i": 1985,
+"cn": 33174,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS3 8V|2015-2020": {
+"i": 1986,
+"cn": 40470,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS3 8P|2011-2012": {
+"i": 1987,
+"cn": 26220,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Continental GT Speed|2012-2018": {
+"i": 1988,
+"cn": 65436,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Continental GT|2011-2018": {
+"i": 1989,
+"cn": 54150,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Azure|2006-2010": {
+"i": 1990,
+"cn": 127426,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Continental GT Speed|2007-2010": {
+"i": 1991,
+"cn": 51253,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Continental GTC|2012-2018": {
+"i": 1992,
+"cn": 61332,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Continental GT|2003-2010": {
+"i": 1993,
+"cn": 41020,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Continental GTC|2006-2010": {
+"i": 1994,
+"cn": 44506,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M3 GTS E92|2010-2011": {
+"i": 1995,
+"cn": 156681,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M4 GTS|2016-2016": {
+"i": 1996,
+"cn": 118419,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|1M Coupe|2011-2012": {
+"i": 1997,
+"cn": 66590,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M3 E92|2007-2013": {
+"i": 1998,
+"cn": 51818,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|i8|2014-2020": {
+"i": 1999,
+"cn": 50616,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M6 (F13)|2012-2018": {
+"i": 2000,
+"cn": 39216,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M2 Competition (F87)|2018-2021": {
+"i": 2001,
+"cn": 45372,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M3 F80|2014-2018": {
+"i": 2002,
+"cn": 43662,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|Z4 M40i G29|2019-2020": {
+"i": 2003,
+"cn": 41040,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M4 F82|2014-2020": {
+"i": 2004,
+"cn": 40242,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M5 (F10)|2011-2016": {
+"i": 2005,
+"cn": 36708,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M2 F87|2016-2018": {
+"i": 2006,
+"cn": 39558,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|X5 M|2009-2010": {
+"i": 2007,
+"cn": 30782,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bristol|Fighter|2004-2011": {
+"i": 2008,
+"cn": 144788,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bugatti|Chiron|2016-2022": {
+"i": 2009,
+"cn": 2475000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bugatti|Veyron Grand Sport|2009-2015": {
+"i": 2010,
+"cn": 1479693,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bugatti|Veyron Super Sport|2010-2015": {
+"i": 2011,
+"cn": 1479693,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bugatti|Veyron 16.4|2005-2011": {
+"i": 2012,
+"cn": 948982,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Caterham|Seven CSR|2004-2013": {
+"i": 2013,
+"cn": 46135,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Caterham|Seven 420R|2013-2020": {
+"i": 2014,
+"cn": 37962,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Caterham|Seven Superlight R500|2004-2015": {
+"i": 2015,
+"cn": 47440,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Camaro ZL1 (5th Gen)|2012-2015": {
+"i": 2016,
+"cn": 33174,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Camaro SS (5th Gen)|2010-2015": {
+"i": 2017,
+"cn": 27132,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|DS3 Racing|2010-2015": {
+"i": 2018,
+"cn": 9576,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|C6 3.0 HDi V6 Exclusive|2005-2012": {
+"i": 2019,
+"cn": 7103,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Dodge|Challenger SRT Hellcat|2015-2020": {
+"i": 2020,
+"cn": 64296,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Donkervoort|D8 GTO|2013-2022": {
+"i": 2021,
+"cn": 90936,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Donkervoort|D8 Cosworth|1995-2012": {
+"i": 2022,
+"cn": 59432,
+"n": 2,
+"amb": 0,
+"med": 54068,
+"q1": 52541,
+"q3": 55594,
+"m": 48700.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|LaFerrari|2013-2016": {
+"i": 2023,
+"cn": 3124915,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|488 Pista|2018-2019": {
+"i": 2024,
+"cn": 759201,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|458 Speciale|2013-2015": {
+"i": 2025,
+"cn": 915010,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|812 Superfast|2017-2020": {
+"i": 2026,
+"cn": 362698,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|GTC4Lusso|2016-2020": {
+"i": 2027,
+"cn": 200284,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|Roma|2020-2025": {
+"i": 2028,
+"cn": 215094,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|458 Italia|2009-2015": {
+"i": 2029,
+"cn": 208740,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|599 GTB Fiorano|2006-2012": {
+"i": 2030,
+"cn": 144032,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|FF|2011-2016": {
+"i": 2031,
+"cn": 150612,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|California T|2014-2017": {
+"i": 2032,
+"cn": 107980,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|California|2008-2014": {
+"i": 2033,
+"cn": 109776,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Mustang Shelby GT350|2016-2020": {
+"i": 2034,
+"cn": 59432,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Focus RS Mk2|2009-2011": {
+"i": 2035,
+"cn": 35901,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Focus RS Mk3|2016-2018": {
+"i": 2036,
+"cn": 28956,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Mustang GT 5.0 S550|2015-2020": {
+"i": 2037,
+"cn": 27930,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Fiesta ST (Mk8)|2018-2022": {
+"i": 2038,
+"cn": 16074,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Fiesta ST (Mk7)|2013-2017": {
+"i": 2039,
+"cn": 11400,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Gumpert|Apollo|2005-2013": {
+"i": 2040,
+"cn": 172684,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Civic Type R FL5|2022-2025": {
+"i": 2041,
+"cn": 42180,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Civic Type R FK8|2017-2021": {
+"i": 2042,
+"cn": 30780,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Civic Type R FK2|2015-2017": {
+"i": 2043,
+"cn": 24510,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|S660|2015-2022": {
+"i": 2044,
+"cn": 23598,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Civic Type R (FN2)|2007-2011": {
+"i": 2045,
+"cn": 17313,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XE SV Project 8|2017-2019": {
+"i": 2046,
+"cn": 90275,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|F-Type SVR|2016-2020": {
+"i": 2047,
+"cn": 61902,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|F-Type V8 S|2013-2020": {
+"i": 2048,
+"cn": 43548,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|F-Type R|2013-2020": {
+"i": 2049,
+"cn": 47994,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|F-Type V6 S|2013-2020": {
+"i": 2050,
+"cn": 34998,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Murciélago LP670-4 SV|2009-2010": {
+"i": 2051,
+"cn": 486892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Aventador Roadster LP750-4 SV|2016-2017": {
+"i": 2052,
+"cn": 343197,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Aventador LP700-4|2011-2020": {
+"i": 2053,
+"cn": 361516,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Murcielago Roadster LP640|2006-2010": {
+"i": 2054,
+"cn": 217227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Huracán Performante|2017-2019": {
+"i": 2055,
+"cn": 276822,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Murciélago|2001-2010": {
+"i": 2056,
+"cn": 266639,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Urus|2018-2020": {
+"i": 2057,
+"cn": 200284,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Huracán LP610-4|2014-2019": {
+"i": 2058,
+"cn": 195986,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Gallardo LP570-4 Superleggera|2010-2013": {
+"i": 2059,
+"cn": 189567,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Gallardo|2003-2013": {
+"i": 2060,
+"cn": 113209,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Delta HPE|2008-2014": {
+"i": 2061,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lexus|LFA|2010-2012": {
+"i": 2062,
+"cn": 860118,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lexus|IS F|2008-2014": {
+"i": 2063,
+"cn": 34131,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Emira V6|2021-2024": {
+"i": 2064,
+"cn": 68058,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Exige V6 Cup|2012-2020": {
+"i": 2065,
+"cn": 69656,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Emira 4-Cylinder|2022-2026": {
+"i": 2066,
+"cn": 63156,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Evora 400|2015-2020": {
+"i": 2067,
+"cn": 54150,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Evora GT410|2017-2021": {
+"i": 2068,
+"cn": 92405,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Evora|2009-2020": {
+"i": 2069,
+"cn": 43772,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Exige S Series 2|2006-2011": {
+"i": 2070,
+"cn": 44506,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|GranTurismo MC Stradale|2011-2013": {
+"i": 2071,
+"cn": 78338,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|GranCabrio|2010-2019": {
+"i": 2072,
+"cn": 47994,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|GranTurismo|2007-2019": {
+"i": 2073,
+"cn": 43066,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|Levante|2016-2020": {
+"i": 2074,
+"cn": 36024,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"McLaren|570S|2016-2020": {
+"i": 2075,
+"cn": 163702,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"McLaren|720S|2017-2020": {
+"i": 2076,
+"cn": 225823,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"McLaren|675LT|2015-2016": {
+"i": 2077,
+"cn": 259027,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"McLaren|650S|2014-2018": {
+"i": 2078,
+"cn": 113209,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"McLaren|MP4-12C|2011-2014": {
+"i": 2079,
+"cn": 111116,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|SLR McLaren|2003-2010": {
+"i": 2080,
+"cn": 466201,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|SLS AMG Black Series|2012-2014": {
+"i": 2081,
+"cn": 249911,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|SLS AMG|2010-2014": {
+"i": 2082,
+"cn": 259027,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|C63 AMG Black Series C204|2011-2012": {
+"i": 2083,
+"cn": 193421,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|AMG GT R|2017-2020": {
+"i": 2084,
+"cn": 144032,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|G63 AMG W463|2012-2018": {
+"i": 2085,
+"cn": 69768,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|AMG GT S|2015-2020": {
+"i": 2086,
+"cn": 65436,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|C63 AMG S (W205)|2015-2021": {
+"i": 2087,
+"cn": 37278,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|E63 AMG S W212|2013-2016": {
+"i": 2088,
+"cn": 37620,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|A45 AMG (W176)|2013-2019": {
+"i": 2089,
+"cn": 21888,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|John Cooper Works GP F56|2020-2020": {
+"i": 2090,
+"cn": 48904,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Countryman JCW F60|2017-2020": {
+"i": 2091,
+"cn": 20976,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|John Cooper Works F56|2015-2020": {
+"i": 2092,
+"cn": 19266,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|John Cooper Works R56|2008-2013": {
+"i": 2093,
+"cn": 16392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Paceman JCW|2013-2016": {
+"i": 2094,
+"cn": 13110,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Cooper S F56|2014-2020": {
+"i": 2095,
+"cn": 14136,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Clubman R55|2007-2014": {
+"i": 2096,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Convertible R57|2009-2015": {
+"i": 2097,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Cooper S R56|2006-2013": {
+"i": 2098,
+"cn": 7103,
+"n": 12,
+"amb": 0,
+"med": 7331,
+"q1": 6762,
+"q3": 9277,
+"m": 6600.0,
+"rel": "medium",
+"wide": false,
+"p": 6800.0,
+"dev": -0.071
+},
+"Mini|Cooper R56|2006-2013": {
+"i": 2099,
+"cn": 6041,
+"n": 24,
+"amb": 0,
+"med": 3504,
+"q1": 2920,
+"q3": 5326,
+"m": 3200.0,
+"rel": "medium",
+"wide": false,
+"p": 3200.0,
+"dev": -0.47
+},
+"Mitsubishi|Lancer Evo X Final Edition|2015-2016": {
+"i": 2100,
+"cn": 43066,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mitsubishi|Lancer Evo X|2007-2016": {
+"i": 2101,
+"cn": 24621,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Morgan|Aero 8|2000-2018": {
+"i": 2102,
+"cn": 71698,
+"n": 5,
+"amb": 0,
+"med": 79743,
+"q1": 72290,
+"q3": 83132,
+"m": 71800.0,
+"rel": "low",
+"wide": false,
+"dev": 0.001
+},
+"Nissan|GT-R Nismo|2014-2020": {
+"i": 2103,
+"cn": 236032,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Nissan|GT-R R35|2007-2020": {
+"i": 2104,
+"cn": 76806,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Nissan|370Z Nismo|2009-2020": {
+"i": 2105,
+"cn": 39995,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|RCZ R|2013-2015": {
+"i": 2106,
+"cn": 18354,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|RCZ|2010-2015": {
+"i": 2107,
+"cn": 11058,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|208 GTI|2013-2019": {
+"i": 2108,
+"cn": 8322,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Polestar|1|2019-2022": {
+"i": 2109,
+"cn": 107980,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|918 Spyder|2013-2015": {
+"i": 2110,
+"cn": 1515413,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|Cayman GT4 RS 982|2021-2025": {
+"i": 2111,
+"cn": 174729,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|Cayman GT4 981|2015-2016": {
+"i": 2112,
+"cn": 78546,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|Cayman GTS (981)|2015-2016": {
+"i": 2113,
+"cn": 59394,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|Panamera Turbo 970|2009-2016": {
+"i": 2114,
+"cn": 37858,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|Cayenne Turbo 958|2010-2018": {
+"i": 2115,
+"cn": 24624,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Megane RS Trophy-R|2019-2020": {
+"i": 2116,
+"cn": 58341,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Megane RS 275 Trophy-R|2014-2014": {
+"i": 2117,
+"cn": 37114,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Megane RS 300 Trophy|2018-2020": {
+"i": 2118,
+"cn": 27474,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Megane R26.R|2008-2010": {
+"i": 2119,
+"cn": 30782,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Megane RS 265|2012-2014": {
+"i": 2120,
+"cn": 16074,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Clio RS 200|2012-2019": {
+"i": 2121,
+"cn": 13110,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rolls-Royce|Ghost|2009-2020": {
+"i": 2122,
+"cn": 114605,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|9-5 Aero|1997-2011": {
+"i": 2123,
+"cn": 8171,
+"n": 3,
+"amb": 0,
+"med": 10331,
+"q1": 8619,
+"q3": 29656,
+"m": 9300.0,
+"rel": "none",
+"wide": true
+},
+"SEAT|Leon Cupra R Mk2|2006-2012": {
+"i": 2124,
+"cn": 16392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|WRX STI (Hatch)|2008-2014": {
+"i": 2125,
+"cn": 28733,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|BRZ|2012-2020": {
+"i": 2126,
+"cn": 22002,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Suzuki|Swift Sport|2012-2017": {
+"i": 2127,
+"cn": 7866,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|GR Supra A90|2019-2020": {
+"i": 2128,
+"cn": 42294,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Yaris GR|2020-2020": {
+"i": 2129,
+"cn": 27474,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|86 / GT86|2012-2020": {
+"i": 2130,
+"cn": 24282,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf GTI Clubsport S|2016-2016": {
+"i": 2131,
+"cn": 43066,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf GTI Mk7|2013-2020": {
+"i": 2132,
+"cn": 19380,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf GTI Clubsport|2016-2018": {
+"i": 2133,
+"cn": 24510,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf R Mk7.5|2017-2020": {
+"i": 2134,
+"cn": 26790,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf R Mk7|2013-2020": {
+"i": 2135,
+"cn": 20976,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf R Mk6|2010-2013": {
+"i": 2136,
+"cn": 18354,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Polo GTI Mk6|2017-2020": {
+"i": 2138,
+"cn": 15048,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf GTI Mk6|2009-2013": {
+"i": 2139,
+"cn": 14346,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|S60 Polestar|2014-2018": {
+"i": 2140,
+"cn": 27930,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|V60 Polestar|2014-2018": {
+"i": 2141,
+"cn": 26220,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|C30 T5|2006-2013": {
+"i": 2142,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|156 GTA|2002-2005": {
+"i": 2143,
+"cn": 26590,
+"n": 25,
+"amb": 0,
+"med": 27706,
+"q1": 22619,
+"q3": 30760,
+"m": 25000.0,
+"rel": "medium",
+"wide": false,
+"p": 25000.0,
+"dev": -0.06
+},
+"Alfa Romeo|GTV Cup|2000-2005": {
+"i": 2144,
+"cn": 18444,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Alfa Romeo|147 GTA|2003-2005": {
+"i": 2145,
+"cn": 12299,
+"n": 24,
+"amb": 0,
+"med": 25560,
+"q1": 23184,
+"q3": 29997,
+"m": 23000.0,
+"rel": "medium",
+"wide": false,
+"p": 23000.0,
+"dev": 0.87
+},
+"Alpina|Z8 Alpina|2002-2003": {
+"i": 2146,
+"cn": 387687,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|Vantage V8|1993-2000": {
+"i": 2147,
+"cn": 89124,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|A4 B5 S4|1997-2002": {
+"i": 2148,
+"cn": 18486,
+"n": 3,
+"amb": 0,
+"med": 29628,
+"q1": 25278,
+"q3": 41280,
+"m": 26700.0,
+"rel": "low",
+"wide": false,
+"dev": 0.444
+},
+"Audi|TT Mk1|1998-2006": {
+"i": 2149,
+"cn": 12575,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|A8 D2|1994-2002": {
+"i": 2150,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|Cabriolet B3|1991-2000": {
+"i": 2151,
+"cn": 10252,
+"n": 11,
+"amb": 0,
+"med": 10700,
+"q1": 7127,
+"q3": 15436,
+"m": 9600.0,
+"rel": "none",
+"wide": true
+},
+"Bentley|Azure|1995-2003": {
+"i": 2152,
+"cn": 61475,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Continental R|1991-2003": {
+"i": 2153,
+"cn": 51253,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|E46 M3 SMG|1999-2006": {
+"i": 2155,
+"cn": 38600,
+"n": 27,
+"amb": 0,
+"med": 43851,
+"q1": 40071,
+"q3": 52926,
+"m": 39500.0,
+"rel": "medium",
+"wide": false,
+"p": 39500.0,
+"dev": 0.023
+},
+"BMW|E38 750iL|1994-2001": {
+"i": 2156,
+"cn": 18444,
+"n": 3,
+"amb": 0,
+"med": 29576,
+"q1": 25123,
+"q3": 30328,
+"m": 26600.0,
+"rel": "low",
+"wide": false,
+"dev": 0.442
+},
+"BMW|E38 730i|1994-2001": {
+"i": 2157,
+"cn": 9227,
+"n": 5,
+"amb": 0,
+"med": 17129,
+"q1": 16385,
+"q3": 23361,
+"m": 15400.0,
+"rel": "low",
+"wide": false,
+"dev": 0.669
+},
+"BMW|E46 330i|1998-2005": {
+"i": 2158,
+"cn": 8171,
+"n": 18,
+"amb": 0,
+"med": 14692,
+"q1": 11860,
+"q3": 18326,
+"m": 13200.0,
+"rel": "medium",
+"wide": false,
+"p": 11500.0,
+"dev": 0.615
+},
+"Bugatti|EB112|1993-2004": {
+"i": 2159,
+"cn": 790495,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|Enzo|2002-2004": {
+"i": 2160,
+"cn": 3348122,
+"n": 2,
+"amb": 0,
+"med": 6574734,
+"q1": 5703571,
+"q3": 7445896,
+"m": 5923200.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|550 Barchetta|2000-2001": {
+"i": 2161,
+"cn": 308340,
+"n": 1,
+"amb": 0,
+"med": 205996,
+"q1": 205996,
+"q3": 205996,
+"m": 185600.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|575M Superamerica|2004-2005": {
+"i": 2162,
+"cn": 358275,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|360 Challenge Stradale|2003-2004": {
+"i": 2163,
+"cn": 463680,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|S2000 AP2|2004-2009": {
+"i": 2164,
+"cn": 38979,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|S2000 AP1|1999-2003": {
+"i": 2165,
+"cn": 38712,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Koenigsegg|CCR|2004-2006": {
+"i": 2166,
+"cn": 508910,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Koenigsegg|CC8S|2001-2003": {
+"i": 2167,
+"cn": 378510,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Gallardo Spyder|2006-2009": {
+"i": 2168,
+"cn": 102761,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Land Rover|Freelander 1|1997-2006": {
+"i": 2169,
+"cn": 3499,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Esprit Sport 350|1999-2000": {
+"i": 2170,
+"cn": 71953,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Exige S1|2000-2002": {
+"i": 2171,
+"cn": 49204,
+"n": 4,
+"amb": 0,
+"med": 51068,
+"q1": 49042,
+"q3": 70113,
+"m": 46000.0,
+"rel": "low",
+"wide": false,
+"dev": -0.065
+},
+"Marcos|LM500|1994-2000": {
+"i": 2172,
+"cn": 53271,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Marcos|Mantara|1993-2000": {
+"i": 2173,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|MC12|2004-2005": {
+"i": 2174,
+"cn": 3124915,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|GranSport|2004-2007": {
+"i": 2175,
+"cn": 38974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|SLR McLaren Stirling Moss|2009-2009": {
+"i": 2176,
+"cn": 2900000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|SLR McLaren 722|2006-2008": {
+"i": 2177,
+"cn": 435897,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|SL 65 AMG Black Series R230|2008-2009": {
+"i": 2178,
+"cn": 294530,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|SLR McLaren Roadster|2007-2009": {
+"i": 2179,
+"cn": 363183,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|CLK 63 AMG Black Series|2007-2008": {
+"i": 2180,
+"cn": 170208,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|R230 SL55 AMG|2002-2008": {
+"i": 2181,
+"cn": 34131,
+"n": 97,
+"amb": 0,
+"med": 43167,
+"q1": 37950,
+"q3": 50556,
+"m": 38900.0,
+"rel": "medium",
+"wide": false,
+"p": 38900.0,
+"dev": 0.14
+},
+"Mercedes-Benz|C215 CL 55 AMG|2000-2006": {
+"i": 2182,
+"cn": 22561,
+"n": 8,
+"amb": 0,
+"med": 30858,
+"q1": 29113,
+"q3": 51680,
+"m": 27800.0,
+"rel": "medium",
+"wide": false,
+"p": 26100.0,
+"dev": 0.232
+},
+"Mini|Cooper Sport 500|2000-2001": {
+"i": 2183,
+"cn": 25651,
+"n": 0,
+"amb": 10,
+"rel": "none"
+},
+"Mini|Paul Smith|1998-2000": {
+"i": 2185,
+"cn": 20430,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Cooper S (Rover-era, 1990-2000)|1990-2000": {
+"i": 2186,
+"cn": 24621,
+"n": 0,
+"amb": 63,
+"rel": "none"
+},
+"Mini|Final Edition|2000-2000": {
+"i": 2187,
+"cn": 17313,
+"n": 2,
+"amb": 0,
+"med": 21643,
+"q1": 16991,
+"q3": 26295,
+"m": 19500.0,
+"rel": "none",
+"wide": false
+},
+"Mini|Cooper (Rover-era, 1990-2000)|1990-2000": {
+"i": 2188,
+"cn": 18444,
+"n": 0,
+"amb": 63,
+"rel": "none"
+},
+"Mini|Cooper (1990)|1990-2000": {
+"i": 2189,
+"cn": 13323,
+"n": 0,
+"amb": 63,
+"rel": "none"
+},
+"Mini|Cooper S R53|2002-2006": {
+"i": 2190,
+"cn": 6570,
+"n": 41,
+"amb": 0,
+"med": 5742,
+"q1": 4610,
+"q3": 8005,
+"m": 5200.0,
+"rel": "medium",
+"wide": false,
+"p": 5200.0,
+"dev": -0.209
+},
+"Mini|Cooper R50|2001-2006": {
+"i": 2191,
+"cn": 5000,
+"n": 110,
+"amb": 0,
+"med": 3182,
+"q1": 2499,
+"q3": 4235,
+"m": 2900.0,
+"rel": "medium",
+"wide": false,
+"p": 2900.0,
+"dev": -0.42
+},
+"Mitsubishi|Lancer Evo IX|2005-2007": {
+"i": 2192,
+"cn": 36370,
+"n": 4,
+"amb": 8,
+"med": 56438,
+"q1": 56247,
+"q3": 71648,
+"m": 50800.0,
+"rel": "low",
+"wide": false,
+"dev": 0.397
+},
+"Opel|Omega B|1994-2003": {
+"i": 2193,
+"cn": 4000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Pagani|Zonda F|2005-2008": {
+"i": 2194,
+"cn": 7068259,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Pagani|Zonda C12s|1999-2005": {
+"i": 2195,
+"cn": 1379853,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Clio V6|2001-2005": {
+"i": 2196,
+"cn": 49204,
+"n": 3,
+"amb": 0,
+"med": 67424,
+"q1": 37994,
+"q3": 70222,
+"m": 60700.0,
+"rel": "low",
+"wide": false,
+"dev": 0.234
+},
+"Renault|Laguna V6|1993-2001": {
+"i": 2197,
+"cn": 6041,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rolls-Royce|Silver Seraph|1998-2002": {
+"i": 2198,
+"cn": 51818,
+"n": 6,
+"amb": 0,
+"med": 57577,
+"q1": 49865,
+"q3": 63103,
+"m": 51900.0,
+"rel": "low",
+"wide": false,
+"dev": 0.002
+},
+"SEAT|Leon Cupra R Mk1|2002-2006": {
+"i": 2200,
+"cn": 11376,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Spyker|C8 Double 12S|2002-2007": {
+"i": 2201,
+"cn": 526837,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Spyker|C8 Laviolette|2001-2009": {
+"i": 2202,
+"cn": 506638,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|Impreza P1|2000": {
+"i": 2203,
+"cn": 45113,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|Impreza WRX STI Version VI|1999-2000": {
+"i": 2204,
+"cn": 36925,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Supra Turbo|1993-2002": {
+"i": 2205,
+"cn": 79749,
+"n": 9,
+"amb": 0,
+"med": 80854,
+"q1": 53297,
+"q3": 138489,
+"m": 72800.0,
+"rel": "none",
+"wide": true
+},
+"Toyota|Supra Mk4 Turbo|1993-2002": {
+"i": 2206,
+"cn": 66590,
+"n": 1,
+"amb": 0,
+"med": 218418,
+"q1": 218418,
+"q3": 218418,
+"m": 196800.0,
+"rel": "none",
+"wide": false
+},
+"Toyota|Supra Mk4 NA|1993-2002": {
+"i": 2207,
+"cn": 38974,
+"n": 7,
+"amb": 0,
+"med": 37940,
+"q1": 30689,
+"q3": 50442,
+"m": 34200.0,
+"rel": "low",
+"wide": false,
+"dev": -0.123
+},
+"TVR|Typhon|2002-2004": {
+"i": 2209,
+"cn": 109530,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf R32 Mk5|2005-2008": {
+"i": 2211,
+"cn": 23522,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf GTI Mk5|2004-2008": {
+"i": 2212,
+"cn": 14164,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf GTI Mk4|1997-2003": {
+"i": 2213,
+"cn": 7103,
+"n": 10,
+"amb": 0,
+"med": 9100,
+"q1": 6320,
+"q3": 12826,
+"m": 8200.0,
+"rel": "none",
+"wide": true
+},
+"Volvo|V70 R|2003-2007": {
+"i": 2214,
+"cn": 15742,
+"n": 3,
+"amb": 0,
+"med": 33356,
+"q1": 29047,
+"q3": 57009,
+"m": 30100.0,
+"rel": "low",
+"wide": false,
+"dev": 0.912
+},
+"Volvo|S60 R|2003-2007": {
+"i": 2215,
+"cn": 14346,
+"n": 2,
+"amb": 0,
+"med": 19052,
+"q1": 14780,
+"q3": 23325,
+"m": 17200.0,
+"rel": "none",
+"wide": false
+},
+"Volvo|S40 T4|1997-2004": {
+"i": 2217,
+"cn": 7103,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Abarth|1000 SP|1966-1969": {
+"i": 2218,
+"cn": 164670,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Abarth|750 Zagato|1956-1961": {
+"i": 2219,
+"cn": 92405,
+"n": 2,
+"amb": 0,
+"med": 88290,
+"q1": 70948,
+"q3": 105632,
+"m": 79500.0,
+"rel": "none",
+"wide": false
+},
+"Abarth|Scorpione|1969-1972": {
+"i": 2220,
+"cn": 61220,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Tipo 33 Stradale|1967-1969": {
+"i": 2221,
+"cn": 9672355,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|6C 2500 Sport|1947-1952": {
+"i": 2222,
+"cn": 118706,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|1900 CSS|1954-1958": {
+"i": 2223,
+"cn": 133795,
+"n": 3,
+"amb": 0,
+"med": 187548,
+"q1": 179703,
+"q3": 236451,
+"m": 169000.0,
+"rel": "low",
+"wide": false,
+"dev": 0.263
+},
+"Alfa Romeo|1900 Cabriolet|1952-1955": {
+"i": 2224,
+"cn": 208740,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Spider 1750|1968-1971": {
+"i": 2225,
+"cn": 47159,
+"n": 8,
+"amb": 5,
+"med": 46849,
+"q1": 35379,
+"q3": 57312,
+"m": 42200.0,
+"rel": "medium",
+"wide": false,
+"p": 43900.0,
+"dev": -0.105
+},
+"Alfa Romeo|155 Q4|1992-1995": {
+"i": 2226,
+"cn": 22561,
+"n": 5,
+"amb": 0,
+"med": 24923,
+"q1": 22061,
+"q3": 26007,
+"m": 22500.0,
+"rel": "low",
+"wide": false,
+"dev": -0.003
+},
+"Alfa Romeo|Spider Series 3|1983-1990": {
+"i": 2227,
+"cn": 16922,
+"n": 46,
+"amb": 2,
+"med": 19980,
+"q1": 16992,
+"q3": 25090,
+"m": 18000.0,
+"rel": "medium",
+"wide": false,
+"p": 18000.0,
+"dev": 0.064
+},
+"Alfa Romeo|Spider Series 4|1990-1993": {
+"i": 2228,
+"cn": 20430,
+"n": 13,
+"amb": 0,
+"med": 25304,
+"q1": 21730,
+"q3": 27447,
+"m": 22800.0,
+"rel": "medium",
+"wide": false,
+"p": 22000.0,
+"dev": 0.116
+},
+"Alpina|Z1 Alpina|1990-1991": {
+"i": 2229,
+"cn": 133795,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alpina|B7 Turbo Coupe|1986-1987": {
+"i": 2230,
+"cn": 113209,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alpina|B10 Bi-Turbo|1989-1994": {
+"i": 2231,
+"cn": 56895,
+"n": 1,
+"amb": 0,
+"med": 147889,
+"q1": 147889,
+"q3": 147889,
+"m": 133200.0,
+"rel": "none",
+"wide": false
+},
+"Alpine|A110 Berlinette|1963-1977": {
+"i": 2232,
+"cn": 85392,
+"n": 2,
+"amb": 0,
+"med": 72712,
+"q1": 70173,
+"q3": 75250,
+"m": 65500.0,
+"rel": "none",
+"wide": false
+},
+"Aston Martin|DB4 GT Zagato|1960-1963": {
+"i": 2233,
+"cn": 7068259,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|V8 Zagato|1986-1988": {
+"i": 2234,
+"cn": 132948,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|V8 Saloon|1969-1989": {
+"i": 2235,
+"cn": 92324,
+"n": 1,
+"amb": 0,
+"med": 116949,
+"q1": 116949,
+"q3": 116949,
+"m": 105400.0,
+"rel": "none",
+"wide": false
+},
+"Audi|S4 C4|1991-1994": {
+"i": 2236,
+"cn": 19265,
+"n": 1,
+"amb": 0,
+"med": 20806,
+"q1": 20806,
+"q3": 20806,
+"m": 18700.0,
+"rel": "none",
+"wide": false
+},
+"Austin-Healey|100S|1955-1955": {
+"i": 2237,
+"cn": 414231,
+"n": 0,
+"amb": 2,
+"rel": "none",
+"why": "normal 100s"
+},
+"Bentley|T-Series|1965-1980": {
+"i": 2238,
+"cn": 23136,
+"n": 1,
+"amb": 0,
+"med": 22009,
+"q1": 22009,
+"q3": 22009,
+"m": 19800.0,
+"rel": "none",
+"wide": false
+},
+"Bentley|Mk VI|1946-1952": {
+"i": 2239,
+"cn": 22561,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bizzarrini|5300 Si Spyder|1965-1968": {
+"i": 2240,
+"cn": 869236,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bizzarrini|GT Stradale 5300|1965-1968": {
+"i": 2241,
+"cn": 364354,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|E30 M3 Sport Evolution|1989-1990": {
+"i": 2242,
+"cn": 205392,
+"n": 2,
+"amb": 0,
+"med": 186672,
+"q1": 148345,
+"q3": 225000,
+"m": 168200.0,
+"rel": "none",
+"wide": false
+},
+"BMW|E9 3.0 CSL|1971-1975": {
+"i": 2243,
+"cn": 133795,
+"n": 3,
+"amb": 0,
+"med": 184075,
+"q1": 150314,
+"q3": 233984,
+"m": 165800.0,
+"rel": "low",
+"wide": false,
+"dev": 0.239
+},
+"BMW|E28 M5|1984-1988": {
+"i": 2245,
+"cn": 61475,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|E34 535i|1988-1993": {
+"i": 2252,
+"cn": 18875,
+"n": 4,
+"amb": 2,
+"med": 17154,
+"q1": 13492,
+"q3": 36911,
+"m": 15500.0,
+"rel": "none",
+"wide": true
+},
+"BMW|E12 520i|1972-1981": {
+"i": 2253,
+"cn": 12176,
+"n": 8,
+"amb": 5,
+"med": 9958,
+"q1": 8969,
+"q3": 29748,
+"m": 9000.0,
+"rel": "none",
+"wide": true
+},
+"BMW|E36 328i|1995": {
+"i": 2254,
+"cn": 14346,
+"n": 46,
+"amb": 0,
+"med": 13350,
+"q1": 9728,
+"q3": 18175,
+"m": 12000.0,
+"rel": "medium",
+"wide": false,
+"p": 12000.0,
+"dev": -0.164
+},
+"BMW|E30 320i|1984": {
+"i": 2256,
+"cn": 12299,
+"n": 99,
+"amb": 7,
+"med": 14755,
+"q1": 11423,
+"q3": 20051,
+"m": 13300.0,
+"rel": "medium",
+"wide": false,
+"p": 13300.0,
+"dev": 0.081
+},
+"BMW|E21 318i|1975": {
+"i": 2257,
+"cn": 11276,
+"n": 14,
+"amb": 0,
+"med": 12645,
+"q1": 10084,
+"q3": 16624,
+"m": 11400.0,
+"rel": "medium",
+"wide": false,
+"p": 11400.0,
+"dev": 0.011
+},
+"BMW|E21 320i|1975": {
+"i": 2258,
+"cn": 10252,
+"n": 4,
+"amb": 27,
+"med": 13649,
+"q1": 13267,
+"q3": 18650,
+"m": 12300.0,
+"rel": "low",
+"wide": false,
+"dev": 0.2
+},
+"BMW|E30 318i|1982-1991": {
+"i": 2259,
+"cn": 10252,
+"n": 50,
+"amb": 0,
+"med": 13074,
+"q1": 10038,
+"q3": 17558,
+"m": 11800.0,
+"rel": "medium",
+"wide": false,
+"p": 11800.0,
+"dev": 0.151
+},
+"BMW|E34 525i|1988-1996": {
+"i": 2261,
+"cn": 9227,
+"n": 12,
+"amb": 0,
+"med": 13657,
+"q1": 10192,
+"q3": 18068,
+"m": 12300.0,
+"rel": "medium",
+"wide": false,
+"p": 11300.0,
+"dev": 0.333
+},
+"BMW|E36 320i|1995": {
+"i": 2262,
+"cn": 8707,
+"n": 108,
+"amb": 1,
+"med": 11173,
+"q1": 8530,
+"q3": 16590,
+"m": 10100.0,
+"rel": "medium",
+"wide": false,
+"p": 10100.0,
+"dev": 0.16
+},
+"BMW|E34 520i|1988-1996": {
+"i": 2263,
+"cn": 7103,
+"n": 22,
+"amb": 0,
+"med": 10340,
+"q1": 6640,
+"q3": 11615,
+"m": 9300.0,
+"rel": "medium",
+"wide": false,
+"p": 9300.0,
+"dev": 0.309
+},
+"BMW|E36 318i|1995": {
+"i": 2264,
+"cn": 5515,
+"n": 66,
+"amb": 0,
+"med": 10133,
+"q1": 6123,
+"q3": 14305,
+"m": 9100.0,
+"rel": "medium",
+"wide": true,
+"p": 9100.0,
+"dev": 0.65
+},
+"Borgward|Hansa 1800|1952-1958": {
+"i": 2265,
+"cn": 13323,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Borgward|Lloyd 600|1955-1961": {
+"i": 2266,
+"cn": 7103,
+"n": 1,
+"amb": 0,
+"med": 4440,
+"q1": 4440,
+"q3": 4440,
+"m": 4000.0,
+"rel": "none",
+"wide": false
+},
+"Bristol|403|1953-1955": {
+"i": 2267,
+"cn": 55447,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Bristol|400|1947-1950": {
+"i": 2268,
+"cn": 41560,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bugatti|EB110 SS|1992-1995": {
+"i": 2269,
+"cn": 2008873,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bugatti|EB110 GT|1991-1995": {
+"i": 2270,
+"cn": 1152393,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Camaro COPO 9560/ ZL-1|1969-1969": {
+"i": 2271,
+"cn": 751588,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Chevelle COPO 427|1969-1969": {
+"i": 2272,
+"cn": 137408,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Camaro RS/SS 396 Indy Pace Car|1969-1969": {
+"i": 2273,
+"cn": 105627,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Nova SS 396|1968-1970": {
+"i": 2274,
+"cn": 65528,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Impala SS 409|1961-1965": {
+"i": 2275,
+"cn": 61220,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|DS Cabriolet|1960-1971": {
+"i": 2276,
+"cn": 163702,
+"n": 3,
+"amb": 0,
+"med": 184415,
+"q1": 76914,
+"q3": 240980,
+"m": 166100.0,
+"rel": "none",
+"wide": true
+},
+"Citroën|BX 4TC|1986": {
+"i": 2277,
+"cn": 92324,
+"n": 1,
+"amb": 2,
+"med": 153407,
+"q1": 153407,
+"q3": 153407,
+"m": 138200.0,
+"rel": "none",
+"wide": false
+},
+"Citroën|HY Van|1947-1981": {
+"i": 2278,
+"cn": 25651,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|Méhari|1968-1988": {
+"i": 2279,
+"cn": 23136,
+"n": 56,
+"amb": 8,
+"med": 18898,
+"q1": 15333,
+"q3": 24502,
+"m": 17000.0,
+"rel": "medium",
+"wide": false,
+"p": 17000.0,
+"dev": -0.265
+},
+"Citroën|11CV Traction Avant|1945-1957": {
+"i": 2280,
+"cn": 13323,
+"n": 2,
+"amb": 0,
+"med": 22324,
+"q1": 16869,
+"q3": 27778,
+"m": 20100.0,
+"rel": "none",
+"wide": false
+},
+"Citroën|Ami 8|1969-1978": {
+"i": 2281,
+"cn": 8171,
+"n": 0,
+"amb": 3,
+"rel": "none"
+},
+"DAF|750|1961-1963": {
+"i": 2282,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"DAF|55|1967-1972": {
+"i": 2283,
+"cn": 8171,
+"n": 4,
+"amb": 0,
+"med": 11383,
+"q1": 10037,
+"q3": 13703,
+"m": 10300.0,
+"rel": "low",
+"wide": false,
+"dev": 0.26
+},
+"DAF|66|1972-1975": {
+"i": 2284,
+"cn": 8171,
+"n": 1,
+"amb": 0,
+"med": 4608,
+"q1": 4608,
+"q3": 4608,
+"m": 4200.0,
+"rel": "none",
+"wide": false
+},
+"DAF|33|1967-1975": {
+"i": 2285,
+"cn": 7103,
+"n": 1,
+"amb": 0,
+"med": 3031,
+"q1": 3031,
+"q3": 3031,
+"m": 2700.0,
+"rel": "none",
+"wide": false
+},
+"DAF|44|1966-1974": {
+"i": 2286,
+"cn": 7103,
+"n": 1,
+"amb": 0,
+"med": 4785,
+"q1": 4785,
+"q3": 4785,
+"m": 4300.0,
+"rel": "none",
+"wide": false
+},
+"Daimler|SP250 Dart|1959-1964": {
+"i": 2287,
+"cn": 42043,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Daimler|V8 250|1962-1969": {
+"i": 2288,
+"cn": 19654,
+"n": 7,
+"amb": 0,
+"med": 30335,
+"q1": 27075,
+"q3": 40788,
+"m": 27300.0,
+"rel": "low",
+"wide": false,
+"dev": 0.389
+},
+"Daimler|Double Six|1972-1997": {
+"i": 2289,
+"cn": 10252,
+"n": 13,
+"amb": 0,
+"med": 18183,
+"q1": 14959,
+"q3": 30286,
+"m": 16400.0,
+"rel": "none",
+"wide": true
+},
+"Daimler|Sovereign|1966-1987": {
+"i": 2290,
+"cn": 10252,
+"n": 1,
+"amb": 0,
+"med": 28736,
+"q1": 28736,
+"q3": 28736,
+"m": 25900.0,
+"rel": "none",
+"wide": false
+},
+"Daimler|DS420 Limousine|1968-1992": {
+"i": 2291,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Datsun|1600 Roadster (Fairlady)|1965-1970": {
+"i": 2292,
+"cn": 21592,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"DKW|3=6|1953-1959": {
+"i": 2293,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"DKW|Auto Union 1000|1957-1963": {
+"i": 2294,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Dodge|Challenger R/T Hemi|1971-1971": {
+"i": 2295,
+"cn": 215094,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Dodge|Charger Super Bee Hemi|1971-1971": {
+"i": 2296,
+"cn": 189567,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Donkervoort|S8|1984-1994": {
+"i": 2297,
+"cn": 40081,
+"n": 2,
+"amb": 0,
+"med": 35270,
+"q1": 35270,
+"q3": 35271,
+"m": 31800.0,
+"rel": "none",
+"wide": false
+},
+"Facel Vega|FV|1954-1956": {
+"i": 2298,
+"cn": 75064,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Facel Vega|FV2|1956-1957": {
+"i": 2299,
+"cn": 131424,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|250 GT California|1960-1963": {
+"i": 2300,
+"cn": 11160410,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|375 MM|1953-1954": {
+"i": 2301,
+"cn": 4836177,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|250 GT Tour de France|1956-1959": {
+"i": 2302,
+"cn": 4464164,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|340 MM|1952-1953": {
+"i": 2303,
+"cn": 4464164,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|250 GT Cabriolet|1957-1959": {
+"i": 2304,
+"cn": 4092150,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|166 MM Barchetta|1948-1950": {
+"i": 2305,
+"cn": 3720137,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|F50|1995-1997": {
+"i": 2306,
+"cn": 3720137,
+"n": 2,
+"amb": 0,
+"med": 10867380,
+"q1": 10836949,
+"q3": 10897812,
+"m": 9790400.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|212 Export|1951-1953": {
+"i": 2307,
+"cn": 2976109,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|410 Superamerica|1956-1959": {
+"i": 2308,
+"cn": 2083276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|365 California|1966-1967": {
+"i": 2309,
+"cn": 1934471,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|250 GT Interim|1959-1959": {
+"i": 2310,
+"cn": 1636860,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|250 GT Boano/Ellena|1956-1958": {
+"i": 2311,
+"cn": 523702,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|250 GT PF Coupe|1958-1960": {
+"i": 2312,
+"cn": 378510,
+"n": 4,
+"amb": 0,
+"med": 645657,
+"q1": 625000,
+"q3": 690896,
+"m": 581700.0,
+"rel": "low",
+"wide": false,
+"dev": 0.537
+},
+"Ferrari|Dino 206 GT|1967-1969": {
+"i": 2313,
+"cn": 253321,
+"n": 2,
+"amb": 0,
+"med": 821908,
+"q1": 715832,
+"q3": 927983,
+"m": 740500.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|330 America|1963-1964": {
+"i": 2314,
+"cn": 246508,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|F355 GTS|1995-1999": {
+"i": 2315,
+"cn": 87118,
+"n": 21,
+"amb": 0,
+"med": 159484,
+"q1": 143589,
+"q3": 202920,
+"m": 143700.0,
+"rel": "medium",
+"wide": false,
+"p": 143700.0,
+"dev": 0.649
+},
+"Fiat|8V|1952-1954": {
+"i": 2316,
+"cn": 560892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|131 Abarth|1976-1981": {
+"i": 2317,
+"cn": 77177,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|1200 Cabriolet|1959-1963": {
+"i": 2318,
+"cn": 27733,
+"n": 6,
+"amb": 0,
+"med": 28542,
+"q1": 21787,
+"q3": 32611,
+"m": 25700.0,
+"rel": "low",
+"wide": false,
+"dev": -0.073
+},
+"Fiat|Abarth 595|1963-1971": {
+"i": 2319,
+"cn": 44506,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|128 Rally|1971-1975": {
+"i": 2320,
+"cn": 19654,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|500 B Topolino|1948-1949": {
+"i": 2321,
+"cn": 17313,
+"n": 1,
+"amb": 0,
+"med": 12739,
+"q1": 12739,
+"q3": 12739,
+"m": 11500.0,
+"rel": "none",
+"wide": false
+},
+"Fiat|500 C Topolino|1949-1955": {
+"i": 2322,
+"cn": 17416,
+"n": 4,
+"amb": 0,
+"med": 11386,
+"q1": 11303,
+"q3": 12739,
+"m": 10300.0,
+"rel": "low",
+"wide": false,
+"dev": -0.409
+},
+"Fiat|1100/103|1953-1960": {
+"i": 2323,
+"cn": 12575,
+"n": 2,
+"amb": 0,
+"med": 22381,
+"q1": 19899,
+"q3": 24863,
+"m": 20200.0,
+"rel": "none",
+"wide": false
+},
+"Ford|GT40|1964-1969": {
+"i": 2324,
+"cn": 6324232,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Mustang GT Hardtop|1965-1968": {
+"i": 2325,
+"cn": 46135,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Cortina Mk1 Lotus|1963-1966": {
+"i": 2326,
+"cn": 53271,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Escort Mk1 Mexico|1970-1974": {
+"i": 2327,
+"cn": 38974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Zephyr Mk2|1956-1962": {
+"i": 2328,
+"cn": 18095,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Cortina Mk2 1600E|1967-1970": {
+"i": 2329,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Zephyr Mk1|1951-1956": {
+"i": 2330,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Cortina Mk3 2000E|1970-1976": {
+"i": 2331,
+"cn": 12299,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Anglia 105E|1959-1967": {
+"i": 2332,
+"cn": 11276,
+"n": 2,
+"amb": 0,
+"med": 14426,
+"q1": 13537,
+"q3": 15315,
+"m": 13000.0,
+"rel": "none",
+"wide": false
+},
+"Ford|Capri 1.6 GT|1969-1986": {
+"i": 2333,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Granada Mk1 3.0 Ghia|1972-1977": {
+"i": 2334,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Anglia 100E|1953-1959": {
+"i": 2335,
+"cn": 9227,
+"n": 1,
+"amb": 0,
+"med": 15315,
+"q1": 15315,
+"q3": 15315,
+"m": 13800.0,
+"rel": "none",
+"wide": false
+},
+"Ford|Consul Mk1|1951-1956": {
+"i": 2336,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Gordini|T24S|1952-1956": {
+"i": 2337,
+"cn": 1636860,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Gordini|T11|1950-1952": {
+"i": 2338,
+"cn": 560892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Healey|Silverstone|1949-1950": {
+"i": 2339,
+"cn": 123547,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Healey|Tickford|1951-1954": {
+"i": 2340,
+"cn": 41560,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|S600|1964-1966": {
+"i": 2341,
+"cn": 49756,
+"n": 3,
+"amb": 0,
+"med": 42589,
+"q1": 40536,
+"q3": 78692,
+"m": 38400.0,
+"rel": "low",
+"wide": false,
+"dev": -0.228
+},
+"Honda|S800|1966-1970": {
+"i": 2342,
+"cn": 36292,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|N600|1967-1972": {
+"i": 2343,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|N360|1967-1972": {
+"i": 2344,
+"cn": 8535,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Z600|1970-1974": {
+"i": 2345,
+"cn": 15742,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Beat|1991-1996": {
+"i": 2346,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Isdera|Commendatore 112I|1993-1993": {
+"i": 2347,
+"cn": 343197,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Iso Rivolta|Grifo|1965-1974": {
+"i": 2348,
+"cn": 273953,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Iso Rivolta|IR 300|1962-1970": {
+"i": 2349,
+"cn": 118706,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Iso Rivolta|Fidia|1967-1974": {
+"i": 2350,
+"cn": 71953,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|E-Type Lightweight|1963-1964": {
+"i": 2351,
+"cn": 5356997,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|D-Type|1954-1957": {
+"i": 2352,
+"cn": 4017748,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|C-Type|1951-1953": {
+"i": 2353,
+"cn": 2604095,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XJ220 S|1993-1994": {
+"i": 2354,
+"cn": 560892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|E-Type Series 3 V12|1971-1975": {
+"i": 2359,
+"cn": 60502,
+"n": 14,
+"amb": 50,
+"med": 68044,
+"q1": 57970,
+"q3": 76356,
+"m": 61300.0,
+"rel": "medium",
+"wide": false,
+"p": 61000.0,
+"dev": 0.013
+},
+"Jaguar|Mark I|1955-1959": {
+"i": 2360,
+"cn": 25651,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Jaguar|Daimler Double Six|1972-1992": {
+"i": 2361,
+"cn": 15369,
+"n": 7,
+"amb": 0,
+"med": 17590,
+"q1": 13030,
+"q3": 25786,
+"m": 15800.0,
+"rel": "low",
+"wide": false,
+"dev": 0.028
+},
+"Jensen|FF|1966-1971": {
+"i": 2363,
+"cn": 58341,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Silhouette|1976-1979": {
+"i": 2364,
+"cn": 102761,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Delta S4 Stradale|1985-1985": {
+"i": 2365,
+"cn": 378510,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Rally 037|1982-1983": {
+"i": 2366,
+"cn": 308340,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Delta Integrale Edizione Finale|1994-1995": {
+"i": 2367,
+"cn": 101309,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Fulvia Rallye 1.3|1967-1970": {
+"i": 2368,
+"cn": 25651,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Appia|1953-1963": {
+"i": 2369,
+"cn": 18095,
+"n": 22,
+"amb": 0,
+"med": 8896,
+"q1": 7406,
+"q3": 12058,
+"m": 8000.0,
+"rel": "medium",
+"wide": false,
+"p": 8000.0,
+"dev": -0.558
+},
+"Lancia|Thema Turbo|1984-1994": {
+"i": 2370,
+"cn": 10252,
+"n": 9,
+"amb": 0,
+"med": 10293,
+"q1": 10003,
+"q3": 14277,
+"m": 9300.0,
+"rel": "medium",
+"wide": false,
+"p": 9600.0,
+"dev": -0.093
+},
+"Land Rover|Defender 90 V8|1992-1997": {
+"i": 2371,
+"cn": 87118,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Land Rover|Series I|1948-1958": {
+"i": 2372,
+"cn": 22561,
+"n": 6,
+"amb": 0,
+"med": 51248,
+"q1": 42625,
+"q3": 66858,
+"m": 46200.0,
+"rel": "low",
+"wide": false,
+"dev": 1.048
+},
+"Lotus|Mk IX|1955-1955": {
+"i": 2373,
+"cn": 71300,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Eleven|1956-1958": {
+"i": 2375,
+"cn": 128671,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Cortina Mk1|1963-1966": {
+"i": 2376,
+"cn": 58341,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elan Sprint|1971-1973": {
+"i": 2377,
+"cn": 38974,
+"n": 1,
+"amb": 0,
+"med": 32657,
+"q1": 32657,
+"q3": 32657,
+"m": 29400.0,
+"rel": "none",
+"wide": false
+},
+"Lotus|Mk VI|1952-1955": {
+"i": 2378,
+"cn": 69101,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Cortina Mk2|1967-1970": {
+"i": 2379,
+"cn": 37114,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elan M100 SE|1994-1995": {
+"i": 2380,
+"cn": 21533,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elan M100|1989-1995": {
+"i": 2381,
+"cn": 14954,
+"n": 1,
+"amb": 0,
+"med": 11203,
+"q1": 11203,
+"q3": 11203,
+"m": 10100.0,
+"rel": "none",
+"wide": false
+},
+"Lotus|Eclat|1975-1982": {
+"i": 2382,
+"cn": 12176,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elite Type 75|1974-1982": {
+"i": 2383,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Eclat Excel|1982-1992": {
+"i": 2384,
+"cn": 9227,
+"n": 1,
+"amb": 0,
+"med": 24867,
+"q1": 24867,
+"q3": 24867,
+"m": 22400.0,
+"rel": "none",
+"wide": false
+},
+"Marcos|1800|1963-1966": {
+"i": 2385,
+"cn": 47440,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Marcos|GT|1964-1971": {
+"i": 2386,
+"cn": 24621,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Marcos|Mantula|1984-1993": {
+"i": 2387,
+"cn": 30377,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|450S|1956-1958": {
+"i": 2388,
+"cn": 5952219,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Maserati|300S|1955-1958": {
+"i": 2389,
+"cn": 4612969,
+"n": 1,
+"amb": 2,
+"med": 166992,
+"q1": 166992,
+"q3": 166992,
+"m": 150400.0,
+"rel": "none",
+"wide": false
+},
+"Maserati|150S|1955-1957": {
+"i": 2390,
+"cn": 2380887,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Maserati|A6GCS|1953-1955": {
+"i": 2391,
+"cn": 2232082,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|200S|1955-1957": {
+"i": 2392,
+"cn": 2083276,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Maserati|A6G CS|1947-1950": {
+"i": 2393,
+"cn": 1860068,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|A6G 2000|1954-1957": {
+"i": 2394,
+"cn": 909058,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Matra|Djet|1962-1968": {
+"i": 2395,
+"cn": 53998,
+"n": 2,
+"amb": 0,
+"med": 38596,
+"q1": 37612,
+"q3": 39579,
+"m": 34800.0,
+"rel": "none",
+"wide": false
+},
+"Matra|Rancho|1977-1984": {
+"i": 2396,
+"cn": 16392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|110S Cosmo|1967-1972": {
+"i": 2397,
+"cn": 114605,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|RX-2|1970-1978": {
+"i": 2398,
+"cn": 22561,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|RX-3|1971-1978": {
+"i": 2399,
+"cn": 44506,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"McLaren|F1|1992-1998": {
+"i": 2400,
+"cn": 16740614,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"McLaren|F1 Gtr|1995-1996": {
+"i": 2401,
+"cn": 7440273,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|CLK-GTR|1998-1999": {
+"i": 2402,
+"cn": 3571331,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W201 190E Evo II|1990-1991": {
+"i": 2405,
+"cn": 320448,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W124 E60 AMG|1993-1995": {
+"i": 2406,
+"cn": 71306,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W186 300 Adenauer|1951-1957": {
+"i": 2408,
+"cn": 65528,
+"n": 4,
+"amb": 0,
+"med": 58799,
+"q1": 55681,
+"q3": 113452,
+"m": 53000.0,
+"rel": "none",
+"wide": true
+},
+"Mercedes-Benz|W113 230SL Pagoda|1963-1967": {
+"i": 2409,
+"cn": 83983,
+"n": 7,
+"amb": 0,
+"med": 93396,
+"q1": 81539,
+"q3": 110609,
+"m": 84100.0,
+"rel": "low",
+"wide": false,
+"dev": 0.001
+},
+"Mercedes-Benz|W113 250SL Pagoda|1967-1968": {
+"i": 2410,
+"cn": 79044,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|R129 SL60 AMG|1993-1998": {
+"i": 2411,
+"cn": 51253,
+"n": 1,
+"amb": 0,
+"med": 79649,
+"q1": 79649,
+"q3": 79649,
+"m": 71800.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|R107 420SL|1980-1989": {
+"i": 2412,
+"cn": 42298,
+"n": 5,
+"amb": 0,
+"med": 78516,
+"q1": 44282,
+"q3": 88040,
+"m": 70700.0,
+"rel": "low",
+"wide": false,
+"dev": 0.671
+},
+"Mercedes-Benz|W180 220 S|1956-1959": {
+"i": 2413,
+"cn": 30782,
+"n": 16,
+"amb": 1,
+"med": 50805,
+"q1": 43085,
+"q3": 75607,
+"m": 45800.0,
+"rel": "medium",
+"wide": false,
+"p": 40800.0,
+"dev": 0.488
+},
+"Mercedes-Benz|R107 560SL|1985-1989": {
+"i": 2414,
+"cn": 33382,
+"n": 113,
+"amb": 0,
+"med": 34585,
+"q1": 26765,
+"q3": 44151,
+"m": 31200.0,
+"rel": "medium",
+"wide": false,
+"p": 31200.0,
+"dev": -0.065
+},
+"Mercedes-Benz|W140 600SEL|1991-1998": {
+"i": 2418,
+"cn": 22561,
+"n": 1,
+"amb": 0,
+"med": 20532,
+"q1": 20532,
+"q3": 20532,
+"m": 18500.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|W105 219|1956-1959": {
+"i": 2419,
+"cn": 20501,
+"n": 6,
+"amb": 7,
+"med": 16548,
+"q1": 10216,
+"q3": 59107,
+"m": 14900.0,
+"rel": "none",
+"wide": true
+},
+"Mercedes-Benz|W108 250SE|1965-1968": {
+"i": 2420,
+"cn": 20501,
+"n": 8,
+"amb": 0,
+"med": 67160,
+"q1": 19329,
+"q3": 103254,
+"m": 60500.0,
+"rel": "none",
+"wide": true
+},
+"Mercedes-Benz|W114 250CE|1968-1976": {
+"i": 2421,
+"cn": 16392,
+"n": 2,
+"amb": 1,
+"med": 24522,
+"q1": 23931,
+"q3": 25114,
+"m": 22100.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|W120 180 D|1953-1957": {
+"i": 2422,
+"cn": 20818,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W120 180|1953-1957": {
+"i": 2423,
+"cn": 18875,
+"n": 1,
+"amb": 1,
+"med": 35965,
+"q1": 35965,
+"q3": 35965,
+"m": 32400.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|W124 300E|1984-1997": {
+"i": 2424,
+"cn": 12974,
+"n": 15,
+"amb": 0,
+"med": 15194,
+"q1": 11748,
+"q3": 19451,
+"m": 13700.0,
+"rel": "medium",
+"wide": false,
+"p": 13500.0,
+"dev": 0.056
+},
+"MG|RV8|1992-1995": {
+"i": 2426,
+"cn": 29246,
+"n": 8,
+"amb": 0,
+"med": 28824,
+"q1": 24964,
+"q3": 33367,
+"m": 26000.0,
+"rel": "medium",
+"wide": false,
+"p": 27100.0,
+"dev": -0.111
+},
+"Mini|Cooper S Mk1|1963-1967": {
+"i": 2427,
+"cn": 49204,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Mini|Cooper Mk1|1961-1964": {
+"i": 2428,
+"cn": 33382,
+"n": 2,
+"amb": 1,
+"med": 33317,
+"q1": 29644,
+"q3": 36990,
+"m": 30000.0,
+"rel": "none",
+"wide": false
+},
+"Mini|Cooper S Mk2|1967-1970": {
+"i": 2429,
+"cn": 41020,
+"n": 1,
+"amb": 0,
+"med": 18209,
+"q1": 18209,
+"q3": 18209,
+"m": 16400.0,
+"rel": "none",
+"wide": false
+},
+"Mini|Cooper Mk2 (998)|1967-1969": {
+"i": 2430,
+"cn": 26206,
+"n": 2,
+"amb": 0,
+"med": 27196,
+"q1": 25691,
+"q3": 28702,
+"m": 24500.0,
+"rel": "none",
+"wide": false
+},
+"Mini|Cooper S Mk3|1970-1971": {
+"i": 2431,
+"cn": 33855,
+"n": 1,
+"amb": 1,
+"med": 9538,
+"q1": 9538,
+"q3": 9538,
+"m": 8600.0,
+"rel": "none",
+"wide": false
+},
+"Mini|Moke|1964-1993": {
+"i": 2432,
+"cn": 20042,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|40th Anniversary|1999-1999": {
+"i": 2433,
+"cn": 22561,
+"n": 0,
+"amb": 4,
+"rel": "none"
+},
+"Mini|Clubman|1969-1980": {
+"i": 2434,
+"cn": 16392,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Mini|Clubman 1275 GT|1969-1980": {
+"i": 2435,
+"cn": 16392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|1275 GT|1969-1980": {
+"i": 2436,
+"cn": 15369,
+"n": 1,
+"amb": 2,
+"med": 21972,
+"q1": 21972,
+"q3": 21972,
+"m": 19800.0,
+"rel": "none",
+"wide": false
+},
+"Mini|City|1980-1988": {
+"i": 2437,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|850|1959-1967": {
+"i": 2438,
+"cn": 10252,
+"n": 4,
+"amb": 1,
+"med": 17028,
+"q1": 13078,
+"q3": 21517,
+"m": 15300.0,
+"rel": "low",
+"wide": false,
+"dev": 0.492
+},
+"Mini|Clubman Estate|1969-1980": {
+"i": 2439,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|Mayfair|1982-1996": {
+"i": 2440,
+"cn": 7103,
+"n": 1,
+"amb": 7,
+"med": 5354,
+"q1": 5354,
+"q3": 5354,
+"m": 4800.0,
+"rel": "none",
+"wide": false
+},
+"Mitsubishi|Starion Turbo|1982-1989": {
+"i": 2441,
+"cn": 15369,
+"n": 1,
+"amb": 0,
+"med": 20256,
+"q1": 20256,
+"q3": 20256,
+"m": 18200.0,
+"rel": "none",
+"wide": false
+},
+"Mitsubishi|Galant VR-4|1987-1992": {
+"i": 2442,
+"cn": 14346,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Monteverdi|Hai 450 SS|1970-1973": {
+"i": 2443,
+"cn": 315263,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Monteverdi|High Speed 375 C|1968-1973": {
+"i": 2444,
+"cn": 121192,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Nissan|240Z|1969-1973": {
+"i": 2445,
+"cn": 36925,
+"n": 5,
+"amb": 1,
+"med": 38112,
+"q1": 29070,
+"q3": 60903,
+"m": 34300.0,
+"rel": "none",
+"wide": true
+},
+"Nissan|260Z|1973-1978": {
+"i": 2446,
+"cn": 26681,
+"n": 2,
+"amb": 1,
+"med": 39236,
+"q1": 37803,
+"q3": 40670,
+"m": 35300.0,
+"rel": "none",
+"wide": false
+},
+"Nissan|280Z|1975-1978": {
+"i": 2447,
+"cn": 24621,
+"n": 5,
+"amb": 0,
+"med": 37372,
+"q1": 35015,
+"q3": 37803,
+"m": 33700.0,
+"rel": "low",
+"wide": false,
+"dev": 0.369
+},
+"Nissan|200SX (S14)|1993-1998": {
+"i": 2448,
+"cn": 18875,
+"n": 2,
+"amb": 0,
+"med": 3028,
+"q1": 2893,
+"q3": 3164,
+"m": 2700.0,
+"rel": "none",
+"wide": false
+},
+"Nissan|200SX (S13)|1988-1994": {
+"i": 2449,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Nissan|Primera GT P10|1991-1995": {
+"i": 2450,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"OSCA|MT4|1948-1956": {
+"i": 2451,
+"cn": 414231,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Plymouth|Hemi 'CUDA|1970-1971": {
+"i": 2452,
+"cn": 348103,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Plymouth|Road Runner Superbird|1970-1970": {
+"i": 2453,
+"cn": 215616,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Plymouth|AAR 'CUDA|1970-1970": {
+"i": 2454,
+"cn": 107980,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Plymouth|GTX Hemi|1969-1971": {
+"i": 2455,
+"cn": 137408,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Pontiac|GTO The Judge|1969-1971": {
+"i": 2456,
+"cn": 85392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Pontiac|Tempest Lemans GTO Convertible|1965-1965": {
+"i": 2457,
+"cn": 69101,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|RUF CTR Yellowbird|1987-1989": {
+"i": 2458,
+"cn": 2232082,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|356 A 1500 GS Carrera GT|1957-1958": {
+"i": 2459,
+"cn": 456070,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|356 Pre-A|1948-1955": {
+"i": 2460,
+"cn": 144020,
+"n": 1,
+"amb": 0,
+"med": 70237,
+"q1": 70237,
+"q3": 70237,
+"m": 63300.0,
+"rel": "none",
+"wide": false
+},
+"Porsche|356 B T5 Roadster|1959-1961": {
+"i": 2461,
+"cn": 205392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|356 A Cabriolet|1955-1959": {
+"i": 2462,
+"cn": 164501,
+"n": 8,
+"amb": 0,
+"med": 143938,
+"q1": 110841,
+"q3": 189064,
+"m": 129700.0,
+"rel": "medium",
+"wide": false,
+"p": 141300.0,
+"dev": -0.212
+},
+"Porsche|930 Turbo SE (factory flat-nose)|1987-1989": {
+"i": 2463,
+"cn": 283773,
+"n": 0,
+"amb": 0,
+"rel": "none",
+"why": "normal 930s, not the flat-nose"
+},
+"Porsche|914 2.0 (VW-Porsche)|1972-1974": {
+"i": 2465,
+"cn": 28733,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Clio 16V|1991-1998": {
+"i": 2466,
+"cn": 13323,
+"n": 11,
+"amb": 0,
+"med": 11120,
+"q1": 7938,
+"q3": 15052,
+"m": 10000.0,
+"rel": "medium",
+"wide": false,
+"p": 11100.0,
+"dev": -0.249
+},
+"Renault|16 TS|1965-1980": {
+"i": 2467,
+"cn": 9227,
+"n": 3,
+"amb": 10,
+"med": 36366,
+"q1": 14024,
+"q3": 55430,
+"m": 32800.0,
+"rel": "none",
+"wide": true
+},
+"Renault|4 GTL|1961-1992": {
+"i": 2468,
+"cn": 3499,
+"n": 2,
+"amb": 1,
+"med": 4574,
+"q1": 3941,
+"q3": 5208,
+"m": 4100.0,
+"rel": "none",
+"wide": false
+},
+"Rover|P5 3.5 Coupe|1967-1973": {
+"i": 2469,
+"cn": 15369,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rover|P3 60/75|1948-1949": {
+"i": 2470,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rover|P4 105R|1957-1959": {
+"i": 2472,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rover|P4 75|1950-1959": {
+"i": 2474,
+"cn": 6041,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|99 EMS|1972-1978": {
+"i": 2475,
+"cn": 20501,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|900 Aero|1993-1998": {
+"i": 2477,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|900 Carlsson|1989-1991": {
+"i": 2478,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|9000 Carlsson|1989-1991": {
+"i": 2479,
+"cn": 10763,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|9000 Aero|1993-1998": {
+"i": 2480,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|99 Combi Coupe|1974-1984": {
+"i": 2481,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|900 Convertible|1986-1993": {
+"i": 2482,
+"cn": 7103,
+"n": 4,
+"amb": 0,
+"med": 19848,
+"q1": 18908,
+"q3": 33453,
+"m": 17900.0,
+"rel": "low",
+"wide": false,
+"dev": 1.52
+},
+"Saab|96 Two-Stroke|1960-1968": {
+"i": 2483,
+"cn": 7103,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"SEAT|124 Sport 1800|1975-1980": {
+"i": 2484,
+"cn": 12299,
+"n": 2,
+"amb": 0,
+"med": 9428,
+"q1": 8998,
+"q3": 9857,
+"m": 8500.0,
+"rel": "none",
+"wide": false
+},
+"SEAT|850 Sport Coupe|1967-1973": {
+"i": 2485,
+"cn": 10252,
+"n": 5,
+"amb": 0,
+"med": 5683,
+"q1": 3945,
+"q3": 14368,
+"m": 5100.0,
+"rel": "none",
+"wide": true
+},
+"SEAT|600|1957-1973": {
+"i": 2486,
+"cn": 5515,
+"n": 5,
+"amb": 0,
+"med": 6022,
+"q1": 5384,
+"q3": 6522,
+"m": 5400.0,
+"rel": "low",
+"wide": false,
+"dev": -0.021
+},
+"Subaru|Impreza 22B STI|1998-1999": {
+"i": 2487,
+"cn": 121192,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|Impreza WRX STI Version V|1998-1999": {
+"i": 2488,
+"cn": 32830,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|Legacy RS Turbo|1989-1994": {
+"i": 2489,
+"cn": 16392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|Legacy GT-B|1996-1999": {
+"i": 2490,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|XT6|1988-1991": {
+"i": 2491,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|Legacy GT|1989-1999": {
+"i": 2492,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Sunbeam|Rapier|1955-1967": {
+"i": 2494,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Sunbeam|Talbot 90|1948-1957": {
+"i": 2495,
+"cn": 6041,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Talbot|Sunbeam Lotus|1979-1981": {
+"i": 2496,
+"cn": 35901,
+"n": 4,
+"amb": 0,
+"med": 34248,
+"q1": 33384,
+"q3": 38329,
+"m": 30900.0,
+"rel": "low",
+"wide": false,
+"dev": -0.139
+},
+"Talbot|Matra Murena|1980-1983": {
+"i": 2497,
+"cn": 8707,
+"n": 1,
+"amb": 0,
+"med": 15503,
+"q1": 15503,
+"q3": 15503,
+"m": 14000.0,
+"rel": "none",
+"wide": false
+},
+"Talbot-Lago|T26 Grand Sport|1947-1955": {
+"i": 2498,
+"cn": 829746,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Talbot-Lago|T26 Record|1947-1955": {
+"i": 2499,
+"cn": 343197,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|2000GT|1967-1970": {
+"i": 2500,
+"cn": 909058,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|MR2 SW20|1989-1999": {
+"i": 2501,
+"cn": 17704,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Supra Mk2|1981-1986": {
+"i": 2502,
+"cn": 15369,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Triumph|Vitesse 2 Litre|1966-1971": {
+"i": 2504,
+"cn": 14346,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf Rallye G60|1989-1991": {
+"i": 2505,
+"cn": 47440,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Type 2 T1 Bus|1950-1967": {
+"i": 2506,
+"cn": 51818,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Volkswagen|Transporter T1|1950-1967": {
+"i": 2507,
+"cn": 44506,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Type 2 T2 Bus|1967-1979": {
+"i": 2508,
+"cn": 32830,
+"n": 94,
+"amb": 10,
+"med": 26848,
+"q1": 19123,
+"q3": 33824,
+"m": 24200.0,
+"rel": "medium",
+"wide": false,
+"p": 24200.0,
+"dev": -0.263
+},
+"Volkswagen|Golf GTI Mk1 Campaign|1983": {
+"i": 2509,
+"cn": 25057,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Beetle 1200 Oval|1953-1957": {
+"i": 2510,
+"cn": 24621,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Corrado Storm|1994-1995": {
+"i": 2511,
+"cn": 24621,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf Mk1|1974": {
+"i": 2517,
+"cn": 15369,
+"n": 28,
+"amb": 0,
+"med": 7242,
+"q1": 6011,
+"q3": 9894,
+"m": 6500.0,
+"rel": "medium",
+"wide": false,
+"p": 6500.0,
+"dev": -0.577
+},
+"Volkswagen|Beetle 1600|1970-1979": {
+"i": 2518,
+"cn": 13323,
+"n": 8,
+"amb": 23,
+"med": 11276,
+"q1": 9884,
+"q3": 18515,
+"m": 10200.0,
+"rel": "medium",
+"wide": false,
+"p": 11200.0,
+"dev": -0.234
+},
+"Volkswagen|Golf III VR6 2.8|1991-1997": {
+"i": 2519,
+"cn": 12299,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Scirocco Mk2 16V|1986-1992": {
+"i": 2520,
+"cn": 12299,
+"n": 1,
+"amb": 0,
+"med": 26251,
+"q1": 26251,
+"q3": 26251,
+"m": 23600.0,
+"rel": "none",
+"wide": false
+},
+"Volkswagen|Beetle 1300|1965-1985": {
+"i": 2521,
+"cn": 11276,
+"n": 38,
+"amb": 22,
+"med": 12846,
+"q1": 9684,
+"q3": 21559,
+"m": 11600.0,
+"rel": "medium",
+"wide": true,
+"p": 11600.0,
+"dev": 0.029
+},
+"Volkswagen|Scirocco Mk2 GTX|1981-1992": {
+"i": 2523,
+"cn": 10252,
+"n": 3,
+"amb": 0,
+"med": 10980,
+"q1": 6898,
+"q3": 11608,
+"m": 9900.0,
+"rel": "low",
+"wide": false,
+"dev": -0.034
+},
+"Volkswagen|Vento VR6|1992-1998": {
+"i": 2525,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Passat B3 VR6|1991-1993": {
+"i": 2526,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Passat B2 GT|1980-1988": {
+"i": 2528,
+"cn": 6041,
+"n": 1,
+"amb": 0,
+"med": 7521,
+"q1": 7521,
+"q3": 7521,
+"m": 6800.0,
+"rel": "none",
+"wide": false
+},
+"Volvo|850 R|1996-1997": {
+"i": 2529,
+"cn": 17313,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|Amazon 122S Sport|1961-1970": {
+"i": 2530,
+"cn": 16529,
+"n": 7,
+"amb": 6,
+"med": 12017,
+"q1": 4310,
+"q3": 13504,
+"m": 10800.0,
+"rel": "none",
+"wide": true
+},
+"Volvo|242 GT|1978-1981": {
+"i": 2531,
+"cn": 17416,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|122S Amazon|1956-1970": {
+"i": 2532,
+"cn": 16392,
+"n": 8,
+"amb": 6,
+"med": 12390,
+"q1": 7144,
+"q3": 16524,
+"m": 11200.0,
+"rel": "none",
+"wide": true
+},
+"Volvo|780 Bertone|1985-1990": {
+"i": 2533,
+"cn": 19265,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|850 T-5R|1994-1997": {
+"i": 2534,
+"cn": 17704,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Volvo|240 Turbo Estate|1984-1993": {
+"i": 2535,
+"cn": 12299,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|140 Series|1966-1974": {
+"i": 2536,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|240 Series|1974-1993": {
+"i": 2537,
+"cn": 6041,
+"n": 5,
+"amb": 0,
+"med": 10103,
+"q1": 8039,
+"q3": 12145,
+"m": 9100.0,
+"rel": "low",
+"wide": false,
+"dev": 0.506
+},
+"Volvo|760 Series|1982-1990": {
+"i": 2538,
+"cn": 5000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|850 Series|1991-1997": {
+"i": 2540,
+"cn": 4000,
+"n": 4,
+"amb": 1,
+"med": 6179,
+"q1": 5557,
+"q3": 10585,
+"m": 5600.0,
+"rel": "low",
+"wide": false,
+"dev": 0.4
+},
+"Alfa Romeo|8C 2300 Monza|1931-1934": {
+"i": 2541,
+"cn": 5952219,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|DB2|1950-1953": {
+"i": 2542,
+"cn": 100080,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|DB2/4|1953-1957": {
+"i": 2543,
+"cn": 189567,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|DB2/4 Mk III|1957-1959": {
+"i": 2544,
+"cn": 202376,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|DB4|1958-1963": {
+"i": 2545,
+"cn": 506638,
+"n": 1,
+"amb": 3,
+"med": 333977,
+"q1": 333977,
+"q3": 333977,
+"m": 300900.0,
+"rel": "none",
+"wide": false
+},
+"Aston Martin|DB5 Convertible|1963-1965": {
+"i": 2547,
+"cn": 632322,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS4 B5 Avant|1999-2001": {
+"i": 2549,
+"cn": 56895,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS4 B7 Avant|2006-2008": {
+"i": 2550,
+"cn": 38974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|250 GTO|1962-1964": {
+"i": 2551,
+"cn": 35713310,
+"n": 1,
+"amb": 0,
+"med": 216526,
+"q1": 216526,
+"q3": 216526,
+"m": 195100.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|365 GTC/4|1971-1973": {
+"i": 2552,
+"cn": 205392,
+"n": 1,
+"amb": 0,
+"med": 200252,
+"q1": 200252,
+"q3": 200252,
+"m": 180400.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|365 GTS/4 Daytona Spider|1969-1973": {
+"i": 2553,
+"cn": 1591400,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|500 L|1968-1972": {
+"i": 2555,
+"cn": 11276,
+"n": 3,
+"amb": 0,
+"med": 8469,
+"q1": 6500,
+"q3": 8482,
+"m": 7600.0,
+"rel": "low",
+"wide": false,
+"dev": -0.326
+},
+"Ford|Capri RS3100|1973-1974": {
+"i": 2556,
+"cn": 69101,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Escort Mk2 RS2000|1975-1980": {
+"i": 2557,
+"cn": 33382,
+"n": 2,
+"amb": 0,
+"med": 31140,
+"q1": 30217,
+"q3": 32062,
+"m": 28100.0,
+"rel": "none",
+"wide": false
+},
+"Ford|GT|2005-2006": {
+"i": 2558,
+"cn": 557170,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|RS200|1984-1986": {
+"i": 2559,
+"cn": 192343,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Sierra RS500 Cosworth|1987-1988": {
+"i": 2560,
+"cn": 122732,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Integra Type R DC2|1995-2001": {
+"i": 2561,
+"cn": 26590,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|NSX Type R|1992-1995": {
+"i": 2562,
+"cn": 200923,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|NSX Type R (2nd)|2002-2003": {
+"i": 2563,
+"cn": 588700,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XJ-S V12 HE|1981-1991": {
+"i": 2564,
+"cn": 26681,
+"n": 0,
+"amb": 1,
+"rel": "none",
+"why": "mixed with the six-cylinder 4.0"
+},
+"Jaguar|XK120|1948-1954": {
+"i": 2566,
+"cn": 93100,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XK120 DHC|1953-1954": {
+"i": 2567,
+"cn": 97984,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XK120 FHC|1951-1954": {
+"i": 2568,
+"cn": 82577,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XK120 OTS|1948-1954": {
+"i": 2569,
+"cn": 92405,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lamborghini|Countach 25th Anniversary|1988-1990": {
+"i": 2570,
+"cn": 658209,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|RX-7 FD Spirit R|1999-2002": {
+"i": 2571,
+"cn": 76923,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W111 280SE 3.5 Cabriolet|1969-1971": {
+"i": 2572,
+"cn": 266639,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W198 300SL Gullwing|1954-1957": {
+"i": 2573,
+"cn": 1666507,
+"n": 2,
+"amb": 1,
+"med": 1496340,
+"q1": 1399804,
+"q3": 1592876,
+"m": 1348100.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|W201 190E 2.3-16 Cosworth|1984-1988": {
+"i": 2575,
+"cn": 28733,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911|1964": {
+"i": 2576,
+"cn": 109530,
+"n": 7,
+"amb": 1,
+"med": 127870,
+"q1": 84682,
+"q3": 143006,
+"m": 115200.0,
+"rel": "low",
+"wide": false,
+"dev": 0.052
+},
+"Porsche|911 GT2 997|2007-2009": {
+"i": 2577,
+"cn": 276822,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 GT3 991|2013-2016": {
+"i": 2578,
+"cn": 150612,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 GT3 997|2006-2009": {
+"i": 2579,
+"cn": 137408,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 R 991|2016-2016": {
+"i": 2580,
+"cn": 416992,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 Turbo S 997|2010-2013": {
+"i": 2581,
+"cn": 113209,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|Carrera GT|2003-2006": {
+"i": 2582,
+"cn": 2900000,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"TVR|Cerbera Speed 12|1997-2000": {
+"i": 2583,
+"cn": 486892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alpine|A110 1300 S|1971-1977": {
+"i": 2584,
+"cn": 71698,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Facel Vega|HK500|1958-1961": {
+"i": 2585,
+"cn": 125414,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Matra|M530|1967-1973": {
+"i": 2586,
+"cn": 11786,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 GT3 RS 991|2015-2016": {
+"i": 2587,
+"cn": 200284,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 GT2 RS 991|2017-2019": {
+"i": 2588,
+"cn": 387687,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Stratos HF Stradale|1973-1975": {
+"i": 2589,
+"cn": 343197,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 GT1 Straßenversion|1996-1997": {
+"i": 2590,
+"cn": 4092150,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|Lagonda Series 1|1974-1976": {
+"i": 2591,
+"cn": 165421,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS4 Cabriolet 4.2 FSI Quattro|2006-2008": {
+"i": 2592,
+"cn": 41560,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 Sport Classic Coupe|2009-2010": {
+"i": 2593,
+"cn": 241826,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alpina|B12 6.0|1998-2001": {
+"i": 2594,
+"cn": 65528,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|2CV Sahara|1960-1971": {
+"i": 2595,
+"cn": 90244,
+"n": 2,
+"amb": 0,
+"med": 89268,
+"q1": 79705,
+"q3": 98830,
+"m": 80400.0,
+"rel": "none",
+"wide": false
+},
+"Alfa Romeo|8C Competizione|2007-2010": {
+"i": 2598,
+"cn": 276822,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|8C Spider|2009-2011": {
+"i": 2599,
+"cn": 332600,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Brera V6|2005-2010": {
+"i": 2600,
+"cn": 14346,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Giulia Quadrifoglio|2016-2020": {
+"i": 2601,
+"cn": 47880,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|GTV V6|1995-2005": {
+"i": 2603,
+"cn": 12176,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|DB7 Vantage|1999-2003": {
+"i": 2605,
+"cn": 34879,
+"n": 17,
+"amb": 0,
+"med": 44754,
+"q1": 35709,
+"q3": 50461,
+"m": 40300.0,
+"rel": "medium",
+"wide": false,
+"p": 38500.0,
+"dev": 0.155
+},
+"Aston Martin|DB9 Volante|2004-2016": {
+"i": 2606,
+"cn": 52547,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|V8 Vantage 4.3|2005-2012": {
+"i": 2607,
+"cn": 41020,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|V8 Vantage S|2011-2018": {
+"i": 2608,
+"cn": 54150,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|A4 B5|1994-2001": {
+"i": 2609,
+"cn": 5515,
+"n": 3,
+"amb": 0,
+"med": 6603,
+"q1": 2368,
+"q3": 9911,
+"m": 5900.0,
+"rel": "none",
+"wide": true
+},
+"Audi|A6 C4|1994-1997": {
+"i": 2610,
+"cn": 6570,
+"n": 1,
+"amb": 0,
+"med": 10848,
+"q1": 10848,
+"q3": 10848,
+"m": 9800.0,
+"rel": "none",
+"wide": false
+},
+"Audi|A6 C5|1997-2004": {
+"i": 2611,
+"cn": 7103,
+"n": 24,
+"amb": 0,
+"med": 4256,
+"q1": 3436,
+"q3": 6512,
+"m": 3800.0,
+"rel": "medium",
+"wide": false,
+"p": 3800.0,
+"dev": -0.465
+},
+"Audi|R8 V8|2006-2015": {
+"i": 2612,
+"cn": 64812,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS6 C5|2002-2004": {
+"i": 2613,
+"cn": 27353,
+"n": 5,
+"amb": 0,
+"med": 35019,
+"q1": 28005,
+"q3": 35959,
+"m": 31500.0,
+"rel": "low",
+"wide": false,
+"dev": 0.152
+},
+"Audi|RS6 C6 Avant|2008-2010": {
+"i": 2614,
+"cn": 38974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|S4 B5 Avant|1997-2001": {
+"i": 2615,
+"cn": 24621,
+"n": 6,
+"amb": 0,
+"med": 23410,
+"q1": 19761,
+"q3": 35039,
+"m": 21100.0,
+"rel": "low",
+"wide": false,
+"dev": -0.143
+},
+"Audi|S6 C4|1994-1997": {
+"i": 2616,
+"cn": 15369,
+"n": 1,
+"amb": 0,
+"med": 16257,
+"q1": 16257,
+"q3": 16257,
+"m": 14600.0,
+"rel": "none",
+"wide": false
+},
+"Audi|TT 8N Quattro|1998-2006": {
+"i": 2617,
+"cn": 9227,
+"n": 3,
+"amb": 0,
+"med": 10362,
+"q1": 7922,
+"q3": 43401,
+"m": 9300.0,
+"rel": "none",
+"wide": true
+},
+"Audi|TT RS 8J|2009-2014": {
+"i": 2618,
+"cn": 41020,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Mulsanne|2010-2020": {
+"i": 2619,
+"cn": 102761,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|Z3 M Coupe|1998-2002": {
+"i": 2622,
+"cn": 45240,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|Xantia Activa V6|1994-2001": {
+"i": 2624,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|XM V6|1989-2000": {
+"i": 2625,
+"cn": 8108,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Ferrari|456 GTA|1996-1997": {
+"i": 2626,
+"cn": 83278,
+"n": 5,
+"amb": 0,
+"med": 75337,
+"q1": 73630,
+"q3": 82377,
+"m": 67900.0,
+"rel": "low",
+"wide": false,
+"dev": -0.185
+},
+"Ferrari|456M GTA|1998-2003": {
+"i": 2627,
+"cn": 83997,
+"n": 15,
+"amb": 0,
+"med": 72553,
+"q1": 65259,
+"q3": 81735,
+"m": 65400.0,
+"rel": "medium",
+"wide": false,
+"p": 71600.0,
+"dev": -0.221
+},
+"Ferrari|458 Spider|2011-2015": {
+"i": 2628,
+"cn": 227733,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|488 GTB|2015-2019": {
+"i": 2629,
+"cn": 218672,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|488 Spider|2015-2019": {
+"i": 2630,
+"cn": 250320,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|F430 Scuderia|2007-2009": {
+"i": 2631,
+"cn": 241826,
+"n": 0,
+"amb": 25,
+"rel": "none"
+},
+"Ferrari|F430 Spider|2005-2009": {
+"i": 2632,
+"cn": 138918,
+"n": 55,
+"amb": 0,
+"med": 131615,
+"q1": 117958,
+"q3": 146360,
+"m": 118600.0,
+"rel": "medium",
+"wide": false,
+"p": 118600.0,
+"dev": -0.146
+},
+"Honda|Accord Type R|1998-2002": {
+"i": 2635,
+"cn": 15369,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|CR-X del Sol|1992-1997": {
+"i": 2636,
+"cn": 6041,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|NSX NA1|1991-2002": {
+"i": 2637,
+"cn": 92324,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|NSX NA2|2002-2005": {
+"i": 2638,
+"cn": 107704,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|NSX 2nd Gen|2016-2020": {
+"i": 2639,
+"cn": 120722,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XJR 4.0 Supercharged|1994-1997": {
+"i": 2640,
+"cn": 18444,
+"n": 1,
+"amb": 0,
+"med": 27697,
+"q1": 27697,
+"q3": 27697,
+"m": 25000.0,
+"rel": "none",
+"wide": false
+},
+"Lamborghini|Diablo SV|1995-1998": {
+"i": 2641,
+"cn": 239695,
+"n": 1,
+"amb": 3,
+"med": 571248,
+"q1": 571248,
+"q3": 571248,
+"m": 514600.0,
+"rel": "none",
+"wide": false
+},
+"Lancia|Dedra Integrale|1991-1996": {
+"i": 2642,
+"cn": 20501,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elise 111R|2004-2011": {
+"i": 2644,
+"cn": 32830,
+"n": 2,
+"amb": 0,
+"med": 37636,
+"q1": 37377,
+"q3": 37894,
+"m": 33900.0,
+"rel": "none",
+"wide": false
+},
+"Lotus|Elise 111S|1999-2001": {
+"i": 2645,
+"cn": 29757,
+"n": 3,
+"amb": 2,
+"med": 33354,
+"q1": 26803,
+"q3": 50347,
+"m": 30000.0,
+"rel": "low",
+"wide": false,
+"dev": 0.008
+},
+"Lotus|Elise 340R|2000": {
+"i": 2646,
+"cn": 74083,
+"n": 1,
+"amb": 2,
+"med": 32459,
+"q1": 32459,
+"q3": 32459,
+"m": 29200.0,
+"rel": "none",
+"wide": false
+},
+"Lotus|Elise Sport 190|1998-2000": {
+"i": 2648,
+"cn": 51818,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Exige S2|2004-2011": {
+"i": 2650,
+"cn": 40081,
+"n": 2,
+"amb": 0,
+"med": 54630,
+"q1": 49269,
+"q3": 59990,
+"m": 49200.0,
+"rel": "none",
+"wide": false
+},
+"Mazda|MX-5 Mk1 NA Special|1991-1997": {
+"i": 2652,
+"cn": 20501,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Mazda|MX-5 NC|2005-2015": {
+"i": 2655,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|MX-5 ND|2015-2020": {
+"i": 2656,
+"cn": 20976,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|C63 AMG W204|2007-2014": {
+"i": 2658,
+"cn": 33855,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|CLK 320 Coupe|1997-2002": {
+"i": 2659,
+"cn": 12575,
+"n": 7,
+"amb": 0,
+"med": 9507,
+"q1": 7180,
+"q3": 11015,
+"m": 8600.0,
+"rel": "low",
+"wide": false,
+"dev": -0.316
+},
+"Mercedes-Benz|E63 AMG W212|2009-2016": {
+"i": 2660,
+"cn": 31882,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|G-Class 300GD|1979-2001": {
+"i": 2661,
+"cn": 34131,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W124 300CE Cabriolet|1991-1997": {
+"i": 2664,
+"cn": 20501,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"MG|TF|2002-2005": {
+"i": 2665,
+"cn": 8171,
+"n": 30,
+"amb": 2,
+"med": 7092,
+"q1": 5061,
+"q3": 8120,
+"m": 6400.0,
+"rel": "medium",
+"wide": false,
+"p": 6400.0,
+"dev": -0.217
+},
+"Mitsubishi|Lancer Evo VIII|2003-2005": {
+"i": 2667,
+"cn": 26971,
+"n": 0,
+"amb": 11,
+"rel": "none"
+},
+"Mitsubishi|Lancer Evolution TME|1999-2000": {
+"i": 2668,
+"cn": 61941,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mitsubishi|Lancer Evolution V|1998-1999": {
+"i": 2669,
+"cn": 28868,
+"n": 3,
+"amb": 0,
+"med": 89762,
+"q1": 55631,
+"q3": 105025,
+"m": 80900.0,
+"rel": "low",
+"wide": false,
+"dev": 1.802
+},
+"Morgan|4/4|1955-2018": {
+"i": 2670,
+"cn": 40081,
+"n": 6,
+"amb": 4,
+"med": 33071,
+"q1": 29638,
+"q3": 41081,
+"m": 29800.0,
+"rel": "low",
+"wide": false,
+"dev": -0.257
+},
+"Morgan|Plus 4|1950-2018": {
+"i": 2671,
+"cn": 43066,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Morgan|Plus 8 GT|2012-2018": {
+"i": 2672,
+"cn": 101462,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Nissan|Skyline GT-R R33|1995-1998": {
+"i": 2673,
+"cn": 50362,
+"n": 4,
+"amb": 0,
+"med": 76860,
+"q1": 71239,
+"q3": 101133,
+"m": 69200.0,
+"rel": "low",
+"wide": false,
+"dev": 0.374
+},
+"Opel|Calibra Turbo|1990-1997": {
+"i": 2674,
+"cn": 9227,
+"n": 6,
+"amb": 0,
+"med": 16000,
+"q1": 11199,
+"q3": 21844,
+"m": 14400.0,
+"rel": "low",
+"wide": false,
+"dev": 0.561
+},
+"Opel|Vectra B GSi|1995-2002": {
+"i": 2675,
+"cn": 5515,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|306 GTI-6|1993-2001": {
+"i": 2676,
+"cn": 13371,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 GT2 993|1995-1998": {
+"i": 2682,
+"cn": 486892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 GT3 996|2003-2005": {
+"i": 2683,
+"cn": 102761,
+"n": 18,
+"amb": 0,
+"med": 102667,
+"q1": 92697,
+"q3": 120684,
+"m": 92500.0,
+"rel": "medium",
+"wide": false,
+"p": 95900.0,
+"dev": -0.1
+},
+"Porsche|Boxster Spyder 981|2015-2016": {
+"i": 2687,
+"cn": 81914,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rolls-Royce|Phantom VII|2003-2017": {
+"i": 2688,
+"cn": 128759,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rolls-Royce|Wraith|2013-2020": {
+"i": 2690,
+"cn": 195986,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rover|800 Vitesse|1988-1999": {
+"i": 2691,
+"cn": 6041,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"SEAT|Ibiza GTI|1991-1999": {
+"i": 2692,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|9-3 Aero|2002-2011": {
+"i": 2693,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|9-3 Viggen|1999-2002": {
+"i": 2694,
+"cn": 13323,
+"n": 1,
+"amb": 0,
+"med": 14986,
+"q1": 14986,
+"q3": 14986,
+"m": 13500.0,
+"rel": "none",
+"wide": false
+},
+"Saab|9000 Turbo|1985-1998": {
+"i": 2695,
+"cn": 6041,
+"n": 1,
+"amb": 0,
+"med": 2788,
+"q1": 2788,
+"q3": 2788,
+"m": 2500.0,
+"rel": "none",
+"wide": false
+},
+"Subaru|Impreza RB5|1999": {
+"i": 2696,
+"cn": 20501,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Subaru|Impreza Turbo 2000|1994-2000": {
+"i": 2697,
+"cn": 17313,
+"n": 27,
+"amb": 0,
+"med": 29142,
+"q1": 22211,
+"q3": 37131,
+"m": 26300.0,
+"rel": "medium",
+"wide": false,
+"p": 26300.0,
+"dev": 0.519
+},
+"Subaru|Impreza WRX STI|1994-2000": {
+"i": 2698,
+"cn": 25651,
+"n": 3,
+"amb": 0,
+"med": 35440,
+"q1": 28549,
+"q3": 44536,
+"m": 31900.0,
+"rel": "low",
+"wide": false,
+"dev": 0.244
+},
+"Toyota|Celica GT-Four ST205 WRC|1996-1999": {
+"i": 2700,
+"cn": 46135,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"TVR|Cerbera 4.5 V8|1996-2003": {
+"i": 2701,
+"cn": 35901,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"TVR|Chimaera 500|1992-2003": {
+"i": 2702,
+"cn": 29246,
+"n": 1,
+"amb": 0,
+"med": 20842,
+"q1": 20842,
+"q3": 20842,
+"m": 18800.0,
+"rel": "none",
+"wide": false
+},
+"TVR|Sagaris|2004-2006": {
+"i": 2703,
+"cn": 73376,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"TVR|Tuscan Speed Six|1999-2006": {
+"i": 2704,
+"cn": 27709,
+"n": 2,
+"amb": 0,
+"med": 32343,
+"q1": 25597,
+"q3": 39089,
+"m": 29100.0,
+"rel": "none",
+"wide": false
+},
+"Volkswagen|Golf Mk4|1998": {
+"i": 2705,
+"cn": 6041,
+"n": 24,
+"amb": 16,
+"med": 2760,
+"q1": 2245,
+"q3": 3080,
+"m": 2500.0,
+"rel": "medium",
+"wide": false,
+"p": 2500.0,
+"dev": -0.586
+},
+"Volvo|850 T-5|1993-1997": {
+"i": 2706,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Giulia|2016-2020": {
+"i": 2708,
+"cn": 20976,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Giulia Veloce|2016-2020": {
+"i": 2709,
+"cn": 23598,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|RS6 C7 Avant|2013-2018": {
+"i": 2710,
+"cn": 41952,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M6 E63 Convertible|2005-2010": {
+"i": 2711,
+"cn": 38974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|Quattroporte VI|2013-2020": {
+"i": 2712,
+"cn": 34200,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Nissan|370Z|2009-2020": {
+"i": 2713,
+"cn": 27709,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elise Cup 250|2016-2020": {
+"i": 2714,
+"cn": 56365,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elise S3|2011-2021": {
+"i": 2715,
+"cn": 41724,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elise 240 Final Edition|2021-2021": {
+"i": 2716,
+"cn": 49818,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Land Rover|Defender 90|1983-2016": {
+"i": 2717,
+"cn": 49632,
+"n": 0,
+"amb": 15,
+"rel": "none",
+"why": "only cars up to 1996 read"
+},
+"Land Rover|Defender 110|1983-2016": {
+"i": 2718,
+"cn": 47440,
+"n": 0,
+"amb": 15,
+"rel": "none",
+"why": "only cars up to 1996 read"
+},
+"Land Rover|Range Rover P38|1994-2002": {
+"i": 2719,
+"cn": 5000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Land Rover|Discovery 1|1989-1998": {
+"i": 2720,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Saab|9-3 Turbo X|2008-2008": {
+"i": 2721,
+"cn": 19654,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|MX-5 ND RF|2016-2020": {
+"i": 2722,
+"cn": 21888,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Corvette Z06 (C6)|2006-2013": {
+"i": 2723,
+"cn": 59432,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Corvette ZR1 (C6)|2009-2013": {
+"i": 2724,
+"cn": 97543,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Chevrolet|Corvette Z06 (C7)|2015-2019": {
+"i": 2725,
+"cn": 64296,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 Turbo S (991.2)|2016-2019": {
+"i": 2726,
+"cn": 159392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|Vanquish S|2004-2007": {
+"i": 2729,
+"cn": 76806,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|R8 Spyder 5.2 FSI Quattro|2010-2012": {
+"i": 2730,
+"cn": 78774,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|CL 600|2006-2010": {
+"i": 2731,
+"cn": 31507,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 Carrera GTS Cabriolet|2017-2019": {
+"i": 2732,
+"cn": 154268,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Aston Martin|DBS|2008-2012": {
+"i": 2733,
+"cn": 100769,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Brooklands|2008-2011": {
+"i": 2734,
+"cn": 137408,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Focus ST (Mk2)|2005-2010": {
+"i": 2736,
+"cn": 12176,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Focus ST (Mk3)|2012-2018": {
+"i": 2737,
+"cn": 10944,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|M3 CSL (E46)|2003-2004": {
+"i": 2738,
+"cn": 137408,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|X6 M (E71)|2009-2014": {
+"i": 2739,
+"cn": 28733,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Abarth|595 Competizione|2012-2020": {
+"i": 2740,
+"cn": 15732,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|Panda 100HP|2006-2010": {
+"i": 2741,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Twingo RS|2008-2011": {
+"i": 2742,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Dodge|Viper SRT-10|2003-2006": {
+"i": 2743,
+"cn": 56895,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|8 Series 840Ci|1992-1999": {
+"i": 2744,
+"cn": 37858,
+"n": 6,
+"amb": 0,
+"med": 38233,
+"q1": 37513,
+"q3": 45468,
+"m": 34400.0,
+"rel": "low",
+"wide": false,
+"dev": -0.091
+},
+"Ferrari|456M GT|1998-2003": {
+"i": 2755,
+"cn": 87118,
+"n": 44,
+"amb": 1,
+"med": 89448,
+"q1": 78808,
+"q3": 107690,
+"m": 80600.0,
+"rel": "medium",
+"wide": false,
+"p": 80600.0,
+"dev": -0.075
+},
+"MG|MGF|1995-2002": {
+"i": 2767,
+"cn": 6041,
+"n": 15,
+"amb": 2,
+"med": 6568,
+"q1": 4991,
+"q3": 10301,
+"m": 5900.0,
+"rel": "none",
+"wide": true
+},
+"Mazda|RX-8|2003-2012": {
+"i": 2768,
+"cn": 10171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"AC|Aceca|1954-1963": {
+"i": 2776,
+"cn": 113209,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"AC|Cobra 427|1965-1967": {
+"i": 2778,
+"cn": 853620,
+"n": 0,
+"amb": 3,
+"rel": "none",
+"why": "replicas"
+},
+"Alfa Romeo|1900 Berlina|1950-1958": {
+"i": 2779,
+"cn": 32830,
+"n": 5,
+"amb": 0,
+"med": 31603,
+"q1": 24091,
+"q3": 48635,
+"m": 28500.0,
+"rel": "none",
+"wide": true
+},
+"Alfa Romeo|1900C Sprint|1951-1958": {
+"i": 2780,
+"cn": 133795,
+"n": 4,
+"amb": 1,
+"med": 178216,
+"q1": 171355,
+"q3": 199389,
+"m": 160600.0,
+"rel": "low",
+"wide": false,
+"dev": 0.2
+},
+"Alfa Romeo|75 3.0 V6|1987-1992": {
+"i": 2782,
+"cn": 14559,
+"n": 13,
+"amb": 0,
+"med": 31105,
+"q1": 26435,
+"q3": 33372,
+"m": 28000.0,
+"rel": "medium",
+"wide": false,
+"p": 23500.0,
+"dev": 0.923
+},
+"Alfa Romeo|Alfetta GTV|1976-1987": {
+"i": 2784,
+"cn": 18444,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Alfetta GTV6|1980-1987": {
+"i": 2785,
+"cn": 22561,
+"n": 2,
+"amb": 2,
+"med": 17194,
+"q1": 15553,
+"q3": 18836,
+"m": 15500.0,
+"rel": "none",
+"wide": false
+},
+"Alfa Romeo|Giulia 1600 Spider|1962-1965": {
+"i": 2787,
+"cn": 58341,
+"n": 17,
+"amb": 2,
+"med": 63836,
+"q1": 57839,
+"q3": 71517,
+"m": 57500.0,
+"rel": "medium",
+"wide": false,
+"p": 57800.0,
+"dev": -0.014
+},
+"Alfa Romeo|Giulia Sprint GTA|1965-1969": {
+"i": 2788,
+"cn": 205392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Giulia Sprint GTC|1964-1966": {
+"i": 2789,
+"cn": 79044,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Giulia Sprint GTV|1966-1968": {
+"i": 2790,
+"cn": 58341,
+"n": 0,
+"amb": 3,
+"rel": "none"
+},
+"Alfa Romeo|Giulia TZ|1963-1967": {
+"i": 2791,
+"cn": 869236,
+"n": 7,
+"amb": 17,
+"med": 99797,
+"q1": 33561,
+"q3": 132191,
+"m": 89900.0,
+"rel": "none",
+"wide": true
+},
+"Alfa Romeo|Giulia TZ2|1965-1967": {
+"i": 2792,
+"cn": 1152393,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Giulietta Spider Veloce|1956-1962": {
+"i": 2793,
+"cn": 80896,
+"n": 5,
+"amb": 0,
+"med": 74997,
+"q1": 58478,
+"q3": 75621,
+"m": 67600.0,
+"rel": "low",
+"wide": false,
+"dev": -0.164
+},
+"Alfa Romeo|Giulietta Sprint Speciale|1957-1965": {
+"i": 2794,
+"cn": 97543,
+"n": 3,
+"amb": 0,
+"med": 88572,
+"q1": 80607,
+"q3": 115014,
+"m": 79800.0,
+"rel": "low",
+"wide": false,
+"dev": -0.182
+},
+"Alfa Romeo|Giulietta TI|1957-1964": {
+"i": 2796,
+"cn": 20501,
+"n": 9,
+"amb": 0,
+"med": 18072,
+"q1": 13888,
+"q3": 21720,
+"m": 16300.0,
+"rel": "medium",
+"wide": false,
+"p": 17700.0,
+"dev": -0.205
+},
+"Alfa Romeo|Spider 2000|1971-1982": {
+"i": 2799,
+"cn": 28110,
+"n": 45,
+"amb": 3,
+"med": 26021,
+"q1": 22013,
+"q3": 29094,
+"m": 23400.0,
+"rel": "medium",
+"wide": false,
+"p": 23400.0,
+"dev": -0.168
+},
+"Alfa Romeo|Spider Duetto|1966-1969": {
+"i": 2800,
+"cn": 46707,
+"n": 9,
+"amb": 0,
+"med": 50002,
+"q1": 48799,
+"q3": 59598,
+"m": 45000.0,
+"rel": "medium",
+"wide": false,
+"p": 45600.0,
+"dev": -0.037
+},
+"Aston Martin|DB4 GT|1959-1963": {
+"i": 2802,
+"cn": 2976109,
+"n": 0,
+"amb": 3,
+"rel": "none"
+},
+"Aston Martin|V8 Volante|1978-1989": {
+"i": 2803,
+"cn": 140058,
+"n": 11,
+"amb": 0,
+"med": 159356,
+"q1": 144474,
+"q3": 181308,
+"m": 143600.0,
+"rel": "medium",
+"wide": false,
+"p": 142400.0,
+"dev": 0.025
+},
+"Audi|100|1973": {
+"i": 2804,
+"cn": 13323,
+"n": 1,
+"amb": 0,
+"med": 9000,
+"q1": 9000,
+"q3": 9000,
+"m": 8100.0,
+"rel": "none",
+"wide": false
+},
+"Audi|100 C3|1982-1991": {
+"i": 2805,
+"cn": 6570,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|80 B2|1978-1986": {
+"i": 2808,
+"cn": 7103,
+"n": 3,
+"amb": 0,
+"med": 8550,
+"q1": 5940,
+"q3": 19471,
+"m": 7700.0,
+"rel": "none",
+"wide": true
+},
+"Audi|80 B3|1986-1991": {
+"i": 2809,
+"cn": 6041,
+"n": 4,
+"amb": 0,
+"med": 6462,
+"q1": 6364,
+"q3": 9739,
+"m": 5800.0,
+"rel": "low",
+"wide": false,
+"dev": -0.04
+},
+"Audi|80 B4|1991-1996": {
+"i": 2810,
+"cn": 5000,
+"n": 3,
+"amb": 5,
+"med": 11056,
+"q1": 8417,
+"q3": 11340,
+"m": 10000.0,
+"rel": "low",
+"wide": false,
+"dev": 1.0
+},
+"Audi|Super 90|1972": {
+"i": 2811,
+"cn": 11376,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|90 B2|1984-1987": {
+"i": 2812,
+"cn": 9227,
+"n": 1,
+"amb": 0,
+"med": 4668,
+"q1": 4668,
+"q3": 4668,
+"m": 4200.0,
+"rel": "none",
+"wide": false
+},
+"Audi|90 B3|1987-1991": {
+"i": 2813,
+"cn": 8171,
+"n": 1,
+"amb": 0,
+"med": 4713,
+"q1": 4713,
+"q3": 4713,
+"m": 4200.0,
+"rel": "none",
+"wide": false
+},
+"Audi|80 B1|1972-1978": {
+"i": 2814,
+"cn": 6041,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|100 GL|1972-1976": {
+"i": 2815,
+"cn": 14954,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|Coupe B2|1980-1988": {
+"i": 2816,
+"cn": 11276,
+"n": 2,
+"amb": 0,
+"med": 12743,
+"q1": 10797,
+"q3": 14689,
+"m": 11500.0,
+"rel": "none",
+"wide": false
+},
+"Audi|Coupe B3|1988-1996": {
+"i": 2817,
+"cn": 8108,
+"n": 2,
+"amb": 0,
+"med": 12772,
+"q1": 10127,
+"q3": 15417,
+"m": 11500.0,
+"rel": "none",
+"wide": false
+},
+"Audi|Quattro 20V|1989-1991": {
+"i": 2819,
+"cn": 86797,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Audi|Sport Quattro SWB|1983-1985": {
+"i": 2822,
+"cn": 253321,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|R-Type Continental|1952-1955": {
+"i": 2824,
+"cn": 531157,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|S1 Continental|1955-1959": {
+"i": 2825,
+"cn": 199194,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Borgward|Isabella TS|1954-1959": {
+"i": 2827,
+"cn": 20818,
+"n": 8,
+"amb": 0,
+"med": 36703,
+"q1": 26098,
+"q3": 88897,
+"m": 33100.0,
+"rel": "none",
+"wide": true
+},
+"Borgward|P100|1959-1961": {
+"i": 2828,
+"cn": 35624,
+"n": 1,
+"amb": 0,
+"med": 48770,
+"q1": 48770,
+"q3": 48770,
+"m": 43900.0,
+"rel": "none",
+"wide": false
+},
+"BMW|502|1954-1961": {
+"i": 2830,
+"cn": 39340,
+"n": 8,
+"amb": 7,
+"med": 34311,
+"q1": 24925,
+"q3": 48690,
+"m": 30900.0,
+"rel": "medium",
+"wide": false,
+"p": 33700.0,
+"dev": -0.215
+},
+"BMW|E23 745i Highline|1980-1983": {
+"i": 2835,
+"cn": 20501,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|E30 316|1984": {
+"i": 2838,
+"cn": 9227,
+"n": 11,
+"amb": 0,
+"med": 10413,
+"q1": 6413,
+"q3": 12782,
+"m": 9400.0,
+"rel": "medium",
+"wide": false,
+"p": 9300.0,
+"dev": 0.019
+},
+"BMW|E36 316i|1995": {
+"i": 2839,
+"cn": 5515,
+"n": 64,
+"amb": 0,
+"med": 7527,
+"q1": 4555,
+"q3": 10243,
+"m": 6800.0,
+"rel": "medium",
+"wide": true,
+"p": 6800.0,
+"dev": 0.233
+},
+"BMW|E9 3.0 CS|1971-1975": {
+"i": 2841,
+"cn": 63379,
+"n": 8,
+"amb": 0,
+"med": 44997,
+"q1": 25064,
+"q3": 80084,
+"m": 40500.0,
+"rel": "none",
+"wide": true
+},
+"BMW|Isetta 300|1956-1962": {
+"i": 2843,
+"cn": 28733,
+"n": 6,
+"amb": 6,
+"med": 23724,
+"q1": 17667,
+"q3": 32973,
+"m": 21400.0,
+"rel": "low",
+"wide": false,
+"dev": -0.255
+},
+"Citroën|2CV|1948-1990": {
+"i": 2846,
+"cn": 12974,
+"n": 15,
+"amb": 38,
+"med": 11973,
+"q1": 7810,
+"q3": 14459,
+"m": 10800.0,
+"rel": "medium",
+"wide": false,
+"p": 11500.0,
+"dev": -0.168
+},
+"Citroën|2CV AZ|1954-1963": {
+"i": 2847,
+"cn": 10252,
+"n": 11,
+"amb": 5,
+"med": 14357,
+"q1": 9569,
+"q3": 17031,
+"m": 12900.0,
+"rel": "medium",
+"wide": false,
+"p": 12000.0,
+"dev": 0.258
+},
+"Citroën|Ami 6|1961-1969": {
+"i": 2848,
+"cn": 12575,
+"n": 3,
+"amb": 0,
+"med": 9507,
+"q1": 5407,
+"q3": 12919,
+"m": 8600.0,
+"rel": "none",
+"wide": true
+},
+"Citroën|BX GTi|1986-1993": {
+"i": 2849,
+"cn": 6828,
+"n": 1,
+"amb": 0,
+"med": 6477,
+"q1": 6477,
+"q3": 6477,
+"m": 5800.0,
+"rel": "none",
+"wide": false
+},
+"Citroën|CX GTi Turbo|1984-1989": {
+"i": 2852,
+"cn": 16392,
+"n": 1,
+"amb": 0,
+"med": 22831,
+"q1": 22831,
+"q3": 22831,
+"m": 20600.0,
+"rel": "none",
+"wide": false
+},
+"Citroën|DS 19|1955-1965": {
+"i": 2854,
+"cn": 29622,
+"n": 10,
+"amb": 6,
+"med": 41497,
+"q1": 35486,
+"q3": 138841,
+"m": 37400.0,
+"rel": "none",
+"wide": true
+},
+"Citroën|DS Pallas|1965-1975": {
+"i": 2857,
+"cn": 35901,
+"n": 8,
+"amb": 3,
+"med": 34440,
+"q1": 29000,
+"q3": 44458,
+"m": 31000.0,
+"rel": "medium",
+"wide": false,
+"p": 32600.0,
+"dev": -0.137
+},
+"Citroën|GSA|1979-1986": {
+"i": 2859,
+"cn": 7255,
+"n": 2,
+"amb": 0,
+"med": 6746,
+"q1": 2808,
+"q3": 10683,
+"m": 6100.0,
+"rel": "none",
+"wide": true
+},
+"DKW|Auto Union 1000 SP|1958-1965": {
+"i": 2860,
+"cn": 27353,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"De Tomaso|Pantera GT5|1980-1985": {
+"i": 2861,
+"cn": 78848,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"De Tomaso|Pantera GT5-S|1985-1990": {
+"i": 2862,
+"cn": 110603,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|195 Inter|1950-1951": {
+"i": 2863,
+"cn": 560892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|308 GTBi|1980-1982": {
+"i": 2866,
+"cn": 78338,
+"n": 4,
+"amb": 0,
+"med": 85798,
+"q1": 76328,
+"q3": 97203,
+"m": 77300.0,
+"rel": "low",
+"wide": false,
+"dev": -0.013
+},
+"Ferrari|308 GTSi|1980-1982": {
+"i": 2867,
+"cn": 87118,
+"n": 14,
+"amb": 0,
+"med": 78358,
+"q1": 74407,
+"q3": 89644,
+"m": 70600.0,
+"rel": "medium",
+"wide": false,
+"p": 76100.0,
+"dev": -0.19
+},
+"Ferrari|348 GTB/GTS|1993-1995": {
+"i": 2868,
+"cn": 83278,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|365 GT4 BB|1973-1976": {
+"i": 2869,
+"cn": 239695,
+"n": 1,
+"amb": 1,
+"med": 349075,
+"q1": 349075,
+"q3": 349075,
+"m": 314500.0,
+"rel": "none",
+"wide": false
+},
+"Fiat|124 Spider|1966-1972": {
+"i": 2875,
+"cn": 20042,
+"n": 1,
+"amb": 0,
+"med": 7970,
+"q1": 7970,
+"q3": 7970,
+"m": 7200.0,
+"rel": "none",
+"wide": false
+},
+"Fiat|1500 Cabriolet|1959-1963": {
+"i": 2877,
+"cn": 28110,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|500 F|1965-1972": {
+"i": 2878,
+"cn": 12299,
+"n": 38,
+"amb": 0,
+"med": 6844,
+"q1": 5152,
+"q3": 8522,
+"m": 6200.0,
+"rel": "medium",
+"wide": false,
+"p": 6200.0,
+"dev": -0.496
+},
+"Fiat|600 Multipla|1956-1969": {
+"i": 2879,
+"cn": 36370,
+"n": 0,
+"amb": 3,
+"rel": "none"
+},
+"Fiat|Tipo 2.0 16V|1991-1995": {
+"i": 2882,
+"cn": 7682,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Escort|1968": {
+"i": 2884,
+"cn": 3491,
+"n": 1,
+"amb": 0,
+"med": 26532,
+"q1": 26532,
+"q3": 26532,
+"m": 23900.0,
+"rel": "none",
+"wide": false
+},
+"Ford|Escort Mk1 RS1600|1970-1974": {
+"i": 2886,
+"cn": 61475,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Escort Mk3 RS Turbo|1984-1986": {
+"i": 2887,
+"cn": 20501,
+"n": 6,
+"amb": 0,
+"med": 25272,
+"q1": 16278,
+"q3": 34235,
+"m": 22800.0,
+"rel": "none",
+"wide": true
+},
+"Ford|Escort Mk5 RS2000|1991-1996": {
+"i": 2889,
+"cn": 14346,
+"n": 1,
+"amb": 0,
+"med": 7655,
+"q1": 7655,
+"q3": 7655,
+"m": 6900.0,
+"rel": "none",
+"wide": false
+},
+"Ford|Fiesta RS Turbo|1990-1992": {
+"i": 2890,
+"cn": 13323,
+"n": 2,
+"amb": 0,
+"med": 21444,
+"q1": 14151,
+"q3": 28736,
+"m": 19300.0,
+"rel": "none",
+"wide": true
+},
+"Ford|Sierra Sapphire Cosworth|1988-1990": {
+"i": 2893,
+"cn": 30782,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Sierra Sapphire RS Cosworth 4x4|1990-1992": {
+"i": 2894,
+"cn": 29622,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ford|Taunus 2300 GXL|1970-1979": {
+"i": 2895,
+"cn": 10252,
+"n": 1,
+"amb": 0,
+"med": 6982,
+"q1": 6982,
+"q3": 6982,
+"m": 6300.0,
+"rel": "none",
+"wide": false
+},
+"Honda|Accord 1st Gen|1976-1981": {
+"i": 2896,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|City 1st Gen|1981-1986": {
+"i": 2897,
+"cn": 6041,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|Civic 1st Gen|1972-1979": {
+"i": 2898,
+"cn": 12299,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|CR-X 1.5i|1985-1987": {
+"i": 2899,
+"cn": 12299,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Honda|CR-X 1.6i-16|1988-1991": {
+"i": 2900,
+"cn": 12575,
+"n": 0,
+"amb": 0,
+"rel": "none",
+"why": "the adverts are Preludes"
+},
+"Honda|CR-X 1.6 VTi (VTEC)|1989-1991": {
+"i": 2901,
+"cn": 23136,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|Mark IX|1958-1961": {
+"i": 2903,
+"cn": 33382,
+"n": 1,
+"amb": 0,
+"med": 36553,
+"q1": 36553,
+"q3": 36553,
+"m": 32900.0,
+"rel": "none",
+"wide": false
+},
+"Jaguar|Mark VIII|1956-1959": {
+"i": 2904,
+"cn": 22561,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|S-Type|1963-1968": {
+"i": 2907,
+"cn": 24291,
+"n": 1,
+"amb": 3,
+"med": 169753,
+"q1": 169753,
+"q3": 169753,
+"m": 152900.0,
+"rel": "none",
+"wide": false
+},
+"Jaguar|XJ12|1972-1992": {
+"i": 2908,
+"cn": 18095,
+"n": 137,
+"amb": 2,
+"med": 27586,
+"q1": 19055,
+"q3": 63002,
+"m": 24900.0,
+"rel": "none",
+"wide": true
+},
+"Jaguar|XJ220|1992-1994": {
+"i": 2909,
+"cn": 364354,
+"n": 1,
+"amb": 0,
+"med": 577973,
+"q1": 577973,
+"q3": 577973,
+"m": 520700.0,
+"rel": "none",
+"wide": false
+},
+"Jaguar|XJ40 3.6|1986-1994": {
+"i": 2910,
+"cn": 8958,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XJS Convertible|1988-1996": {
+"i": 2912,
+"cn": 21533,
+"n": 42,
+"amb": 4,
+"med": 25780,
+"q1": 19893,
+"q3": 30660,
+"m": 23200.0,
+"rel": "medium",
+"wide": false,
+"p": 23200.0,
+"dev": 0.077
+},
+"Jaguar|XJS V12|1975-1996": {
+"i": 2913,
+"cn": 22561,
+"n": 54,
+"amb": 2,
+"med": 25664,
+"q1": 17534,
+"q3": 34765,
+"m": 23100.0,
+"rel": "medium",
+"wide": false,
+"p": 23100.0,
+"dev": 0.024
+},
+"Jaguar|XK140|1954-1957": {
+"i": 2914,
+"cn": 100769,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XK150|1957-1961": {
+"i": 2915,
+"cn": 118037,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|XK150 S|1958-1961": {
+"i": 2916,
+"cn": 149158,
+"n": 1,
+"amb": 0,
+"med": 100719,
+"q1": 100719,
+"q3": 100719,
+"m": 90700.0,
+"rel": "none",
+"wide": false
+},
+"Lamborghini|400 GT|1966-1968": {
+"i": 2917,
+"cn": 185543,
+"n": 1,
+"amb": 2,
+"med": 704093,
+"q1": 704093,
+"q3": 704093,
+"m": 634300.0,
+"rel": "none",
+"wide": false
+},
+"Lamborghini|Countach LP500 S|1982-1985": {
+"i": 2920,
+"cn": 350240,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Lancia|Aurelia B10|1950-1953": {
+"i": 2924,
+"cn": 43035,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Aurelia B21|1951-1953": {
+"i": 2925,
+"cn": 41560,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Aurelia B22|1951-1953": {
+"i": 2926,
+"cn": 47440,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Aurelia B52|1952-1953": {
+"i": 2927,
+"cn": 158802,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Beta Coupe|1973-1984": {
+"i": 2928,
+"cn": 10252,
+"n": 1,
+"amb": 0,
+"med": 2512,
+"q1": 2512,
+"q3": 2512,
+"m": 2300.0,
+"rel": "none",
+"wide": false
+},
+"Lancia|Delta HF 4WD|1986-1988": {
+"i": 2929,
+"cn": 25057,
+"n": 3,
+"amb": 0,
+"med": 28966,
+"q1": 26268,
+"q3": 40940,
+"m": 26100.0,
+"rel": "low",
+"wide": false,
+"dev": 0.042
+},
+"Lancia|Delta Integrale Evoluzione|1991-1993": {
+"i": 2931,
+"cn": 81914,
+"n": 59,
+"amb": 0,
+"med": 93433,
+"q1": 81427,
+"q3": 110921,
+"m": 84200.0,
+"rel": "medium",
+"wide": false,
+"p": 84200.0,
+"dev": 0.028
+},
+"Lancia|Flavia Coupe|1962-1975": {
+"i": 2932,
+"cn": 24674,
+"n": 6,
+"amb": 0,
+"med": 31000,
+"q1": 26772,
+"q3": 46598,
+"m": 27900.0,
+"rel": "low",
+"wide": false,
+"dev": 0.131
+},
+"Lancia|Fulvia Coupe|1965-1976": {
+"i": 2933,
+"cn": 25651,
+"n": 72,
+"amb": 0,
+"med": 17129,
+"q1": 13094,
+"q3": 21374,
+"m": 15400.0,
+"rel": "medium",
+"wide": false,
+"p": 15400.0,
+"dev": -0.4
+},
+"Lancia|Fulvia HF|1965-1976": {
+"i": 2934,
+"cn": 45240,
+"n": 15,
+"amb": 2,
+"med": 12448,
+"q1": 6059,
+"q3": 21813,
+"m": 11200.0,
+"rel": "none",
+"wide": true
+},
+"Lancia|Fulvia Sport Zagato|1967-1973": {
+"i": 2935,
+"cn": 31882,
+"n": 1,
+"amb": 16,
+"med": 26000,
+"q1": 26000,
+"q3": 26000,
+"m": 23400.0,
+"rel": "none",
+"wide": false
+},
+"Lancia|Gamma Coupe|1976-1984": {
+"i": 2936,
+"cn": 12176,
+"n": 4,
+"amb": 2,
+"med": 8724,
+"q1": 8225,
+"q3": 14943,
+"m": 7900.0,
+"rel": "low",
+"wide": false,
+"dev": -0.351
+},
+"Lotus|Elan S4|1968-1971": {
+"i": 2939,
+"cn": 27709,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Lotus|Esprit S2.2|1980-1981": {
+"i": 2942,
+"cn": 30782,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Esprit S4s|1994-1996": {
+"i": 2944,
+"cn": 42298,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Esprit Turbo SE|1987-1993": {
+"i": 2945,
+"cn": 40820,
+"n": 4,
+"amb": 0,
+"med": 56990,
+"q1": 52580,
+"q3": 74481,
+"m": 51300.0,
+"rel": "low",
+"wide": false,
+"dev": 0.257
+},
+"Lotus|Europa Special|1972-1975": {
+"i": 2946,
+"cn": 30377,
+"n": 2,
+"amb": 0,
+"med": 33350,
+"q1": 32001,
+"q3": 34700,
+"m": 30000.0,
+"rel": "none",
+"wide": false
+},
+"Lotus|Europa Twin Cam|1971-1975": {
+"i": 2947,
+"cn": 23591,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Seven S1|1957-1960": {
+"i": 2948,
+"cn": 41560,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Seven S2|1960-1968": {
+"i": 2949,
+"cn": 32830,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Seven S3|1968-1970": {
+"i": 2950,
+"cn": 36370,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Seven S4|1970-1973": {
+"i": 2951,
+"cn": 27733,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|Biturbo Si|1987-1989": {
+"i": 2952,
+"cn": 16136,
+"n": 3,
+"amb": 0,
+"med": 23161,
+"q1": 9087,
+"q3": 26812,
+"m": 20900.0,
+"rel": "none",
+"wide": true
+},
+"Maserati|Mexico|1966-1973": {
+"i": 2956,
+"cn": 102761,
+"n": 4,
+"amb": 0,
+"med": 95852,
+"q1": 85014,
+"q3": 115111,
+"m": 86400.0,
+"rel": "low",
+"wide": false,
+"dev": -0.159
+},
+"Maserati|Quattroporte I|1963-1970": {
+"i": 2957,
+"cn": 61220,
+"n": 7,
+"amb": 0,
+"med": 79381,
+"q1": 42899,
+"q3": 80495,
+"m": 71500.0,
+"rel": "low",
+"wide": false,
+"dev": 0.168
+},
+"Maserati|Quattroporte III|1976-1990": {
+"i": 2959,
+"cn": 28868,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|323 Turbo 4WD|1989-1991": {
+"i": 2960,
+"cn": 23136,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|RX-7 FC|1986-1991": {
+"i": 2961,
+"cn": 15742,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mazda|RX-7 FC Turbo|1987-1991": {
+"i": 2962,
+"cn": 20818,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W108 280SE|1968-1972": {
+"i": 2968,
+"cn": 20818,
+"n": 17,
+"amb": 0,
+"med": 28130,
+"q1": 19902,
+"q3": 53095,
+"m": 25300.0,
+"rel": "none",
+"wide": true
+},
+"Mercedes-Benz|W108 280SE 3.5|1971-1972": {
+"i": 2969,
+"cn": 29622,
+"n": 8,
+"amb": 0,
+"med": 87885,
+"q1": 54224,
+"q3": 169823,
+"m": 79200.0,
+"rel": "none",
+"wide": true
+},
+"Mercedes-Benz|W111 220SE Coupe|1961-1965": {
+"i": 2970,
+"cn": 49204,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W113 280SL Pagoda|1967-1971": {
+"i": 2973,
+"cn": 93100,
+"n": 9,
+"amb": 0,
+"med": 103428,
+"q1": 93080,
+"q3": 119759,
+"m": 93200.0,
+"rel": "medium",
+"wide": false,
+"p": 93200.0,
+"dev": 0.001
+},
+"Mercedes-Benz|W116 280S|1972-1980": {
+"i": 2974,
+"cn": 10252,
+"n": 8,
+"amb": 0,
+"med": 10659,
+"q1": 9918,
+"q3": 14861,
+"m": 9600.0,
+"rel": "medium",
+"wide": false,
+"p": 9800.0,
+"dev": -0.064
+},
+"Mercedes-Benz|W116 350SE|1972-1980": {
+"i": 2975,
+"cn": 12299,
+"n": 5,
+"amb": 0,
+"med": 15104,
+"q1": 6008,
+"q3": 15108,
+"m": 13600.0,
+"rel": "none",
+"wide": true
+},
+"Mercedes-Benz|W123 230CE|1977-1985": {
+"i": 2977,
+"cn": 14346,
+"n": 2,
+"amb": 0,
+"med": 20916,
+"q1": 20852,
+"q3": 20981,
+"m": 18800.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|W123 230E|1976": {
+"i": 2978,
+"cn": 9227,
+"n": 8,
+"amb": 3,
+"med": 11181,
+"q1": 9901,
+"q3": 13149,
+"m": 10100.0,
+"rel": "medium",
+"wide": false,
+"p": 9800.0,
+"dev": 0.095
+},
+"Mercedes-Benz|W124 200E|1984": {
+"i": 2981,
+"cn": 9227,
+"n": 26,
+"amb": 0,
+"med": 8829,
+"q1": 7168,
+"q3": 14006,
+"m": 8000.0,
+"rel": "medium",
+"wide": false,
+"p": 8000.0,
+"dev": -0.133
+},
+"Mercedes-Benz|W124 230E|1984": {
+"i": 2982,
+"cn": 9125,
+"n": 22,
+"amb": 4,
+"med": 10571,
+"q1": 7645,
+"q3": 12093,
+"m": 9500.0,
+"rel": "medium",
+"wide": false,
+"p": 9500.0,
+"dev": 0.041
+},
+"MG|MGA|1955-1962": {
+"i": 2986,
+"cn": 28733,
+"n": 67,
+"amb": 0,
+"med": 29973,
+"q1": 25961,
+"q3": 36346,
+"m": 27000.0,
+"rel": "medium",
+"wide": false,
+"p": 27000.0,
+"dev": -0.06
+},
+"MG|Midget|1961-1979": {
+"i": 2990,
+"cn": 8707,
+"n": 23,
+"amb": 1,
+"med": 13498,
+"q1": 9006,
+"q3": 14833,
+"m": 12200.0,
+"rel": "medium",
+"wide": false,
+"p": 12200.0,
+"dev": 0.401
+},
+"Nissan|300ZX Twin Turbo Z32|1990-1996": {
+"i": 2992,
+"cn": 24621,
+"n": 12,
+"amb": 0,
+"med": 26126,
+"q1": 22034,
+"q3": 38002,
+"m": 23500.0,
+"rel": "medium",
+"wide": false,
+"p": 23900.0,
+"dev": -0.046
+},
+"Opel|Ascona|1972": {
+"i": 2995,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Opel|Ascona A|1970-1975": {
+"i": 2996,
+"cn": 10574,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Opel|Ascona B|1975-1981": {
+"i": 2997,
+"cn": 8958,
+"n": 1,
+"amb": 0,
+"med": 4723,
+"q1": 4723,
+"q3": 4723,
+"m": 4300.0,
+"rel": "none",
+"wide": false
+},
+"Opel|Ascona C|1981-1988": {
+"i": 2998,
+"cn": 5000,
+"n": 1,
+"amb": 0,
+"med": 5311,
+"q1": 5311,
+"q3": 5311,
+"m": 4800.0,
+"rel": "none",
+"wide": false
+},
+"Opel|Kadett C Coupe|1973-1979": {
+"i": 3001,
+"cn": 13323,
+"n": 1,
+"amb": 0,
+"med": 9731,
+"q1": 9731,
+"q3": 9731,
+"m": 8800.0,
+"rel": "none",
+"wide": false
+},
+"Opel|Kadett D GSi|1984-1991": {
+"i": 3002,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Opel|Kadett E GSi 16V|1988-1991": {
+"i": 3003,
+"cn": 13323,
+"n": 4,
+"amb": 0,
+"med": 24252,
+"q1": 22712,
+"q3": 33779,
+"m": 21800.0,
+"rel": "low",
+"wide": false,
+"dev": 0.636
+},
+"Opel|Kapitän P1|1958-1959": {
+"i": 3005,
+"cn": 20430,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Opel|Manta|1990": {
+"i": 3007,
+"cn": 7103,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Opel|Manta 400|1981-1984": {
+"i": 3008,
+"cn": 87118,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Opel|Manta A GT/E|1974-1975": {
+"i": 3010,
+"cn": 27733,
+"n": 1,
+"amb": 0,
+"med": 39843,
+"q1": 39843,
+"q3": 39843,
+"m": 35900.0,
+"rel": "none",
+"wide": false
+},
+"Opel|Omega A|1986-1994": {
+"i": 3011,
+"cn": 5000,
+"n": 1,
+"amb": 0,
+"med": 3507,
+"q1": 3507,
+"q3": 3507,
+"m": 3200.0,
+"rel": "none",
+"wide": false
+},
+"Opel|Rekord|1970": {
+"i": 3012,
+"cn": 8707,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Peugeot|205|1970": {
+"i": 3015,
+"cn": 4684,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|205 GTI 1.9 Cup|1991": {
+"i": 3018,
+"cn": 19473,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|205 T16|1984-1985": {
+"i": 3019,
+"cn": 136882,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|305|1972": {
+"i": 3020,
+"cn": 12419,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|309 GTI-16|1987-1993": {
+"i": 3022,
+"cn": 12299,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|405|1973": {
+"i": 3025,
+"cn": 3597,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|504 Coupe|1969-1983": {
+"i": 3027,
+"cn": 17704,
+"n": 2,
+"amb": 0,
+"med": 21019,
+"q1": 18323,
+"q3": 23715,
+"m": 18900.0,
+"rel": "none",
+"wide": false
+},
+"Peugeot|505|1984": {
+"i": 3028,
+"cn": 11276,
+"n": 2,
+"amb": 1,
+"med": 8990,
+"q1": 8762,
+"q3": 9217,
+"m": 8100.0,
+"rel": "none",
+"wide": false
+},
+"Peugeot|505 Turbo|1979-1992": {
+"i": 3029,
+"cn": 12299,
+"n": 1,
+"amb": 0,
+"med": 18369,
+"q1": 18369,
+"q3": 18369,
+"m": 16500.0,
+"rel": "none",
+"wide": false
+},
+"Peugeot|605|1989-1999": {
+"i": 3030,
+"cn": 13836,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|605 SV24|1990-1999": {
+"i": 3031,
+"cn": 9768,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|356 A Speedster|1955-1958": {
+"i": 3032,
+"cn": 387687,
+"n": 2,
+"amb": 0,
+"med": 278652,
+"q1": 268210,
+"q3": 289093,
+"m": 251000.0,
+"rel": "none",
+"wide": false
+},
+"Porsche|356 C|1963-1965": {
+"i": 3034,
+"cn": 87118,
+"n": 26,
+"amb": 0,
+"med": 98674,
+"q1": 87661,
+"q3": 120896,
+"m": 88900.0,
+"rel": "medium",
+"wide": false,
+"p": 88900.0,
+"dev": 0.02
+},
+"Porsche|911 Carrera 2.7 MFI|1974-1976": {
+"i": 3037,
+"cn": 208740,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 Carrera RS 2.7|1973": {
+"i": 3040,
+"cn": 416992,
+"n": 9,
+"amb": 0,
+"med": 422628,
+"q1": 170090,
+"q3": 595381,
+"m": 380700.0,
+"rel": "none",
+"wide": true
+},
+"Porsche|911 Carrera RS 3.0|1974-1974": {
+"i": 3041,
+"cn": 1319096,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 E 2.4|1971-1973": {
+"i": 3042,
+"cn": 92324,
+"n": 10,
+"amb": 0,
+"med": 99330,
+"q1": 84791,
+"q3": 105949,
+"m": 89500.0,
+"rel": "medium",
+"wide": false,
+"p": 90400.0,
+"dev": -0.031
+},
+"Porsche|911 SC Targa|1979-1983": {
+"i": 3045,
+"cn": 57619,
+"n": 31,
+"amb": 0,
+"med": 69088,
+"q1": 63078,
+"q3": 72823,
+"m": 62200.0,
+"rel": "medium",
+"wide": false,
+"p": 62200.0,
+"dev": 0.08
+},
+"Porsche|911 Speedster 964|1993-1994": {
+"i": 3047,
+"cn": 195175,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|911 T 2.4|1971-1973": {
+"i": 3048,
+"cn": 72662,
+"n": 19,
+"amb": 0,
+"med": 104281,
+"q1": 92228,
+"q3": 133429,
+"m": 93900.0,
+"rel": "medium",
+"wide": false,
+"p": 86800.0,
+"dev": 0.292
+},
+"Porsche|911 Targa 2.4|1971-1973": {
+"i": 3049,
+"cn": 76806,
+"n": 11,
+"amb": 0,
+"med": 95453,
+"q1": 85684,
+"q3": 122951,
+"m": 86000.0,
+"rel": "medium",
+"wide": false,
+"p": 82900.0,
+"dev": 0.12
+},
+"Porsche|968 Turbo S|1993-1994": {
+"i": 3051,
+"cn": 486892,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|11|1971": {
+"i": 3052,
+"cn": 6041,
+"n": 0,
+"amb": 8,
+"rel": "none"
+},
+"Renault|17 Gordini|1976-1978": {
+"i": 3053,
+"cn": 15742,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|19|1972": {
+"i": 3054,
+"cn": 6227,
+"n": 0,
+"amb": 5,
+"rel": "none"
+},
+"Renault|20 TS|1975-1984": {
+"i": 3055,
+"cn": 8171,
+"n": 0,
+"amb": 3,
+"rel": "none"
+},
+"Renault|21|1974": {
+"i": 3056,
+"cn": 12942,
+"n": 1,
+"amb": 1,
+"med": 15041,
+"q1": 15041,
+"q3": 15041,
+"m": 13600.0,
+"rel": "none",
+"wide": false
+},
+"Renault|5|1970": {
+"i": 3058,
+"cn": 6570,
+"n": 4,
+"amb": 5,
+"med": 6215,
+"q1": 5927,
+"q3": 13583,
+"m": 5600.0,
+"rel": "none",
+"wide": true
+},
+"Renault|8 Gordini 1300|1967-1970": {
+"i": 3059,
+"cn": 47440,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|9|1987": {
+"i": 3060,
+"cn": 6041,
+"n": 7,
+"amb": 0,
+"med": 3657,
+"q1": 2805,
+"q3": 7030,
+"m": 3300.0,
+"rel": "none",
+"wide": true
+},
+"Renault|Clio|1986": {
+"i": 3061,
+"cn": 7279,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Renault|Clio Williams|1993-1996": {
+"i": 3062,
+"cn": 39340,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rolls-Royce|Silver Shadow|1965-1980": {
+"i": 3064,
+"cn": 23905,
+"n": 8,
+"amb": 0,
+"med": 21500,
+"q1": 18656,
+"q3": 35010,
+"m": 19400.0,
+"rel": "medium",
+"wide": false,
+"p": 20900.0,
+"dev": -0.188
+},
+"Rolls-Royce|Silver Wraith|1946-1959": {
+"i": 3065,
+"cn": 50362,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Rover|SD1 Vitesse|1982-1986": {
+"i": 3068,
+"cn": 17313,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"SEAT|Ibiza Mk1|1984-1993": {
+"i": 3069,
+"cn": 6041,
+"n": 1,
+"amb": 0,
+"med": 1930,
+"q1": 1930,
+"q3": 1930,
+"m": 1700.0,
+"rel": "none",
+"wide": false
+},
+"Saab|Sonett III|1970-1974": {
+"i": 3072,
+"cn": 9740,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Simca|1000 Rallye 3|1977-1978": {
+"i": 3074,
+"cn": 33382,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Simca|8 Sport|1949-1952": {
+"i": 3075,
+"cn": 51818,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Simca|Aronde Montlhéry|1955-1963": {
+"i": 3076,
+"cn": 11376,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Celica GT-Four ST165|1986-1989": {
+"i": 3079,
+"cn": 24621,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Celica GT-Four ST185|1989-1993": {
+"i": 3080,
+"cn": 24621,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Celica RA28 GT|1973-1977": {
+"i": 3081,
+"cn": 22561,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Celica TA40 GT|1977-1981": {
+"i": 3083,
+"cn": 16392,
+"n": 1,
+"amb": 0,
+"med": 13666,
+"q1": 13666,
+"q3": 13666,
+"m": 12300.0,
+"rel": "none",
+"wide": false
+},
+"Toyota|Celica TA60 GT-S|1981-1985": {
+"i": 3084,
+"cn": 13323,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Corolla KE10|1966-1970": {
+"i": 3085,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Corolla AE86|1983-1987": {
+"i": 3086,
+"cn": 30377,
+"n": 2,
+"amb": 0,
+"med": 22062,
+"q1": 12624,
+"q3": 31499,
+"m": 19900.0,
+"rel": "none",
+"wide": true
+},
+"Toyota|Starlet Turbo EP82|1989-1996": {
+"i": 3087,
+"cn": 8171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Triumph|2000|1963-1977": {
+"i": 3089,
+"cn": 8171,
+"n": 6,
+"amb": 32,
+"med": 10013,
+"q1": 9516,
+"q3": 19507,
+"m": 9000.0,
+"rel": "none",
+"wide": true
+},
+"Triumph|Herald|1959-1971": {
+"i": 3091,
+"cn": 6828,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Triumph|Renown|1949-1954": {
+"i": 3092,
+"cn": 10252,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Triumph|Spitfire Mk4|1970-1980": {
+"i": 3093,
+"cn": 13371,
+"n": 32,
+"amb": 2,
+"med": 11768,
+"q1": 9610,
+"q3": 14327,
+"m": 10600.0,
+"rel": "medium",
+"wide": false,
+"p": 10600.0,
+"dev": -0.207
+},
+"Triumph|TR4A|1965-1967": {
+"i": 3095,
+"cn": 25057,
+"n": 12,
+"amb": 9,
+"med": 29934,
+"q1": 26585,
+"q3": 36111,
+"m": 27000.0,
+"rel": "medium",
+"wide": false,
+"p": 26400.0,
+"dev": 0.078
+},
+"Triumph|TR7|1975-1981": {
+"i": 3097,
+"cn": 7255,
+"n": 8,
+"amb": 0,
+"med": 7105,
+"q1": 5931,
+"q3": 9457,
+"m": 6400.0,
+"rel": "medium",
+"wide": false,
+"p": 6700.0,
+"dev": -0.118
+},
+"Triumph|Spitfire Mk3|1967-1970": {
+"i": 3100,
+"cn": 13323,
+"n": 14,
+"amb": 3,
+"med": 16904,
+"q1": 13425,
+"q3": 19621,
+"m": 15200.0,
+"rel": "medium",
+"wide": false,
+"p": 14600.0,
+"dev": 0.141
+},
+"Triumph|2500 PI|1968-1977": {
+"i": 3101,
+"cn": 9227,
+"n": 0,
+"amb": 35,
+"rel": "none",
+"why": "the adverts are TR6s"
+},
+"Triumph|Acclaim|1981-1984": {
+"i": 3102,
+"cn": 3499,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"TVR|350i|1983-1989": {
+"i": 3103,
+"cn": 16136,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"TVR|S Series|1986-1994": {
+"i": 3104,
+"cn": 16392,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Talbot|Horizon|1978-1986": {
+"i": 3106,
+"cn": 4000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Beetle Cabriolet|1949-1980": {
+"i": 3107,
+"cn": 23136,
+"n": 34,
+"amb": 1,
+"med": 17542,
+"q1": 13930,
+"q3": 21024,
+"m": 15800.0,
+"rel": "medium",
+"wide": false,
+"p": 15800.0,
+"dev": -0.317
+},
+"Volkswagen|Golf GTI Mk2 16V|1985-1992": {
+"i": 3110,
+"cn": 16529,
+"n": 8,
+"amb": 0,
+"med": 18568,
+"q1": 16727,
+"q3": 22174,
+"m": 16700.0,
+"rel": "medium",
+"wide": false,
+"p": 16600.0,
+"dev": 0.01
+},
+"Volkswagen|Golf Mk2|1984": {
+"i": 3111,
+"cn": 6041,
+"n": 39,
+"amb": 0,
+"med": 4831,
+"q1": 3721,
+"q3": 6514,
+"m": 4400.0,
+"rel": "medium",
+"wide": false,
+"p": 4400.0,
+"dev": -0.272
+},
+"Volkswagen|Golf Mk3|1992": {
+"i": 3112,
+"cn": 8171,
+"n": 28,
+"amb": 16,
+"med": 2856,
+"q1": 2254,
+"q3": 3637,
+"m": 2600.0,
+"rel": "medium",
+"wide": false,
+"p": 2600.0,
+"dev": -0.682
+},
+"Volkswagen|Karmann Ghia Type 14|1955-1974": {
+"i": 3113,
+"cn": 28868,
+"n": 0,
+"amb": 3,
+"rel": "none"
+},
+"Volkswagen|Karmann Ghia Type 34|1961-1969": {
+"i": 3114,
+"cn": 33382,
+"n": 8,
+"amb": 1,
+"med": 23325,
+"q1": 17068,
+"q3": 39564,
+"m": 21000.0,
+"rel": "none",
+"wide": true
+},
+"Volkswagen|Scirocco Mk1|1974-1981": {
+"i": 3115,
+"cn": 10252,
+"n": 1,
+"amb": 0,
+"med": 5097,
+"q1": 5097,
+"q3": 5097,
+"m": 4600.0,
+"rel": "none",
+"wide": false
+},
+"Volvo|142|1967-1974": {
+"i": 3117,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|144|1966-1974": {
+"i": 3118,
+"cn": 8171,
+"n": 2,
+"amb": 0,
+"med": 7092,
+"q1": 6123,
+"q3": 8062,
+"m": 6400.0,
+"rel": "none",
+"wide": false
+},
+"Volvo|145|1967-1974": {
+"i": 3119,
+"cn": 11276,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|164|1968-1975": {
+"i": 3120,
+"cn": 14346,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|1800E|1969-1972": {
+"i": 3121,
+"cn": 34879,
+"n": 8,
+"amb": 2,
+"med": 37585,
+"q1": 33913,
+"q3": 50515,
+"m": 33900.0,
+"rel": "medium",
+"wide": false,
+"p": 34200.0,
+"dev": -0.028
+},
+"Volvo|240 DL|1975-1993": {
+"i": 3122,
+"cn": 5000,
+"n": 5,
+"amb": 0,
+"med": 10103,
+"q1": 8039,
+"q3": 12145,
+"m": 9100.0,
+"rel": "low",
+"wide": false,
+"dev": 0.82
+},
+"Volvo|240 Turbo|1980-1993": {
+"i": 3123,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|260 Series|1974-1982": {
+"i": 3124,
+"cn": 9227,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|262C Bertone|1977-1981": {
+"i": 3125,
+"cn": 16136,
+"n": 4,
+"amb": 0,
+"med": 14726,
+"q1": 13901,
+"q3": 21448,
+"m": 13300.0,
+"rel": "low",
+"wide": false,
+"dev": -0.176
+},
+"Volvo|740 Turbo|1984-1992": {
+"i": 3126,
+"cn": 7103,
+"n": 2,
+"amb": 0,
+"med": 18176,
+"q1": 17335,
+"q3": 19018,
+"m": 16400.0,
+"rel": "none",
+"wide": false
+},
+"Volvo|P1800 S|1963-1969": {
+"i": 3127,
+"cn": 39340,
+"n": 12,
+"amb": 7,
+"med": 15375,
+"q1": 11595,
+"q3": 39588,
+"m": 13900.0,
+"rel": "none",
+"wide": true
+},
+"Alpine|A610|1991-1995": {
+"i": 3128,
+"cn": 46135,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"NSU|Sport Prinz|1958-1967": {
+"i": 3129,
+"cn": 16392,
+"n": 1,
+"amb": 5,
+"med": 5107,
+"q1": 5107,
+"q3": 5107,
+"m": 4600.0,
+"rel": "none",
+"wide": false
+},
+"Panhard|Dyna Z|1953-1959": {
+"i": 3130,
+"cn": 11777,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Austin-Healey|Sprite Mk II-IV|1961-1971": {
+"i": 3133,
+"cn": 13323,
+"n": 4,
+"amb": 1,
+"med": 13962,
+"q1": 12997,
+"q3": 17892,
+"m": 12600.0,
+"rel": "low",
+"wide": false,
+"dev": -0.054
+},
+"Autobianchi|A112 Elite|1975-1986": {
+"i": 3134,
+"cn": 8171,
+"n": 1,
+"amb": 0,
+"med": 7533,
+"q1": 7533,
+"q3": 7533,
+"m": 6800.0,
+"rel": "none",
+"wide": false
+},
+"Jensen|Interceptor I|1966-1969": {
+"i": 3137,
+"cn": 41020,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jensen|Interceptor II|1969-1971": {
+"i": 3138,
+"cn": 38974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mini|1000|1967-1980": {
+"i": 3140,
+"cn": 9227,
+"n": 13,
+"amb": 2,
+"med": 11015,
+"q1": 9006,
+"q3": 13337,
+"m": 9900.0,
+"rel": "medium",
+"wide": false,
+"p": 9700.0,
+"dev": 0.073
+},
+"Land Rover|Series II|1958-1971": {
+"i": 3141,
+"cn": 22561,
+"n": 34,
+"amb": 2,
+"med": 23245,
+"q1": 16077,
+"q3": 31471,
+"m": 20900.0,
+"rel": "medium",
+"wide": false,
+"p": 20900.0,
+"dev": -0.074
+},
+"Land Rover|Series III|1971-1985": {
+"i": 3142,
+"cn": 21206,
+"n": 29,
+"amb": 5,
+"med": 23511,
+"q1": 17259,
+"q3": 31147,
+"m": 21200.0,
+"rel": "medium",
+"wide": false,
+"p": 21200.0,
+"dev": -0.0
+},
+"Land Rover|Range Rover Classic|1970-1996": {
+"i": 3143,
+"cn": 38600,
+"n": 32,
+"amb": 7,
+"med": 35755,
+"q1": 16746,
+"q3": 50141,
+"m": 32200.0,
+"rel": "none",
+"wide": true
+},
+"Chevrolet|Camaro Z/28|1967-1969": {
+"i": 3144,
+"cn": 98679,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Pontiac|Firebird Trans Am|1969-1969": {
+"i": 3145,
+"cn": 127426,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Citroën|SM|1970-1976": {
+"i": 3146,
+"cn": 46707,
+"n": 15,
+"amb": 17,
+"med": 42196,
+"q1": 29838,
+"q3": 60095,
+"m": 38000.0,
+"rel": "none",
+"wide": true
+},
+"Citroën|SM Cabriolet (conversion)|1971-1974": {
+"i": 3147,
+"cn": 83118,
+"n": 3,
+"amb": 0,
+"med": 122061,
+"q1": 106149,
+"q3": 235797,
+"m": 110000.0,
+"rel": "none",
+"wide": true
+},
+"Mercedes-Benz|300 SEL 6.3|1968-1972": {
+"i": 3148,
+"cn": 46135,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Alfa Romeo|2000 GTV|1970-1977": {
+"i": 3149,
+"cn": 39340,
+"n": 20,
+"amb": 2,
+"med": 44566,
+"q1": 38757,
+"q3": 53254,
+"m": 40100.0,
+"rel": "medium",
+"wide": false,
+"p": 40100.0,
+"dev": 0.019
+},
+"Chevrolet|Corvette|1958-1958": {
+"i": 3150,
+"cn": 80459,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Karmann Ghia Cabriolet|1957-1960": {
+"i": 3151,
+"cn": 50362,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|356 B|1959-1963": {
+"i": 3152,
+"cn": 71698,
+"n": 1,
+"amb": 0,
+"med": 79004,
+"q1": 79004,
+"q3": 79004,
+"m": 71200.0,
+"rel": "none",
+"wide": false
+},
+"Alfa Romeo|1900 TI Super|1954-1958": {
+"i": 3153,
+"cn": 69656,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Alfa Romeo|6C 2500 Super Sport|1939-1951": {
+"i": 3154,
+"cn": 180720,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bristol|406 Zagato|1959-1960": {
+"i": 3157,
+"cn": 95181,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|3200 CS|1962-1965": {
+"i": 3158,
+"cn": 90302,
+"n": 0,
+"amb": 8,
+"rel": "none"
+},
+"AC|Ace|1953-1963": {
+"i": 3161,
+"cn": 251332,
+"n": 0,
+"amb": 1,
+"rel": "none"
+},
+"Alfa Romeo|155 2.5 V6|1992-1997": {
+"i": 3162,
+"cn": 11376,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Alfa Romeo|Alfasud Ti|1974-1983": {
+"i": 3164,
+"cn": 12176,
+"n": 2,
+"amb": 6,
+"med": 17448,
+"q1": 15000,
+"q3": 19897,
+"m": 15700.0,
+"rel": "none",
+"wide": false
+},
+"Alfa Romeo|Giulietta Spider|1955-1965": {
+"i": 3169,
+"cn": 72662,
+"n": 29,
+"amb": 0,
+"med": 61040,
+"q1": 49782,
+"q3": 65808,
+"m": 55000.0,
+"rel": "medium",
+"wide": false,
+"p": 55000.0,
+"dev": -0.243
+},
+"Aston Martin|DBS|1967-1972": {
+"i": 3173,
+"cn": 93100,
+"n": 1,
+"amb": 0,
+"med": 87636,
+"q1": 87636,
+"q3": 87636,
+"m": 79000.0,
+"rel": "none",
+"wide": false
+},
+"Aston Martin|DBS V8|1969-1972": {
+"i": 3174,
+"cn": 108398,
+"n": 1,
+"amb": 0,
+"med": 87437,
+"q1": 87437,
+"q3": 87437,
+"m": 78800.0,
+"rel": "none",
+"wide": false
+},
+"Audi|200 Turbo|1979-1991": {
+"i": 3177,
+"cn": 12974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|R-Type|1952-1955": {
+"i": 3180,
+"cn": 51818,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bristol|411|1969-1976": {
+"i": 3190,
+"cn": 46855,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"DKW|Munga|1956-1968": {
+"i": 3191,
+"cn": 12974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"De Tomaso|Pantera GTS|1972-1979": {
+"i": 3196,
+"cn": 111849,
+"n": 3,
+"amb": 0,
+"med": 169632,
+"q1": 133289,
+"q3": 187768,
+"m": 152800.0,
+"rel": "low",
+"wide": false,
+"dev": 0.366
+},
+"Ferrari|308 GTB|1975-1980": {
+"i": 3204,
+"cn": 94501,
+"n": 2,
+"amb": 0,
+"med": 168754,
+"q1": 145617,
+"q3": 191891,
+"m": 152000.0,
+"rel": "none",
+"wide": false
+},
+"Ferrari|308 GTS|1977-1980": {
+"i": 3205,
+"cn": 80459,
+"n": 14,
+"amb": 0,
+"med": 99685,
+"q1": 86991,
+"q3": 111442,
+"m": 89800.0,
+"rel": "medium",
+"wide": false,
+"p": 86700.0,
+"dev": 0.116
+},
+"Ferrari|365 GTB/4 Daytona|1968-1973": {
+"i": 3214,
+"cn": 617321,
+"n": 5,
+"amb": 0,
+"med": 751174,
+"q1": 597357,
+"q3": 751930,
+"m": 676700.0,
+"rel": "low",
+"wide": false,
+"dev": 0.096
+},
+"Ferrari|400i|1979-1985": {
+"i": 3217,
+"cn": 83983,
+"n": 28,
+"amb": 9,
+"med": 89729,
+"q1": 67473,
+"q3": 135823,
+"m": 80800.0,
+"rel": "medium",
+"wide": true,
+"p": 80800.0,
+"dev": -0.038
+},
+"Fiat|600|1955-1969": {
+"i": 3224,
+"cn": 9768,
+"n": 12,
+"amb": 3,
+"med": 10080,
+"q1": 7212,
+"q3": 19246,
+"m": 9100.0,
+"rel": "none",
+"wide": true
+},
+"Fiat|Ritmo Abarth 125TC|1979-1985": {
+"i": 3227,
+"cn": 17704,
+"n": 7,
+"amb": 0,
+"med": 20916,
+"q1": 17640,
+"q3": 22200,
+"m": 18800.0,
+"rel": "low",
+"wide": false,
+"dev": 0.062
+},
+"Fiat|X1/9|1972-1989": {
+"i": 3228,
+"cn": 10975,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lancia|Aurelia B20 GT|1951-1958": {
+"i": 3241,
+"cn": 133709,
+"n": 7,
+"amb": 0,
+"med": 146328,
+"q1": 130942,
+"q3": 165014,
+"m": 131800.0,
+"rel": "low",
+"wide": false,
+"dev": -0.014
+},
+"Lancia|Beta Montecarlo|1975-1981": {
+"i": 3243,
+"cn": 18875,
+"n": 2,
+"amb": 0,
+"med": 28066,
+"q1": 26868,
+"q3": 29264,
+"m": 25300.0,
+"rel": "none",
+"wide": false
+},
+"Lancia|Delta HF Integrale 16V|1989-1991": {
+"i": 3244,
+"cn": 42875,
+"n": 4,
+"amb": 6,
+"med": 47626,
+"q1": 47388,
+"q3": 57894,
+"m": 42900.0,
+"rel": "low",
+"wide": false,
+"dev": 0.001
+},
+"Lotus|Europa S2|1968-1971": {
+"i": 3254,
+"cn": 25441,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Maserati|3500 GTi|1961-1964": {
+"i": 3256,
+"cn": 86460,
+"n": 3,
+"amb": 1,
+"med": 235137,
+"q1": 226095,
+"q3": 301460,
+"m": 211800.0,
+"rel": "low",
+"wide": false,
+"dev": 1.45
+},
+"Maserati|Mistral|1963-1970": {
+"i": 3257,
+"cn": 139197,
+"n": 2,
+"amb": 0,
+"med": 309812,
+"q1": 147668,
+"q3": 471957,
+"m": 279100.0,
+"rel": "none",
+"wide": true
+},
+"MG|TD|1950-1953": {
+"i": 3260,
+"cn": 25824,
+"n": 35,
+"amb": 0,
+"med": 24326,
+"q1": 19669,
+"q3": 28878,
+"m": 21900.0,
+"rel": "medium",
+"wide": false,
+"p": 21900.0,
+"dev": -0.152
+},
+"Peugeot|104 ZS|1979-1988": {
+"i": 3265,
+"cn": 11376,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Peugeot|405 Mi16|1988-1997": {
+"i": 3269,
+"cn": 9768,
+"n": 2,
+"amb": 0,
+"med": 12206,
+"q1": 9002,
+"q3": 15409,
+"m": 11000.0,
+"rel": "none",
+"wide": false
+},
+"Peugeot|405 T16|1993-1995": {
+"i": 3270,
+"cn": 25651,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|914-6|1969-1972": {
+"i": 3275,
+"cn": 85772,
+"n": 3,
+"amb": 3,
+"med": 38030,
+"q1": 27120,
+"q3": 85568,
+"m": 34300.0,
+"rel": "none",
+"wide": true
+},
+"Renault|Caravelle|1958-1968": {
+"i": 3283,
+"cn": 15349,
+"n": 0,
+"amb": 2,
+"rel": "none"
+},
+"Renault|Dauphine|1956-1967": {
+"i": 3284,
+"cn": 10975,
+"n": 1,
+"amb": 0,
+"med": 9662,
+"q1": 9662,
+"q3": 9662,
+"m": 8700.0,
+"rel": "none",
+"wide": false
+},
+"Rolls-Royce|Corniche|1971-1996": {
+"i": 3286,
+"cn": 46707,
+"n": 11,
+"amb": 0,
+"med": 78777,
+"q1": 59760,
+"q3": 94542,
+"m": 71000.0,
+"rel": "medium",
+"wide": false,
+"p": 62900.0,
+"dev": 0.52
+},
+"Rolls-Royce|Silver Shadow II|1977-1980": {
+"i": 3290,
+"cn": 25441,
+"n": 2,
+"amb": 0,
+"med": 26092,
+"q1": 21673,
+"q3": 30512,
+"m": 23500.0,
+"rel": "none",
+"wide": false
+},
+"Talbot|Samba Rallye|1982-1986": {
+"i": 3304,
+"cn": 12974,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volvo|P1800|1961-1973": {
+"i": 3307,
+"cn": 39340,
+"n": 20,
+"amb": 7,
+"med": 19866,
+"q1": 11434,
+"q3": 42526,
+"m": 17900.0,
+"rel": "none",
+"wide": true
+},
+"Volvo|P1800 ES|1971-1973": {
+"i": 3308,
+"cn": 30377,
+"n": 21,
+"amb": 0,
+"med": 29526,
+"q1": 22875,
+"q3": 35072,
+"m": 26600.0,
+"rel": "medium",
+"wide": false,
+"p": 26600.0,
+"dev": -0.124
+},
+"Volvo|PV444|1947-1958": {
+"i": 3309,
+"cn": 19498,
+"n": 4,
+"amb": 0,
+"med": 19692,
+"q1": 16768,
+"q3": 27553,
+"m": 17700.0,
+"rel": "low",
+"wide": false,
+"dev": -0.092
+},
+"Volvo|PV544|1958-1965": {
+"i": 3310,
+"cn": 17451,
+"n": 5,
+"amb": 1,
+"med": 13588,
+"q1": 13002,
+"q3": 18616,
+"m": 12200.0,
+"rel": "low",
+"wide": false,
+"dev": -0.301
+},
+"Panhard|PL17|1959-1965": {
+"i": 3318,
+"cn": 10975,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Autobianchi|Bianchina|1957-1969": {
+"i": 3322,
+"cn": 11457,
+"n": 0,
+"amb": 0,
+"rel": "none",
+"why": "cheap Panoramicas mixed with cabriolets"
+},
+"Abarth|695 SS|1964-1971": {
+"i": 3323,
+"cn": 51091,
+"n": 1,
+"amb": 1,
+"med": 570029,
+"q1": 570029,
+"q3": 570029,
+"m": 513500.0,
+"rel": "none",
+"wide": false
+},
+"DeLorean|DMC-12|1981-1983": {
+"i": 3327,
+"cn": 76215,
+"n": 8,
+"amb": 0,
+"med": 76622,
+"q1": 70205,
+"q3": 101010,
+"m": 69000.0,
+"rel": "medium",
+"wide": false,
+"p": 71400.0,
+"dev": -0.095
+},
+"Puma|GTE|1970-1980": {
+"i": 3328,
+"cn": 27733,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|Panda 4x4|1983-2003": {
+"i": 3329,
+"cn": 11777,
+"n": 67,
+"amb": 2,
+"med": 8692,
+"q1": 6000,
+"q3": 12449,
+"m": 7800.0,
+"rel": "medium",
+"wide": true,
+"p": 7800.0,
+"dev": -0.338
+},
+"Audi|S3 8L|1999-2003": {
+"i": 3330,
+"cn": 14954,
+"n": 51,
+"amb": 0,
+"med": 17305,
+"q1": 14421,
+"q3": 19590,
+"m": 15600.0,
+"rel": "medium",
+"wide": false,
+"p": 15600.0,
+"dev": 0.043
+},
+"BMW|523i (E39)|1995-2000": {
+"i": 3331,
+"cn": 10171,
+"n": 16,
+"amb": 0,
+"med": 7748,
+"q1": 5447,
+"q3": 13244,
+"m": 7000.0,
+"rel": "none",
+"wide": true
+},
+"Citroën|SM Mylord (Chapron)|1971-1974": {
+"i": 3332,
+"cn": 417008,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Audi|80 Competition (B4)|1994-1994": {
+"i": 3333,
+"cn": 17313,
+"n": 3,
+"amb": 0,
+"med": 22268,
+"q1": 16483,
+"q3": 23072,
+"m": 20100.0,
+"rel": "low",
+"wide": false,
+"dev": 0.161
+},
+"BMW|E36 Coupé M Clubsport|1997-1998": {
+"i": 3334,
+"cn": 17313,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|Spider 2000 Turbo|1981-1982": {
+"i": 3335,
+"cn": 14954,
+"n": 3,
+"amb": 0,
+"med": 24284,
+"q1": 18748,
+"q3": 26412,
+"m": 21900.0,
+"rel": "low",
+"wide": false,
+"dev": 0.464
+},
+"Mercedes-Benz|E 55 AMG (W210)|1997-2002": {
+"i": 3336,
+"cn": 25441,
+"n": 5,
+"amb": 0,
+"med": 30483,
+"q1": 27863,
+"q3": 30970,
+"m": 27500.0,
+"rel": "low",
+"wide": false,
+"dev": 0.081
+},
+"Rolls-Royce|Silver Seraph Park Ward|2000-2002": {
+"i": 3337,
+"cn": 58341,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|318is Coupé (E36)|1992-1998": {
+"i": 3339,
+"cn": 9363,
+"n": 23,
+"amb": 0,
+"med": 12504,
+"q1": 10219,
+"q3": 14664,
+"m": 11300.0,
+"rel": "medium",
+"wide": false,
+"p": 11300.0,
+"dev": 0.207
+},
+"Mercedes-Benz|CLK 55 AMG (209)|2002-2006": {
+"i": 3340,
+"cn": 21206,
+"n": 6,
+"amb": 0,
+"med": 25886,
+"q1": 24109,
+"q3": 27062,
+"m": 23300.0,
+"rel": "low",
+"wide": false,
+"dev": 0.099
+},
+"Lotus|Emira 2.0 Turbo SE|2025-2026": {
+"i": 3341,
+"cn": 73872,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Bentley|Arnage T|2002-2009": {
+"i": 3342,
+"cn": 48171,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Smart|Crossblade|2002-2003": {
+"i": 3343,
+"cn": 14954,
+"n": 14,
+"amb": 0,
+"med": 18017,
+"q1": 17324,
+"q3": 18832,
+"m": 16200.0,
+"rel": "medium",
+"wide": false,
+"p": 15800.0,
+"dev": 0.083
+},
+"Mazda|818 Coupé|1971-1978": {
+"i": 3344,
+"cn": 14954,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"BMW|Z3 2.2i|2000-2002": {
+"i": 3345,
+"cn": 17900,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|208 GTB/GTS|1980-1982": {
+"i": 3346,
+"cn": 74399,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Ferrari|208 GTB/GTS Turbo|1982-1989": {
+"i": 3347,
+"cn": 81100,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Fiat|Uno Turbo i.e. 1.4|1989-1994": {
+"i": 3348,
+"cn": 17000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Jaguar|Daimler Double Six 6.0 (XJ81)|1993-1994": {
+"i": 3349,
+"cn": 15999,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Lotus|Elan M100 SE Turbo|1989-1993": {
+"i": 3350,
+"cn": 17499,
+"n": 2,
+"amb": 0,
+"med": 18944,
+"q1": 18919,
+"q3": 18970,
+"m": 17100.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|S 55 AMG (W220)|1999-2002": {
+"i": 3351,
+"cn": 19800,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|R107 380SL|1980-1985": {
+"i": 3352,
+"cn": 25099,
+"n": 1,
+"amb": 0,
+"med": 26131,
+"q1": 26131,
+"q3": 26131,
+"m": 23500.0,
+"rel": "none",
+"wide": false
+},
+"Mercedes-Benz|R129 280SL|1993-2001": {
+"i": 3353,
+"cn": 20200,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Mercedes-Benz|W124 E 220|1993-1995": {
+"i": 3354,
+"cn": 8400,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Nissan|300ZX Turbo Z31|1984-1989": {
+"i": 3355,
+"cn": 19100,
+"n": 1,
+"amb": 0,
+"med": 21639,
+"q1": 21639,
+"q3": 21639,
+"m": 19500.0,
+"rel": "none",
+"wide": false
+},
+"Toyota|Land Cruiser 40 Series|1960-1984": {
+"i": 3356,
+"cn": 27000,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Toyota|Land Cruiser 45 Pick-up|1963-1984": {
+"i": 3357,
+"cn": 25700,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Volkswagen|Golf GTI 25 Jahre (Mk4)|2001-2003": {
+"i": 3358,
+"cn": 12001,
+"n": 0,
+"amb": 0,
+"rel": "none"
+},
+"Porsche|Boxster 2.7 (986)|1999-2004": {
+"i": 3359,
+"cn": 19899,
+"n": 144,
+"amb": 0,
+"med": 22367,
+"q1": 19185,
+"q3": 25268,
+"m": 20200.0,
+"rel": "medium",
+"wide": false,
+"p": 20200.0,
+"dev": 0.015
+}
+}

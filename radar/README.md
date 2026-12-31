@@ -90,3 +90,9 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 - Market values use EU prices only. AutoScout24 is read with `cy=D,A,B,E,F,I,L,NL` (the .com site shows a UK layout, but no UK cars come through this filter). Never add `GB`.
 - UK sales (pounds) stay out of `weigh.py`; they are kept under `uk` in `sales.json` for reference. At least 3 EU sales are needed before sales count.
 - v349 also: Boxster 2.7 (986) added; SLK 230 facelift (2001-2004) linked to the SLK 230.
+
+## Models that only Carnomics has (user's request, 31 Dec 2026, v350)
+
+- `cn_check.py` DUMP...: market check on EU asking prices for Carnomics models without a Classic-Analytics counterpart; writes `cn_market.json`, which `analysis.py` puts in `market.json` (`cnonly`). `RULE` and `DROP` hold the patterns
+  checked by hand; look at the example adverts before adding a model.
+- Proposals only (62 models 10% or more off). Nothing is applied until the user agrees. The BMW 318is (E36) would rise above EUR 10,000 and then enter the radar: the user wants it out, so ask first.

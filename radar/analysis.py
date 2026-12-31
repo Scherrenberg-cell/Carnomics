@@ -283,6 +283,17 @@ def main():
         verify[-1].update({'use': use, 'chk': {z: e[z] for z in ('r', 'm', 'lo', 'hi', 'p', 'na', 'ns', 'why', 'e') if z in e}, 'dev': e.get('dev')})
     verify.sort(key=lambda v: (-abs(v['dev'] or 0), v['mk'], v['md']))
     pairs = {'n': len(verify), 'med': round(st.median(ratios), 2) if ratios else None, 'within10': sum(abs(r - 1) <= 0.10 for r in ratios), 'over20': sum(abs(r - 1) >= 0.20 for r in ratios)}
+    # models that only Carnomics has, checked against the EU market (cn_check.py); proposals, nothing is applied by itself
+    try: CNM = json.load(open(os.path.join(HERE, 'cn_market.json')))
+    except Exception: CNM = {}
+    cnt2 = {}; cnonly = []; byk = {c['mk'] + '|' + c['md'] + '|' + c['y']: c for c in T if not c['ca']}
+    for x in H:
+        if x.get('v') == 'CN' and not x.get('gone'): cnt2[x['i']] = cnt2.get(x['i'], 0) + 1
+    for k, e in CNM.items():
+        c = byk.get(k)
+        if not c or e['rel'] == 'none' and not cnt2.get(c['i']): continue
+        cnonly.append({'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'vcn': round(c['b'] * c['cf']['2']), 'adv': cnt2.get(c['i'], 0), **{z: e[z] for z in ('n', 'q1', 'q3', 'm', 'p', 'dev', 'rel', 'why') if e.get(z) is not None and not (e['rel'] == 'none' and z in ('m', 'p', 'dev'))}})
+    cnonly.sort(key=lambda v: (-abs(v.get('dev') or 0), v['mk'], v['md']))
     srcs = {}
     for x, m, f3 in rows:
         s = srcs.setdefault(x['src'], {'n': 0, 'q': []}); s['n'] += 1
@@ -311,7 +322,7 @@ def main():
            'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
            'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
-           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'checks': checks, 'pairs': pairs, 'values': {k: sum(1 for x in H if not x.get('gone') and x.get('v') == k) for k in ('CA', 'CN')}, 'tracked': tracked.build(H, T)}
+           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'checks': checks, 'cnonly': cnonly, 'pairs': pairs, 'values': {k: sum(1 for x in H if not x.get('gone') and x.get('v') == k) for k in ('CA', 'CN')}, 'tracked': tracked.build(H, T)}
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "
