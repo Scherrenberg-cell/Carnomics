@@ -293,6 +293,7 @@ def main():
         c = byk.get(k)
         if not c or e['rel'] == 'none' and not cnt2.get(c['i']): continue
         cnonly.append({'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'vcn': round(c['b'] * c['cf']['2']), 'adv': cnt2.get(c['i'], 0), **{z: e[z] for z in ('n', 'q1', 'q3', 'm', 'p', 'dev', 'rel', 'why') if e.get(z) is not None and not (e['rel'] == 'none' and z in ('m', 'p', 'dev'))}})
+        if cnonly[-1].get('m'): cnonly[-1]['dev'] = round(cnonly[-1]['m'] / cnonly[-1]['vcn'] - 1, 3)      # against the value of today: an accepted proposal drops out
     cnonly.sort(key=lambda v: (-abs(v.get('dev') or 0), v['mk'], v['md']))
     srcs = {}
     for x, m, f3 in rows:

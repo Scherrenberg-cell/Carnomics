@@ -96,3 +96,10 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 - `cn_check.py` DUMP...: market check on EU asking prices for Carnomics models without a Classic-Analytics counterpart; writes `cn_market.json`, which `analysis.py` puts in `market.json` (`cnonly`). `RULE` and `DROP` hold the patterns
   checked by hand; look at the example adverts before adding a model.
 - Proposals only (62 models 10% or more off). Nothing is applied until the user agrees. The BMW 318is (E36) would rise above EUR 10,000 and then enter the radar: the user wants it out, so ask first.
+
+## Accepting or rejecting proposals in the app (user's request, 31 Dec 2026, v351)
+
+- Tab "Carnomics vs Classic-Analytics": Accept / Reject per proposal (or all undecided ones in a list), with an optional remark. Kept in the user's browser and mailed with the remarks; the block has a line
+  `Decision: accept|reject|undo EUR <value>`. `remarks.py` stores `dec` and `p` in `remarks.json`; a rejection without text is resolved at once.
+- Work session: `python3 radar/apply_proposals.py --dry`, then without `--dry`. An accepted proposal with a remark is skipped until its key is given as an argument: read the remark first. Then raise the version, run `weigh.py`,
+  `update_radar.py`, `analysis.py`, test and commit. The daily task only records decisions; it never changes the database.

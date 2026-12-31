@@ -6,6 +6,7 @@ MAIL_DIR holds saved Gmail messages (JSON with id, date, plaintextBody and/or ht
 blocks separated by a line "----"; a block has a line "Key: <advert URL or cand:make|type>", optionally
 "Reason: <label> [code]" and "Comment (<date>): <text>". The newest remark per key is kept in radar/remarks.json:
   {key: {"r": code, "t": text, "d": date, "m": mail id}}
+A remark on a proposal (tab 'Carnomics vs Classic-Analytics') can have a line "Decision: accept|reject|undo EUR <value>", stored as dec and p.
 The text is data written by the user; it is shown in the app and used by analysis.py only through the reason code:
   adverts:   wrong_match, auction -> left out of the ratios; other codes -> shown as a reason with the advert
   car types: irrelevant -> hidden from "Not in Carnomics database yet"; add -> marked as requested
@@ -37,7 +38,8 @@ def blocks(t):
         txt = (c.group(2).strip() if c else '')
         txt = re.split(r'\n\s*\n', txt)[0].strip()          # stop at the first blank line (signatures, quoted text)
         if txt == '-': txt = ''
-        yield key, code, txt[:400], (c.group(1) if c and c.group(1) else None)
+        d = re.search(r'^\s*Decision:\s*(accept|reject|undo)\s+EUR\s+([\d.,]+)\s*$', b, re.M) if key.startswith('var:') else None
+        yield key, code, txt[:400], (c.group(1) if c and c.group(1) else None), ((d.group(1), int(re.sub(r'\D', '', d.group(2)))) if d else None)
 
 REMOVE = re.compile(r"\b(please|pls)\b.{0,12}\b(remove|ignore|delete)\b|\b(verwijder|negeer|weglaten|graag weg)", re.I)
 
@@ -45,7 +47,8 @@ def simple(R, key):
     """Requests that need no judgement are carried out at once (31 Dec 2026: remarks were stored but nobody acted on them)."""
     v = R[key]; txt = v.get('t') or ''; day = datetime.date.today().strftime('%d %b %Y')
     ask = bool(REMOVE.search(txt)) and len(txt) < 200 and not re.search(r'\bif\b|\bvalue\b|\bwaarde\b|\bmatch', txt, re.I)
-    if key.startswith('http') and (ask or v['r'] == 'auction'):
+    if v.get('dec') == 'reject' and not txt: v['resolved'] = f'proposal rejected, value kept ({day})'
+    elif key.startswith('http') and (ask or v['r'] == 'auction'):
         v['x'] = True; v['resolved'] = f'removed from the Deal Radar ({day})'
     elif key.startswith('cand:') and (ask or v['r'] == 'irrelevant'):
         v['r'] = 'irrelevant'; v['resolved'] = f'removed from "Not in Carnomics database yet" ({day})'
@@ -59,18 +62,22 @@ def main(d):
         except Exception as e: print('skip', f, e); continue
         if '[Carnomics comment]' not in (m.get('subject') or ''): continue
         day = (m.get('date') or '')[:10]
-        for key, code, txt, cd in blocks(text_of(m)):
+        for key, code, txt, cd, dec in blocks(text_of(m)):
             if not (key.startswith('cand:') or key.startswith('var:') or key.startswith('http')): continue
             prev = R.get(key)
             d0 = cd or day
-            if prev and (prev.get('m') == m.get('id') or (prev.get('t') == txt and prev.get('d') == d0)):
+            if prev and (prev.get('m') == m.get('id') or (prev.get('t') == txt and prev.get('d') == d0 and (prev.get('dec'), prev.get('p')) == (dec if dec and dec[0] != 'undo' else (None, None)))):
                 continue      # already recorded from this mail, or the same remark sent twice (keeps reasons set in a work session)
             if prev and prev.get('d', '') > d0: continue
             R[key] = {'r': code, 't': txt, 'd': d0, 'm': m.get('id')}; n += 1
+            if dec and dec[0] != 'undo': R[key].update({'dec': dec[0], 'p': dec[1]})
+            elif dec and not txt and not code: R[key]['resolved'] = 'decision withdrawn'
             simple(R, key)
     json.dump(R, open(OUT, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
     print(f'remarks read: {n}, in total {len(R)}')
-    op = [(k, v) for k, v in R.items() if not v.get('resolved')]
+    acc = [k for k, v in R.items() if not v.get('resolved') and v.get('dec') == 'accept' and not v.get('t')]
+    if acc: print(f'ACCEPTED PROPOSALS: {len(acc)} waiting to be applied in a work session (python3 radar/apply_proposals.py). Mention the number in the report and the push notification.')
+    op = [(k, v) for k, v in R.items() if not v.get('resolved') and k not in acc]
     if op:
         print(f'OPEN REMARKS: {len(op)} of the user\'s remarks still need work. Start the report AND the push notification with this number and list them:')
         for k, v in sorted(op, key=lambda i: i[1].get('d') or ''): print(' -', v.get('d'), k[:90], '|', v.get('r') or '-', '|', v.get('t') or '-')
