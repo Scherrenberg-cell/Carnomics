@@ -61,9 +61,12 @@ def todo(maxn):
 
 def merge(v):
     done = load(PHOTOS, {}); today = datetime.date.today().isoformat(); n = 0
+    keys = {x['u']: x['k'].rsplit('|', 1)[0] for x in load(os.path.join(HERE, 'history.json'), {'listings': []})['listings'] if x.get('k')}
     for r in v:
         if not r.get('u') or r.get('c') not in CODES: print('skipped (bad entry):', r); continue
-        done[r['u']] = {'c': r['c'], 'a': bool(r.get('a')), 'n': (r.get('n') or '')[:160], 'd': today}; n += 1
+        done[r['u']] = {'c': r['c'], 'a': bool(r.get('a')), 'n': (r.get('n') or '')[:160], 'd': today}
+        if r['c'] == 'model' and keys.get(r['u']): done[r['u']]['k'] = keys[r['u']]     # counts only as long as the advert is matched to this model
+        n += 1
     json.dump(done, open(PHOTOS, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
     a = sum(1 for r in done.values() if r['a']); w = sum(1 for r in done.values() if r['c'] == 'model')
     print(f'photo checks saved: {n} new, {len(done)} in total ({a} auction, {w} different model)')

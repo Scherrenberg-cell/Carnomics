@@ -59,3 +59,13 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 
 - `remarks.py` carries out simple requests at once (remove, ignore, auction) and prints `OPEN REMARKS` for every remark without `resolved`; those need work the same day. Never leave a remark only recorded (31 Dec 2026).
 - `ONLY` in `match.py` may name a tuple of models (both databases, `model` or `model|years`); `fits_911` keeps GT3, GT2, RS and Speedster apart from a plain 911. Types of US makes that Carnomics lacks are not proposed.
+
+## One value per advert (user's request, 31 Dec 2026, v345)
+
+- `samecar.py` decides whether a database row really is the car of an advert (type, engine, body, generation, years, version words). `update_radar.py` (`choose_values`) then sets per
+  advert `v` = `CA` (Classic-Analytics has the car), `CN` (only Carnomics has it) or none, with `k`/`i`/`cf` for that row; the app shows only that value. `nv` tells the nearest model and why it does not fit.
+  Matches set by hand (`overrides.json`, `ONLY` in `match.py`) go before the check.
+- Adverts without a value: `market.json` -> `candidates`, tab "No valuation yet"; `advice.json` holds a first proposal per type (add / extend / link / ignore).
+- `samecar.partner()` pairs every Carnomics model with the same Classic-Analytics model; `market.json` -> `verify` (differences of 10% or more in condition 2) and `pairs` (summary), tab
+  "Carnomics vs Classic-Analytics". Look-alikes that are other cars: `DIFFERENT` in `samecar.py`.
+- A photo verdict "different model" only counts as long as the advert is matched to the model it was given for (`k` in `photos.json`).

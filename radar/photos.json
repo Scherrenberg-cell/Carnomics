@@ -1,7 +1,7 @@
 {
 "http://track.classic-trader.com/track/click/30949742/www.classic-trader.com?p=eyJzIjoiRFhLOVpmeUowMFdSRkNNZm5sZnA1bnZLemNvIiwidiI6MiwicCI6IntcInVcIjozMDk0OTc0MixcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy5jbGFzc2ljLXRyYWRlci5jb21cXFwvYmVcXFwvb2xkdGltZXJcXFwvYWR2ZXJ0ZW50aWVcXFwvY2FkaWxsYWNcXFwvZmxlZXR3b29kXFxcL2ZsZWV0d29vZC1icm91Z2hhbVxcXC8xOTkyXFxcLzQ2NTMyMD91dG1fc291cmNlPUNsYXNzaWMrVHJhZGVyJnV0bV9tZWRpdW09ZW1haWwmdXRtX2NhbXBhaWduPXNhdmVkX3NlYXJjaF9hbGVydFwiLFwiaWRcIjpcIjQ4MzY5Y2Q1Mzk1YzRjNzY5OGExMTU5ZThkYzQwOTkzXCIsXCJ1cmxfaWRzXCI6W1wiMzAyNDhmMmJjNmUzYmUxMGNhN2FiNTBmODFlYjBiYjU2OGZhNzY4MFwiXSxcIm1zZ190c1wiOjE3OTgzNDQxNjZ9In0": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Cadillac Brougham hearse conversion (1990s), not a 1968 Fleetwood"
 },
@@ -13,7 +13,7 @@
 },
 "http://track.classic-trader.com/track/click/30949742/www.classic-trader.com?p=eyJzIjoib3ZIRWdYOHNlMkRrTTZMLTZwVnk5WG1uZkJJIiwidiI6MiwicCI6IntcInVcIjozMDk0OTc0MixcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy5jbGFzc2ljLXRyYWRlci5jb21cXFwvYmVcXFwvb2xkdGltZXJcXFwvYWR2ZXJ0ZW50aWVcXFwvdm9sa3N3YWdlblxcXC9nb2xmXFxcL2dvbGYtbWstaS0xLTFcXFwvMTk4MlxcXC80NzQ3NDE_dXRtX3NvdXJjZT1DbGFzc2ljK1RyYWRlciZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9jYW1wYWlnbj1zYXZlZF9zZWFyY2hfYWxlcnRcIixcImlkXCI6XCJmODQyMTQwZmQ2MmU0ZTc4OTk0Mjg0YTA2ZTYyMTAyZFwiLFwidXJsX2lkc1wiOltcIjMwMjQ4ZjJiYzZlM2JlMTBjYTdhYjUwZjgxZWIwYmI1NjhmYTc2ODBcIl0sXCJtc2dfdHNcIjoxNzk4MjU5MzY2fSJ9": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-28",
 "n": "VW Golf Mk1 5-door hatchback, not a Cabrio"
 },
@@ -37,7 +37,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGOuZIFRY6tsVaACcIKsfdR7JwfP3U-BGg1ARG1Vdgq4K3xU2nDzdjaBxjCppZhFQuQwXLQlI3P3QEXySLMV4IbW0-3V20hx4EIKsbXbIrSZMN0uQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "R129 SL, not an R107 280 SL"
 },
@@ -67,7 +67,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUwOTksInQiOjcwMTEsInMiOjUxfQAzAAAAAAGSmhLbp0mrX8lqWMCEEEfZUk4Q5wIAbKIIdsJrrZqNsTMAUs2wlS-C7EH5Zn86NOxp2zmKckQvsc2HwEV3ioem-bk8ztMV3E7V7NNzHHaFNKWCvw": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Lotus Elan M100, not an Esprit"
 },
@@ -79,19 +79,19 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDMsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGWoTddiL2MDr-Sw7w2TQ8NqB43DvI-IwSr3cE8CThfjFWZ6gVvaqPyUCZ5SZ_X69nf_T0UF2Ftj2jzyGepXPuRHRI4yvZdANM74cjA9btCj4ddiA": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Mercedes CLK W208 Cabriolet, not a G-Class"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDQsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGW25KIN9u-7n1u3tEpxcmN2Hjkkwt2hEjlZ3oc2mgiud_8kWg-HhDdlbcm1FArBygtkmTvSnzUnp95rfVjsMdAoR6i8V0nfSCrVhjA6_obOv1k1g": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Mercedes W202 C-Class, not a 190"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDQsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGW25KIPx1Cg1Yf_IK7oD2HQiTnhMEBhm-NpyHFQHMMynNohD9N38ZaLG15i26LTtfkfoy3q9lTgMOk8_E9mzSN62jmVuxYjVj-n2KxDavbmuXm4Q": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "BMW E65 7-series, not an E23 735i"
 },
@@ -103,7 +103,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDQsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGW25KIT98BuDBus4WwrhaLLHKV5MYtTmejmWWUnFTxan_NloBK8pAeyK17RfHzxE-tP6_iuY4NDC5MoKyfvJWhFrLHYqAf1NRlOVeXPfMyr7Ovhg": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Mercedes CLK W208 coupe, not a 1976-80 200"
 },
@@ -121,13 +121,13 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDQsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGW25KIW_nu4ofV9u71u59FrrEKwnsh1m7qiKIKLdwiBexgz1gF18rIrlKzE_tbWphTYqQUxSSMjCqThxWp8wI3qF5A_SsRZTUrU6cx81kVN7i9YA": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Mercedes W210 E-Class, not a C 36 AMG"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDQsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGXZkemYFVpf48noU_PC6Ih9s2IYKgtO2JsQeRVGn-1cYVUzUjV11Qp_3_KRXYlQMpJtY8mzwrG2oRSB5l_sS7lYW0Y1-CeyA4vuUs9HPlcoMIZbA": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-29",
 "n": "2nd-gen Honda Prelude (AB), not 1st gen"
 },
@@ -139,7 +139,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDQsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYEuPsWq_3UgO2K27b597e-FknVYgDwTWaW4nsDTjtBAAqZ86H8Uk1_4tkwrHm5kYUooEbi_dD515VfoogalVKFdfs-x0tfmVUA9nLt94N7RAIEQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Mercedes C-Class Sportcoupe (CL203), not a 200 saloon"
 },
@@ -187,13 +187,13 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGY0lqq0EBsaJqkw_fEX34oVSBEGpJDMzuS6qDuFtdCNwnGlJj0uqa9z_DMSBG-g67Ei6xTXJXV4_JR_DElixrSl4ZZQZZKEwEAq76tyfO8BPRYRA": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "Mercedes W211 E-Class saloon, not a W123 200"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGY0lqq3KIyNBsqoh-nnH7PcEkmzGJiOn1SxKfPRWZGweX80OXFKXsPMhfSv9KP0Ai5HSD--GSwqU9QE_WKn8YY2e5_imkNrAjjQuAgYiaBZ4I34g": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "BMW E46 coupe, not an E36"
 },
@@ -205,7 +205,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGY0lqqxL1XZ3IBMZuVC25TLtWLRe1YL-ciOOooJibNrdRjVn3bJ-uXWgKiBh6novZtFP7p87P01ASh1Zc4sJVfHU1d9nY2sm-b2B5YGhZRq9UL9w": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "Mercedes W202 C-Class saloon, not a W123 240 D"
 },
@@ -217,37 +217,37 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYM5C511fRjyPS2zdArq0Nq4BZelbr5cn5Co-ZqlCOj3H5BrhCnZf2b3e4W9XNdjQo7xY0LoMOK0p5Z-dGbUv-TSxyUWZek_QRiW6wnMJdVSHlOg": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-30",
 "n": "BMW E30 convertible, not a 325iX"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYM5C53lziyxHCeNndik1o5Bb1g83AFxdgF3wkcnvfRTDoa2hleBPP7suVQffO-7btYQTkCbAr2TwQiY3cSHk5R19UolQtNlRwbKUuPUbyiDaDiA": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "Audi A4 B6 Avant, not a TT"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYM5C55z-q6TYer8rH5bQrCAnQ0XAAiKeIzn-qJcVGwxyCitDyA4vEAfSbtS2v9phswDioHKnUx0S5IzggBLFfrQ736HFOSKhoWEZ4Wgp_N8jtGg": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "Opel Astra G Coupe, not the Astra F Cabrio"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYM5C6AwjDzqJcchzkYA4dYOGlEY5HpRRmCsuGxZrYZ6o-nu_AVFjTwRjcJdx7YRQAQV1nW2Tv6sONMG9ZIUxzfZ9MZvG7ToXoYKun54WdMzepKw": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-30",
 "n": "BMW E36 coupe, not an E30 318iS"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYM5C6C_B7w1n00dMUVPnI6GxG8qqiTvNwDHKaxXZOh0p385_ejspqkVS1_g8e3YSQC8_so3peDeo_heWkmoVWGkbcfC9NwPIROjR66F2a90io3Q": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "BMW E65 7 Series, not an E38"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYM5C6E5fJkRHmcr4HnambQN8HLNj9eJICxFaBZ0XececlQd6pg92DiLEFwKMISwVRUZpG2kOVB9nDZuHJBdDIsnHAmwuPDT2WHRO4zNrmeMmGuw": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "BMW E36 Compact (323ti), not an E46"
 },
@@ -259,7 +259,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGYM5C6ND9ygqutxO1MKMyRiSzsAY5eHj-w-R7_46YEhfP2UZ16490AQ1ZTb1D4V_5g-f0kw1VVY1tY5OkUZjdopAHf-5NdQKwEMaOH9KnVLH50bg": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "BMW E39 520i, not an E12"
 },
@@ -295,7 +295,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGZTHqCpnckOUor8gvidvZjOI8SDjT0rNquXD3jYex_4HWfBI0AafDhSVWY152fdE5FO-Rt9ZOqtqYXv9u9RMaEDEn-PJt42jG_WV28PYjlK5MSAw": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "735i E38 saloon, not an E23"
 },
@@ -307,7 +307,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDUsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGZTHqCrmOS2HnLbawQmgWSxsmgD_IEP0W-AP9z-N8LHqczblNgDf18AZ3v7HyvrUIDrbpk_36twkQQ32-eaJAHZsRLBu_kfPQdrJnX1iDP0v2c8g": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "E 430 W210, not a W124 300 E"
 },
@@ -325,7 +325,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGZ30yn3SMB0yIz1VdPC9R33tJLrba1J-9AgON94gTLJMZoZLA80oV0HNsUoyrXXf8-rj34tAk5xmljZAsSvK2gUX3JGh3CUKpqIrh1FIvHK8xrcQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "E46 318Ci coupe, not an E36"
 },
@@ -343,7 +343,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGahmGa_vwu-Qv9yRlu1qfhm1JVFWsHlm1-uDhRlFTV4jap8qx2_Ssg-Kdy9H15WlTDYitd6vf-MPWKQgaN7cbKQ6-43xUSFtvpghjlOVnW0EQioA": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "plain silver Polo III, not a Harlekin"
 },
@@ -361,7 +361,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGahmGbIfeqruwo9GFnE1YsnEbHT1jzMD3-FGDcC96w7S1NAUoxf3zAT57hY9EiOFkRSlOaRbFlj429mdZqmGWryALc2HSuSPJhNTIX4CU1CpI70Q": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "E34 saloon, not an E39 Touring"
 },
@@ -391,25 +391,25 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbMPV0hJGO-PT2rA3w_xFmDwb11TRoGMFr03iu2yNPAm-S295ABoLMPaQzjuEFXoY7oeayBQaMwdc_KlB9nXKv_z_ZqJKONL8cM7M_iSB3i0J2PQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "500 SLC coupé (C107), not a 500 SE saloon"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbSOAYMarr3Jd7KhQ_vr70DQ9M-AAJAjmbZdBUCWme1dvq4NqEku89F0Yd0iDDeI2M-D6nT1PER0Az5YUJHd0J3ETuyh8ovLoXm8v0M3GOlTk2Tg": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-31",
 "n": "E36 316i Compact, not an M Roadster"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbSOAYQ-_lNUCETwScrOEGW1zurZQaORLs2LKSQUq0NE_x2cjIUPGQyXHhiuPAlkgp6vzwVUIEomN46qU602t5mx0qZlnx8q7rUSYHYJjfTgbaLQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "520i E39 saloon, not an E12"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbSOAYU5UFyXDQxWKdHQiKWDiTF9_bljz-wHL0HzO7iBGtlpjim9Suth87B4Xzrn_DmFOMdeRf5Kc6Nxfal4igyV-LecKAziMHZRJ9Zbb1XNOBDQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Civic Coupé EJ (1996-2000) in racing livery, not the 1983-1987 Civic"
 },
@@ -421,13 +421,13 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbSOAYfQVNZdsIOAFnu-FwXM3kjgGRtkjO-M-cxPcc2bBMsB4uSgpit_bUAW_eUhnmbUDlrTU_aLIe3JmE8mbPLFr8S-29k7UWenBsmKrWRk6TZQ": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-31",
 "n": "Golf III hatchback, not a Golf I Cabriolet"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDYsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbSOAYh-ofDC-pgUxWw8QctL2eXXa7BoxkN8QHviOINbNiShR-Up0xTIfcJEUFlPpiIgsSVb7eF7zAFZBg46l10YeT7PrvY8cuhcsjSquRjmSFzg": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "E36 Compact 323ti, not an E46"
 },
@@ -445,25 +445,25 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbU1vUVFWEeGif3VSNzsBQ4Q1NR3bdmaBamKbqm-8xfzyGzuwclLNdTCY6mcvAiRX_LYKkZKuw_5vA55XYRM8lO8V_5SFnl9jcfG97a-6dwK7T7Q": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "SLK 230 (R170), not a G-class"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbU1vUXKCK45Z0H6gdazo-egFCC3rEfweEKlzzL87oZ5N8APRGM4pH3hoxf7c2kR6es2z1sI0Q11mHk5IpUiZahaiua01bkqonbEWqc-t9lviaMA": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Golf III hatchback, not a Golf I Cabriolet"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbU1vUYM7uEi2Nn5YRW4LToaqj0WOlYCbZbO98t1VllZWJdgQedJT6DQ35qQSpWlQfiVb80-Myx7A_3rvwl7TJml97cX7kTXZkg0aC6RLAJGmFFQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Audi 100 C4 saloon, not a C3"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbU1vUZMAHdC6TnbNoeNUQBGm2Uukus2gZXZJC08RDcGodvsZ_p5O763CayLncKpPosZyVwNO34KzA4BFX58MAQvGjFT1eaAz3oLsHLzBrgq0ACQ": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "CLK W209 coupe, not a W123 200"
 },
@@ -481,7 +481,7 @@
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbU1vUdH73IJE0F8GAZaT7I4z37x3xV1HGgIS1TZdp2u9XxgxONxomFrzplMLZrQ0SWJlDS5UX77WJMyivySX5c3QaXABzYQFdrzbUSwFaW9AEig": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "VW up! GTI, not a Lupo GTI"
 },
@@ -535,13 +535,13 @@
 },
 "https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/0d56160371c2474aad31c3dece11ff9b": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-29",
 "n": "VW Golf I hatchback, not a Cabriolet"
 },
 "https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/55609214ec5b4db390e1b1b478b89af1": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "BMW E12 5 Series saloon, not an E34"
 },
@@ -565,7 +565,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/f21324273c634caea0a5f0c0769c83e5": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Alfetta 2.0 saloon rear (badge), not a GTV"
 },
@@ -577,7 +577,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/3d756a422481412fb79153d30486e39a/19daccf5df304178ad13218f37143396": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-28",
 "n": "Mercedes CLK W209, not the W208 CLK 320"
 },
@@ -589,19 +589,19 @@
 },
 "https://links.autoscout24.com/a/zc/333/3d756a422481412fb79153d30486e39a/9a135d3bd0064d0a8aad788f5ff1e2f7": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Mercedes CLK W208 coupe, not a 1976-80 200"
 },
 "https://links.autoscout24.com/a/zc/333/3d756a422481412fb79153d30486e39a/caabcc5d5d434af18b89e29268112708": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-28",
 "n": "R129 SL, not the R107 300 SL"
 },
 "https://links.autoscout24.com/a/zc/333/3d756a422481412fb79153d30486e39a/cff07548261443908149a77278f66454": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Renault Clio II rally car, not a Megane Cabrio"
 },
@@ -619,7 +619,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/3d756a422481412fb79153d30486e39a/fa182a4c403741e49fc9503117b4a47f": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Lexus IS 200 (XE10), not an IS F"
 },
@@ -631,7 +631,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/4562c50da12449179e30aabb90c1eb9c/48adf94874834f2bb54bb1f7f47bd208": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Renault 19 from the 1990s, not a 1972 model"
 },
@@ -643,7 +643,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/4562c50da12449179e30aabb90c1eb9c/80b6146a89e446e2ba18c29940c13b82": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "E38 saloon, not a 1979-1986 728i"
 },
@@ -691,13 +691,13 @@
 },
 "https://links.autoscout24.com/a/zc/333/5f9294eaff134c6fb54bf37a5cb8a4f9/c53c8b3480504775a2e5a356b8292aa2": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "4th-gen Honda Accord saloon, not the Aerodeck"
 },
 "https://links.autoscout24.com/a/zc/333/5f9294eaff134c6fb54bf37a5cb8a4f9/c6b2239b0add4d2f8446cc3057380e64": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "third-generation Firebird Trans Am (1980s), not the 1969 car"
 },
@@ -709,7 +709,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/6de214e0768e41ae80d4dd7e1905e4f8/13658022bec14aadbafc293c0e1a1fc5": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "first-gen Lexus IS 200 with body kit, not an IS F"
 },
@@ -727,7 +727,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/6de214e0768e41ae80d4dd7e1905e4f8/4ed1b18aef414654b34dced69ed0dda5": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-30",
 "n": "BMW E36 coupe (lowered, aftermarket wheels), not an E30 318iS"
 },
@@ -739,7 +739,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/6de214e0768e41ae80d4dd7e1905e4f8/606857ad23bb4b94917fcf9dcca26bd5": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-30",
 "n": "Lancia Kappa saloon, not a Thema"
 },
@@ -769,19 +769,19 @@
 },
 "https://links.autoscout24.com/a/zc/333/7af83e2299be4bd1be7f7f07a015dc6d/9c8373f4d7a641f4871f6a8edb33a5b4": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-30",
 "n": "Alfa Romeo Alfasud Sprint Quadrifoglio Verde, not a Stelvio"
 },
 "https://links.autoscout24.com/a/zc/333/7b475188be5b4cb99b76f6f1ea402286/058c92e8a3294045bb236c27529ecb6f": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "1990s Cadillac DeVille sedan, not a 1957 Sedan DeVille"
 },
 "https://links.autoscout24.com/a/zc/333/7b475188be5b4cb99b76f6f1ea402286/ed9af137a6894e8eb762cac9e348b6dc": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Mercedes SL R230, not an R107 350 SL"
 },
@@ -811,7 +811,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/87cea591674945679c0f16267f9fac55/eeeb489fe2f74e8c8bb5670bbb4ccb14": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Mercedes SLK roadster (R171), not a 200 saloon"
 },
@@ -823,7 +823,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/92e6c26f43714518ae9ee73ab23b82ec/30a7f5a7045e432ab386f7cea5b02a6e": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "SLK R170 roadster, not a W123 200"
 },
@@ -835,7 +835,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/92e6c26f43714518ae9ee73ab23b82ec/50f8878248e94d30aba5c789239e75cd": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Alfa 6 saloon, not an Alfetta GTV"
 },
@@ -859,7 +859,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/b6934431e91a491b8c46ac4fbe66b6ea/4aee8c92f79d4a65935e58f3d6eae2fd": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Subaru Forester SG, not an Impreza"
 },
@@ -871,7 +871,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/b6934431e91a491b8c46ac4fbe66b6ea/7053bcba5bac435eb16c992dd8fc1680": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "BMW E46 3-series saloon facelift, not an E36"
 },
@@ -889,7 +889,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/b6934431e91a491b8c46ac4fbe66b6ea/ecaf6e10c53e414f97e801446e7eb5b9": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "BMW E28 5-series, not an E34"
 },
@@ -907,13 +907,13 @@
 },
 "https://links.autoscout24.com/a/zc/333/c068d6769a624ff7b236dc8a96e20ff0/610c3c9471c546938655b386eb9a91c6": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Mercedes SL R230, not an R107 350 SL"
 },
 "https://links.autoscout24.com/a/zc/333/c068d6769a624ff7b236dc8a96e20ff0/896b602b67e248208a0a34da9c334610": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "VW Golf IV GTI 25 Jahre, not a Lupo GTI"
 },
@@ -949,7 +949,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/cc168f24be334ce4a80081d900b062a0/d458d295655d4225ba1596e6d41e9b9d": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "third-generation Eclipse with livery, not the 1995-2000 model"
 },
@@ -979,7 +979,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/eb8e6d6968bb43b384764ce212da21c6/4e1ddd01af2d4ccab54487b3265c04cb": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-28",
 "n": "Toyota MR2 W30 roadster, not an AW11 coupe"
 },
@@ -997,7 +997,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/eb8e6d6968bb43b384764ce212da21c6/6a89cc5c280949cf8f78423519ce2ece": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-28",
 "n": "Toyota MR2 W30 roadster, not an AW11 coupe"
 },
@@ -1009,7 +1009,7 @@
 },
 "https://links.autoscout24.com/a/zc/333/eb8e6d6968bb43b384764ce212da21c6/d0b1fee00f5e4e4d979c3beb7dc0600c": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Toyota MR2 SW20 coupe, not a Celica"
 },
@@ -1027,7 +1027,7 @@
 },
 "https://www.carandclassic.com/l/C2029758": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "HMC Mk4 V8, a modern Healey recreation, not a 3000"
 },
@@ -1057,25 +1057,25 @@
 },
 "https://www.carandclassic.com/l/C2082620": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Spider series 4 (1990-1993), not a Duetto"
 },
 "https://www.carandclassic.com/l/C2099742": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "S 55 AMG saloon W220, not a CL 55"
 },
 "https://www.carandclassic.com/l/C2105178": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "Rabbit GTI hatchback (US Golf I GTI), not a cabriolet"
 },
 "https://www.carandclassic.com/l/C2127023": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Daimler Double Six saloon (XJ40/XJ81), not an XJ-S"
 },
@@ -1099,13 +1099,13 @@
 },
 "https://www.carandclassic.com/l/C2185001": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "500 SLC coupé (C107), not a 500 SE saloon"
 },
 "https://www.carandclassic.com/l/C2190733": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Alfa Romeo Spider series 2 (Coda Tronca), not a Duetto"
 },
@@ -1153,7 +1153,7 @@
 },
 "https://www.carandclassic.com/l/C2206436": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Maserati 4200 GT coupe, not a 3500 GT"
 },
@@ -1189,7 +1189,7 @@
 },
 "https://www.carandclassic.com/l/C2221048": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "E 320 estate W210 Lorinser, not a W124"
 },
@@ -1207,7 +1207,7 @@
 },
 "https://www.carandclassic.com/l/C2223588": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-31",
 "n": "XJS convertible, not a coupé"
 },
@@ -1225,13 +1225,13 @@
 },
 "https://www.carandclassic.com/l/C2223830": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-28",
 "n": "Mercedes W124 E320 Cabriolet, not a 190"
 },
 "https://www.carandclassic.com/l/C2223833": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Mercedes W126 SEL saloon, not the SEC coupe"
 },
@@ -1243,7 +1243,7 @@
 },
 "https://www.carandclassic.com/l/C2224872": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-28",
 "n": "R129 SL roadster, not the R107 300 SL"
 },
@@ -1273,19 +1273,19 @@
 },
 "https://www.carandclassic.com/l/C2234520": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Land Cruiser 45 pick-up, not a Celica"
 },
 "https://www.carandclassic.com/l/C2234746": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "W124 E 500 (Limited), not a 190 E"
 },
 "https://www.carandclassic.com/l/C2242535": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Land Cruiser BJ40, not a Celica"
 },
@@ -1315,7 +1315,7 @@
 },
 "https://www.carandclassic.com/l/C2249996": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-28",
 "n": "Toyota Land Cruiser FJ40 (lifted), not a Celica"
 },
@@ -1333,25 +1333,25 @@
 },
 "https://www.classicdriver.com/en/car/alfa-romeo/166/2005/1140820": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Alfa Romeo 166 saloon, not a Brera"
 },
 "https://www.classicdriver.com/en/car/alfa-romeo/alfetta/1978/1142788": {
 "a": true,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Alfetta saloon, not the GTV coupé"
 },
 "https://www.classicdriver.com/en/car/alfa-romeo/gt/1976/1142780": {
 "a": true,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Alfa Romeo 105 GT Bertone coupé, not an Alfetta GT"
 },
 "https://www.classicdriver.com/en/car/alfa-romeo/spider/1991/1105552": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "Spider series 4 (1990-1993), not a 1960s Giulia Spider"
 },
@@ -1417,7 +1417,7 @@
 },
 "https://www.classicdriver.com/en/car/chevrolet/corvette/1980/1140880": {
 "a": true,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "C3 coupé with T-top (1980), not a 1973 convertible"
 },
@@ -1441,7 +1441,7 @@
 },
 "https://www.classicdriver.com/en/car/ferrari/208/1981/1092459": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Ferrari 208/308 GTB-style two-seat berlinetta, not the 208 GT4 2+2"
 },
@@ -1519,7 +1519,7 @@
 },
 "https://www.classicdriver.com/en/car/ferrari/gts-turbo/1989/1140878": {
 "a": true,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "Ferrari 208/328-shape targa (GTS Turbo), not a 348"
 },
@@ -1561,7 +1561,7 @@
 },
 "https://www.classicdriver.com/en/car/ford/escort/1984/1142786": {
 "a": true,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "Escort Mk3 hatchback, not the cabriolet"
 },
@@ -1579,13 +1579,13 @@
 },
 "https://www.classicdriver.com/en/car/jaguar/xjr/2004/1142737": {
 "a": true,
-"c": "model",
+"c": "type",
 "d": "2026-12-31",
 "n": "X350 XJR (2003-2009), not the X300"
 },
 "https://www.classicdriver.com/en/car/jaguar/xjs/1990/1140074": {
 "a": true,
-"c": "model",
+"c": "ok",
 "d": "2026-12-27",
 "n": "XJS Convertible, not a coupé"
 },
@@ -1651,19 +1651,19 @@
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/e-class/1986/1101840": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-29",
 "n": "W124 saloon (200), not the older 200"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/e-class/1992/1109199": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "W124 estate (230 TE), not a G-Class"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/e-class/1994/1142682": {
 "a": false,
-"c": "model",
+"c": "ok",
 "d": "2026-12-31",
 "n": "W124 E500 saloon, not a 190 E 2.6"
 },
@@ -1687,13 +1687,13 @@
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1982/1131241": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "R107 380 SL roadster, not the 380 SEC coupé"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/sl/1983/1139049": {
 "a": true,
-"c": "model",
+"c": "type",
 "d": "2026-12-27",
 "n": "C126 500 SEC coupé (S-Class), not an R107 500 SL"
 },
@@ -1729,7 +1729,7 @@
 },
 "https://www.classicdriver.com/en/car/nissan/sunny/1992/1133319": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Nissan Sunny GTI-R hatchback, not a 100NX"
 },
@@ -1813,7 +1813,7 @@
 },
 "https://www.classicdriver.com/en/car/porsche/935/1989/896860": {
 "a": false,
-"c": "model",
+"c": "type",
 "d": "2026-12-29",
 "n": "Porsche 935 race car (hillclimb), not a 964"
 },

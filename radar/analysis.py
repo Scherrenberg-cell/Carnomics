@@ -38,6 +38,7 @@ AUCTION = re.compile(r'\bauctions?\b|\bauktion|\bveiling|vente aux ench|\basta\b
 
 PHOTOS = {}           # radar/photos.json: photo check per advert URL (see photos.py)
 NOT_MARKET = {'modified', 'special', 'condition_top', 'condition_poor', 'price_off', 'auction', 'wrong_match'}
+ADVICE = {}           # radar/advice.json: proposal per car type without a valuation (add / extend / ignore, with the reason)
 CHECKED = {}          # radar/checked.json: Carnomics models whose value was checked and deliberately differs from CA
 US_MAKES = {'Buick', 'Chevrolet', 'Pontiac', 'Cadillac', 'Chrysler', 'Dodge', 'Lincoln', 'Oldsmobile', 'Plymouth', 'Mercury', 'AMC'}
 REMARKS = {}          # radar/remarks.json: the user's remarks per advert URL or 'cand:make|type' (see remarks.py)
@@ -60,6 +61,11 @@ def cond_key(x):
 
 def is_project(x):     # condition proposal (conditions.py) of 3.5 or worse with medium/high confidence: no market price
     return (x.get('ce') or 0) >= 3.5 and x.get('cec') in ('high', 'medium', 'low')   # 3.5+ is worse than any default, so also low
+
+def photo_wrong(x):
+    """The photo shows another model than the one matched; a verdict given for an earlier match no longer counts."""
+    p = PHOTOS.get(x.get('u')) or {}
+    return p.get('c') == 'model' and bool(x.get('k')) and (not p.get('k') or p['k'] == x.get('k').rsplit('|', 1)[0])
 
 def is_auction(x):
     if (PHOTOS.get(x.get('u')) or {}).get('a'): return True     # auction branding on the photo
@@ -89,7 +95,11 @@ STOPW = set('lhd rhd original restored the and with new top only one of uniek un
 def cand_key(x, makes):
     t = x.get('t') or ''
     t = re.sub(r'^(19|20)\d\d\s+', '', t)
-    mk = x.get('mk') or next((m for m in makes if norm(t).startswith(norm(m))), None) or t.split(' ')[0]
+    t = re.sub(r'^(Andere|Other|Overig)\s+', '', t)
+    mk = x.get('mk'); w0 = (norm(t).split() or [''])[0]
+    if mk and w0 != norm(mk).split()[0] and w0.startswith(norm(mk)): mk = None      # 'AC' read from 'Acura'
+    mk = mk or next((m for m in makes if (norm(t) + ' ').startswith(norm(m) + ' ')), None) or t.split(' ')[0].capitalize()
+    if mk == 'Andere': mk = t.split(' ')[0].capitalize()
     rest = norm(t)[len(norm(mk)):] if norm(t).startswith(norm(mk)) else norm(t)
     toks = [w for w in rest.split() if w not in STOPW and w != norm(mk)
             and not re.fullmatch(r'(19|20)\d\d|\d', w)][:2]
@@ -153,6 +163,9 @@ def main():
     global CHECKED
     try: CHECKED = json.load(open(os.path.join(HERE, 'checked.json')))
     except Exception: CHECKED = {}
+    global ADVICE
+    try: ADVICE = json.load(open(os.path.join(HERE, 'advice.json')))
+    except Exception: ADVICE = {}
     T = json.load(open(os.path.join(HERE, 'table.json')))
     tab = {r['mk'] + '|' + r['md'] + '|' + r['y'] + '|' + str(r['b']): r for r in T}
     makes = sorted({r['mk'] for r in T}, key=len, reverse=True)
@@ -162,7 +175,7 @@ def main():
         if (x.get('y') or 0) > 2005: continue           # modern cars from the searches for tracked models (tracked.py): reported separately
         if is_auction(x):
             n_auc += 1; continue
-        if (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match':
+        if photo_wrong(x) or (REMARKS.get(x.get('u')) or {}).get('r') == 'wrong_match':
             continue                                    # photo shows a different model: match is wrong, leave out
         rmx = REMARKS.get(x.get('u')) or {}
         if rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET or x.get('co') or is_project(x):
@@ -189,9 +202,7 @@ def main():
                                        'p': [], 'km': [], 'q': [], 'qr': [], 'src': {}, 'yrs': [], 'vca': [], 'vcn': []})
         g['p'].append(x['p']); g['q'].append(x['p'] / f3); g['yrs'].append(x.get('y'))
         # value of this advert in each database at its own condition (with mileage), when that database has a confident match
-        for kf, cf, vk in (('kca', 'cfca', 'vca'), ('kcn', 'cfcn', 'vcn')):
-            mm = tab.get(x.get(kf)) if x.get(kf) and x.get(cf) in ('high', 'medium') else None
-            if mm: g[vk].append(mm['b'] * mm['cf'][cond_key(x)] * mf(mm, x.get('km')))
+        g['vca' if m['ca'] else 'vcn'].append(f3)           # one value per car: Classic-Analytics when it has the car, else Carnomics
         if f3 >= REF_MIN: g['qr'].append(x['p'] / f3)
         if x.get('km') is not None: g['km'].append(x['km'])
         g['src'][x['src']] = g['src'].get(x['src'], 0) + 1
@@ -217,12 +228,12 @@ def main():
     out_models.sort(key=lambda r: (-r['n'], r['mk'], r['md']))
     cands = {}
     for x, m, f3 in rows:
-        if m or x.get('k'): continue          # low-confidence matches are not 'missing' types
+        if m or x.get('k') or x.get('gone') or x.get('v'): continue     # only adverts still online without a valuation
         mk, md = cand_key(x, makes)
         g = cands.setdefault((mk, md), {'mk': mk, 'md': md, 'p': [], 'yrs': [], 'km': [], 'ex': []})
         g['p'].append(x['p']); g['yrs'].append(x.get('y'))
         if x.get('km') is not None: g['km'].append(x['km'])
-        if len(g['ex']) < 3: g['ex'].append({'t': x.get('t'), 'u': x.get('u'), 'p': x['p'], 'src': x['src']})
+        if len(g['ex']) < 4: g['ex'].append({'t': x.get('t'), 'u': x.get('u'), 'p': x['p'], 'src': x['src'], 'y': x.get('y'), 'km': x.get('km'), 'nv': x.get('nv'), 'ph': (PHOTOS.get(x.get('u')) or {}).get('n')})
     out_c = []
     for g in cands.values():
         rm = REMARKS.get('cand:' + g['mk'] + '|' + g['md']) or {}
@@ -234,7 +245,7 @@ def main():
                       'yr': [min(v for v in g['yrs'] if v), max(v for v in g['yrs'] if v)] if any(g['yrs']) else None,
                       'km': round(st.median(g['km'])) if g['km'] else None,
                       'est': round(med / gq / 100) * 100 if gq else None, 'ex': g['ex'],
-                      'ready': n >= MIN_CAND or rm.get('r') == 'add', 'req': rm.get('r') == 'add'})
+                      'ready': n >= MIN_CAND or rm.get('r') == 'add', 'req': rm.get('r') == 'add', 'adv': ADVICE.get('cand:' + g['mk'] + '|' + g['md'])})
     out_c.sort(key=lambda r: (-r['n'], r['mk']))
     gaps = []
     for x, m, f3 in rows:
@@ -246,42 +257,24 @@ def main():
                          'mk': m['mk'], 'md': m['md'], 'my': m['y'], 'val25': round(f3), 'ratio': round(x['p'] / f3, 2),
                          'dev': round(dev, 1), 'why': gap_reasons(x, m, dev)})
     gaps.sort(key=lambda g: -g['dev'])
-    # verify: same advert valued by both databases (confident matches only)
-    ver = {}
+    # verify: every Carnomics model that Classic-Analytics also has (samecar.partner), compared in condition 2 at 70,000 km. The app shows
+    # the Classic-Analytics value for these cars; the difference shows where the Carnomics database itself can be improved.
+    import samecar
+    ca_rows = [r for r in T if r['ca']]; cnt = {}
     for x in H:
-        kca, kcn = x.get('kca'), x.get('kcn')
-        rmx = REMARKS.get(x.get('u')) or {}
-        if is_auction(x) or (PHOTOS.get(x.get('u')) or {}).get('c') == 'model' or rmx.get('x') or rmx.get('nm') or rmx.get('r') in NOT_MARKET or x.get('co') or is_project(x): continue
-        if not kca or not kcn or x.get('cfca') == 'low' or x.get('cfcn') == 'low': continue
-        a, c = tab.get(kca), tab.get(kcn)
-        if not a or not c: continue
-        ck = cond_key(x); va = a['b'] * a['cf'][ck] * mf(a, x.get('km')); vc = c['b'] * c['cf'][ck] * mf(c, x.get('km'))
-        if va <= 0 or vc <= 0: continue
-        if (x.get('km') is not None and x['km'] > MAX_KM) or max(va, vc) < MIN_VALUE: continue   # radar limits
-        g = ver.setdefault(kcn, {'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'base': c['b'], 'r': [], 'ca': {}, 'ex': []})
-        g['r'].append(vc / va); g['ca'][a['md'] + ' (' + a['y'] + ')'] = g['ca'].get(a['md'] + ' (' + a['y'] + ')', 0) + 1
-        if len(g['ex']) < 2: g['ex'].append({'t': x.get('t'), 'u': x.get('u'), 'vca': round(va), 'vcn': round(vc)})
-    def yrs(y):
-        v = [int(t) for t in re.findall(r'(?:19|20)\d\d', y)]; return (min(v), max(v)) if v else None
-    def same_model(cn_md, cn_y, ca_key):
-        ca_md, ca_y = ca_key.rsplit(' (', 1); ca_y = ca_y.rstrip(')')
-        a = norm(ca_md).split(); c = norm(cn_md).replace(' ', '')
-        ya, yc = yrs(ca_y), yrs(cn_y)
-        overlap = bool(ya and yc and ya[0] <= yc[1] and yc[0] <= ya[1])
-        return bool(a) and overlap and all(t in c for t in a)   # every word of the CA name occurs in the Carnomics name
-    verify = []
-    for k, g in ver.items():
-        r = st.median(g['r'])
-        if abs(r - 1) >= VERIFY_DEV:
-            verify.append({'k': k, 'mk': g['mk'], 'md': g['md'], 'y': g['y'], 'base': g['base'], 'n': len(g['r']),
-                           'ratio': round(r, 2), 'implied_base': round(g['base'] / r / 100) * 100,
-                           'ca_model': max(g['ca'], key=g['ca'].get), 'ex': g['ex']})
-            verify[-1]['same'] = same_model(g['md'], g['y'], verify[-1]['ca_model'])
-            ck = CHECKED.get(g['mk'] + '|' + g['md'] + '|' + g['y'])
-            if ck: verify[-1]['checked'] = ck           # value checked in the review and kept on purpose
-            if not verify[-1]['same'] and (REMARKS.get('var:' + g['mk'] + '|' + g['md'] + '|' + verify[-1]['ca_model']) or {}).get('resolved'):
-                verify.pop()                            # the user's remark on this 'different variant' case has been dealt with
-    verify.sort(key=lambda v: (not v['same'], -abs(v['ratio'] - 1)))
+        if x.get('v') == 'CA' and not x.get('gone'): cnt[x['k']] = cnt.get(x['k'], 0) + 1
+    verify = []; ratios = []
+    for c in T:
+        a = None if c['ca'] else samecar.partner(c, ca_rows)
+        if not a: continue
+        vc, va = c['b'] * c['cf']['2'], a['b'] * a['cf']['2']; ratios.append(vc / va)
+        verify.append({'mk': c['mk'], 'md': c['md'], 'y': c['y'], 'base': c['b'], 'ca_model': a['md'] + ' (' + a['y'] + ')', 'vcn': round(vc), 'vca': round(va), 'ratio': round(vc / va, 2),
+                       'implied_base': round(c['b'] * va / vc / 100) * 100, 'n': cnt.get(a['mk'] + '|' + a['md'] + '|' + a['y'] + '|' + str(a['b']), 0), 'same': True})
+        ck = CHECKED.get(c['mk'] + '|' + c['md'] + '|' + c['y'])
+        if ck: verify[-1]['checked'] = ck
+    verify.sort(key=lambda v: -abs(v['ratio'] - 1))
+    pairs = {'n': len(verify), 'med': round(st.median(ratios), 2) if ratios else None, 'within10': sum(abs(r - 1) <= 0.10 for r in ratios), 'over20': sum(abs(r - 1) >= 0.20 for r in ratios)}
+    verify = [v for v in verify if abs(v['ratio'] - 1) >= 0.10]
     srcs = {}
     for x, m, f3 in rows:
         s = srcs.setdefault(x['src'], {'n': 0, 'q': []}); s['n'] += 1
@@ -310,7 +303,7 @@ def main():
            'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
            'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
-           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'tracked': tracked.build(H, T)}
+           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'pairs': pairs, 'values': {k: sum(1 for x in H if not x.get('gone') and x.get('v') == k) for k in ('CA', 'CN')}, 'tracked': tracked.build(H, T)}
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "

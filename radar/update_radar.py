@@ -115,6 +115,67 @@ def apply_overrides(H):
             x['k'] = best[0]; x['cf'] = best[1]; x['i'] = KEYS[best[0]]['i']; m += 1
     print(f'main match refreshed: {m}')
 
+# One value per advert (user's request, 31 Dec 2026): Classic-Analytics when it has this car, else Carnomics, else none.
+# samecar.fits() must agree that the row really is the car of the advert; a car without a value goes to the list "No valuation yet".
+import samecar
+CA_ROWS = [r for r in T if r.get('ca')]; PARTNER = {}
+def partner(r):
+    if r['i'] not in PARTNER: PARTNER[r['i']] = samecar.partner(r, CA_ROWS)
+    return PARTNER[r['i']]
+
+def choose_values(H, DET):
+    try: O = json.load(open(os.path.join(HERE, 'overrides.json')))
+    except Exception: O = {}
+    rows = {r['mk'] + '|' + r['md'] + '|' + r['y']: r for r in T}
+    n = {'CA': 0, 'CN': 0, None: 0}
+    for x in H:
+        title = x.get('t') or ''; y = x.get('y'); o = O.get(x.get('u')); info = DET.get(x.get('u')) or {'engine': x.get('eng'), 'body': x.get('body')}
+        mk = x.get('mk') or next((m for m in makes if norm(title).startswith(norm(m))), None)
+        q = {'listing_make': mk or title.split(' ')[0], 'listing_model': title[len(mk):].strip() if mk and norm(title).startswith(norm(mk)) else title, 'title': title, 'year': y}
+        def match(flag):
+            ns['bymake'] = BYMAKE_DB[flag]
+            try: r, s, conf = best(q, lambda r: samecar.fits(title, y, info, r), lambda r: samecar.closeness(title, info, r))
+            finally: ns['bymake'] = BYMAKE_ALL
+            return (r, conf) if r else (None, None)
+        def via(r):                                         # the Carnomics row has a Classic-Analytics counterpart that also fits
+            p = partner(r) if r and not r.get('ca') else None
+            if not p or not samecar.years(p['y'])[0] <= (y or 0) <= samecar.years(p['y'])[1] + 1: return None
+            why = samecar.fits(title, y, info, p) or ''
+            return None if why.startswith(('body', 'generation', 'the advert is a', 'engine')) else p
+        ca = cn = (None, None); noca = False
+        if o == 'none': pass
+        elif o:                                             # set by hand
+            main = rows.get(o if isinstance(o, str) else o.get('main'))
+            if main: ca, cn = ((main, 'high'), cn) if main.get('ca') else (ca, (main, 'high'))
+            if isinstance(o, dict):
+                noca = 'ca' in o and o['ca'] is None
+                if o.get('ca') in rows: ca = (rows[o['ca']], 'high')
+                if o.get('cn') in rows: cn = (rows[o['cn']], 'high')
+            if not ca[0] and not noca and cn[0]:
+                c = match(True); p = via(cn[0])
+                if p: ca = (p, 'high')
+                elif c[1] == 'high' and samecar.same(cn[0], c[0]): ca = c
+        else:
+            ca, cn = match(True), match(False)
+            if ca[1] == 'medium' and cn[1] == 'high': ca = (None, None)      # Classic-Analytics version uncertain, Carnomics certain
+            if not ca[0] and cn[0]:
+                p = via(cn[0])
+                if p: ca = (p, cn[1])
+        r, conf = ca if ca[0] else cn
+        x['kca'], x['cfca'] = mkey(ca[0]), ca[1]; x['kcn'], x['cfcn'] = mkey(cn[0]), cn[1]
+        old = x.get('k')
+        x['k'], x['cf'], x['i'] = mkey(r), conf, r['i'] if r else None
+        x['v'] = None if not r else 'CA' if r.get('ca') else 'CN'; n[x['v']] += 1
+        # why there is no value: the nearest model that did not fit, for the list the user evaluates
+        x.pop('nv', None)
+        if not r and o != 'none':
+            c, s, cf = best(q)
+            if c:
+                w = samecar.fits(title, y, info, c)
+                x['nv'] = c['mk'] + ' ' + c['md'] + ' (' + c['y'] + ')' + (': ' + w.strip('~') if w else '')
+        elif not r: x['nv'] = 'set by you: not one of the models in the database'
+    print(f"valued with Classic-Analytics {n['CA']}, with Carnomics {n['CN']}, no value {n[None]}")
+
 # The same car advertised twice (on two platforms, e.g. a dealer on Classic Driver and Classic Trader, or re-listed
 # under a new advert id): same build year, asking price and mileage, and the same matched model (or, for an unmatched car, the same title). The copy stays in
 # history.json with dup = URL of the first advert (and is listed in that advert's 'alt'), but is left out of radar.json
@@ -192,6 +253,7 @@ def main(mail_dir):
     try: LOCS = json.load(open(os.path.join(HERE, 'locations.json')))
     except Exception: LOCS = {}
     for x in H: set_country(x, DET.get(x.get('u')), LOCS.get(x.get('u')))
+    choose_values(H, DET)
     # condition proposals estimated from the advert text and photos (radar/conditions.json, see conditions.py)
     try: CON = json.load(open(os.path.join(HERE, 'conditions.json')))
     except Exception: CON = {}

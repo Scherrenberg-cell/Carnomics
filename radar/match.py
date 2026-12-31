@@ -50,6 +50,8 @@ ONLY=[('bmw',re.compile(r'318 ?i ?s\b'),1992,1999,'318is Coupé (E36)'),
       ('bmw',re.compile(r'\b520 ?i\b'),1982,1987,('520i (E28)','E28 520i')),
       ('fiat',re.compile(r'\b124\b.*(spider|spyder)'),1975,1982,('124 US-Spider Injection',)),
       ('maserati',re.compile(r'biturbo.*(spider|spyder|zagato)|(spider|spyder|zagato).*biturbo'),1984,1993,('Biturbo Spider','Biturbo Spyder')),
+      ('alfa romeo',re.compile(r'\bspider\b.*\b2[.,]0'),1989,1993,('Spider 2.0','Spider Series 4')),
+      ('alfa romeo',re.compile(r'\bspider\b.*\b1[.,]6'),1989,1993,('Spider 1.6','Spider Series 4')),
       ('citroen',re.compile(r'\b2 ?cv\b.*(4 ?x ?4|voisin)'),1972,1992,None),
       ('bentley',re.compile(r'\barnage t\b'),2002,2010,'Arnage T'),
       ('bentley',re.compile(r'\barnage\b'),1998,2010,None),
@@ -74,19 +76,25 @@ def only_model(mk,title,year):
     return False,None
 # Classic-Analytics writes these names with dots, so an advert that says SZ, RZ or ES30 never met them (31 Dec 2026, user remark)
 MATCHNAME={('alfa romeo','S.Z. (ES 30)'):'SZ',('alfa romeo','R.Z.'):'RZ'}
-def best(l):
+def best(l,check=None,near=None):
+    """check(row) -> None when the row really is this car (samecar.fits); then the best row that passes is taken."""
     mk=norm(l.get('ocd_make_name') or l.get('listing_make')); mk=ALIAS.get(mk,mk)
     cands=bymake.get(mk,[])
     lim,only=only_model(mk,(l.get('listing_model') or '')+' '+(l.get('title') or ''),l.get('year'))
     if lim:
         cands=[r for r in cands if is_only(r,only)]
         if not cands: return None,0,'model not in Carnomics'
+        if check:                                    # the type is settled by the rule: only the version (years, body) is left
+            yy=l.get('year') or 0; c=sorted(cands,key=lambda r:(0 if yr(r)[0]<=yy<=yr(r)[1] else 1,near(r) if near else 0))[0]
+            return c,1.5,'high'
     if mk=='land rover': cands=cands+bymake.get('range rover',[])
     if not cands: return None,0,'make not in Carnomics'
     lt=set(toks(' '.join([l.get('ocd_model_name') or '',l.get('listing_model') or '',l.get('title') or ''])))-STOP-set(toks(mk))
     raw=toks(' '.join([l.get('listing_model') or '',l.get('title') or '']))
     lt|={raw[k]+raw[k+1] for k in range(len(raw)-1)}
     lt={x for x in lt if not re.fullmatch(r'(19|20)\d\d',x)}
+    if mk=='mg' and re.search(r'\bb\b',norm(l.get('listing_model') or '')): lt.add('mgb')
+    if mk=='jaguar' and re.search(r'\bxj ?-?s\b|\bxj ?-?sc\b',norm(l.get('title') or '')): lt|={'xj','xjs','s'}
     if mk=='alfa romeo':
         ti=norm((l.get('listing_model') or '')+' '+(l.get('title') or ''))
         if re.search(r'\bs\. ?z\b|\bes[ -]?30\b',ti): lt.add('sz')
@@ -133,9 +141,19 @@ def best(l):
         if any(re.search(r'\d',x) for x in hit): s+=0.2
         out.append((s,r,hit,yok))
     if not out: return None,0,'model not matched'
-    out.sort(key=lambda x:-x[0]); s,r,hit,yok=out[0]
+    out.sort(key=lambda x:-x[0])
+    if check and not lim:
+        # inside the model years first, then on score; '~' = fits, but the advert does not tell the version (medium)
+        ok=[(check(o[1]),o) for o in out[:80] if o[0]>=-0.5]
+        yin=lambda r: 0 if yr(r)[0]<=y<=yr(r)[1] else 1
+        for soft in (False,True):
+            seen=[o for c,o in ok if (c is None if not soft else (c or '').startswith('~'))]
+            if seen: break
+        if not seen: return None,0,'no certain match'
+        seen.sort(key=lambda o:(near(o[1]) if near else 0,yin(o[1]),-o[0])); return seen[0][1],round(seen[0][0],2),'medium' if soft else 'high'
+    s,r,hit,yok=out[0]
     conf='high' if s>=1.4 and yok else 'medium' if s>=1.0 and yok else 'low'
-    if lim and not isinstance(only,tuple) and only in SURE: conf='high'
+    if lim and (isinstance(only,tuple) or only in SURE): conf='high'
     return r,round(s,2),conf
 FX={'EUR':1,'GBP':1.17,'USD':0.86}
 res=[]
