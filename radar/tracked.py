@@ -10,6 +10,7 @@ Asking prices are not sale prices. Values in the database are never changed by t
 import json, os, re, math, datetime, statistics as st
 HERE = os.path.dirname(os.path.abspath(__file__)); WINDOW = 180; MIN_FIT = 5
 TUNED = r'turbo|kompressor|supercharg|compressor|umbau|widebody|wide body|swap|race ?car|rennwagen|unfall|accident|project|schade'
+FOUR = r'\b2[.,]0|\bi4\b|turbo|\bamg\b|\bdct\b|4[ -]?cyl|four[ -]?cyl'      # the advert must name the four-cylinder
 TRACK = [
     {'c': 'fl5', 'mk': 'Honda', 'md': 'Civic Type R FL5', 'rows': [('Honda', 'Civic Type R FL5')], 'kms': [5000, 20000, 50000],
      'mkre': r'honda', 're': r'civic.*type[ -]?r|type[ -]?r.*civic', 'not': None, 'y': (2022, 2027)},
@@ -18,18 +19,20 @@ TRACK = [
     {'c': 'mx5na', 'mk': 'Mazda', 'md': 'MX-5 NA 1.6', 'rows': [('Mazda', 'MX-5'), ('Mazda', 'MX-5 NA')], 'kms': [60000, 100000, 160000],
      'mkre': r'mazda', 're': r'mx[ -]?5|miata|eunos', 'y': (1989, 1994),
      'not': r'turbo|\b1[.,][89]|131 ?p|\bspecial|speciale|limited|british racing|\bbrg\b|black|mata hari'},
-    # added 31 Dec 2026 at the user's request; no full AutoScout24 offering read yet ('all': adverts of every site count)
-    {'c': 's2000ap1', 'mk': 'Honda', 'md': 'S2000 AP1', 'rows': [('Honda', 'S2000 AP1')], 'kms': [50000, 100000, 150000], 'all': True,
+    # added 31 Dec 2026 at the user's request; full AutoScout24 offering read that day ('all': adverts of every site count)
+    {'c': 's2000ap1', 'mk': 'Honda', 'md': 'S2000 AP1', 'rows': [('Honda', 'S2000 AP1')], 'kms': [50000, 100000, 150000], 'all': True, 'start': '2026-12-31',
      'mkre': r'honda', 're': r'\bs[ -]?2000\b', 'y': (1999, 2003), 'not': TUNED},
-    {'c': 's2000ap2', 'mk': 'Honda', 'md': 'S2000 AP2', 'rows': [('Honda', 'S2000 AP2')], 'kms': [50000, 100000, 150000], 'all': True,
+    {'c': 's2000ap2', 'mk': 'Honda', 'md': 'S2000 AP2', 'rows': [('Honda', 'S2000 AP2')], 'kms': [50000, 100000, 150000], 'all': True, 'start': '2026-12-31',
      'mkre': r'honda', 're': r'\bs[ -]?2000\b', 'y': (2004, 2010), 'not': TUNED},
     {'c': 'integradc2', 'mk': 'Honda', 'md': 'Integra Type R DC2', 'rows': [('Honda', 'Integra Type-R'), ('Honda', 'Integra Type R DC2')],
-     'kms': [80000, 130000, 180000], 'all': True, 'mkre': r'honda', 're': r'integra.*type[ -]?r\b|type[ -]?r\b.*integra',
+     'kms': [80000, 130000, 180000], 'all': True, 'start': '2026-12-31', 'mkre': r'honda', 're': r'integra.*type[ -]?r\b|type[ -]?r\b.*integra',
      'y': (1995, 2001), 'not': TUNED},
-    # the V6 is another car: only adverts that name the four-cylinder count, the others are kept but left out
-    {'c': 'emira20', 'mk': 'Lotus', 'md': 'Emira 2.0 Turbo', 'rows': [('Lotus', 'Emira 4-Cylinder')], 'kms': [2000, 10000, 25000], 'all': True,
-     'mkre': r'lotus', 're': r'\bemira\b(?!.*(v6|3[.,]5))(?<!v6 emira)', 'y': (2022, 2027), 'not': None,
-     'need': r'\b2[.,]0|\bi4\b|turbo|\bamg\b|\bdct\b|4[ -]?cyl|four[ -]?cyl'},
+    # Emira: the V6 is left out; the Turbo SE (about 406 hp) is followed apart from the 360-365 hp car (First Edition, Turbo).
+    # New cars without registration, and cars without a mileage, are not in the starting stock.
+    {'c': 'emirase', 'mk': 'Lotus', 'md': 'Emira 2.0 Turbo SE', 'rows': [], 'kms': [2000, 10000, 20000], 'all': True, 'start': '2026-12-31',
+     'mkre': r'lotus', 're': r'^(?!.*(v6|3[.,]5)).*\bemira\b.*(\bse\b|\b40[056] ?(cv|ps|hp|pk))', 'y': (2024, 2028), 'not': None, 'need': FOUR},
+    {'c': 'emira20', 'mk': 'Lotus', 'md': 'Emira 2.0 (360-365 hp)', 'rows': [('Lotus', 'Emira 4-Cylinder')], 'kms': [2000, 10000, 25000], 'all': True, 'start': '2026-12-31',
+     'mkre': r'lotus', 're': r'^(?!.*(v6|3[.,]5)).*\bemira\b', 'y': (2022, 2028), 'not': r'\b420\b|1 of 12|type 25', 'need': FOUR},
 ]
 KM = [10000, 30000, 50000, 70000, 100000, 130000, 170000]
 
@@ -89,8 +92,8 @@ def build(H, T, today=None):
             if g: trend.append({'d': m.isoformat()[:7], 'n': len(at(m)), 'ask': round(g(d['kms'][1]), -2)})
             m = (m + datetime.timedelta(days=32)).replace(day=1) - datetime.timedelta(days=1)
         p = sorted(r['p'] for r in R)
-        res.append({'c': d['c'], 'mk': d['mk'], 'md': d['md'], 'nobase': bool(d.get('all')), 'n': len(R), 'out': len(L) - len(R),
-                    'new': sum(1 for r in L if r['first'] > '2026-12-30'), 'med': round(st.median(p)) if p else None,
+        res.append({'c': d['c'], 'mk': d['mk'], 'md': d['md'], 'start': d.get('start', '2026-12-30'), 'n': len(R), 'out': len(L) - len(R),
+                    'new': sum(1 for r in L if r['first'] > d.get('start', '2026-12-30')), 'med': round(st.median(p)) if p else None,
                     'min': p[0] if p else None, 'max': p[-1] if p else None, 'trend': trend,
                     'at': [{'km': k, 'ask': round(f(k), -2) if f else None,
                             'v': [{'ca': bool(t['ca']), 'v2': round(t['b'] * t['cf']['2'] * mf(t['mf'], k), -2),
