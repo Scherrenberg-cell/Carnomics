@@ -8,6 +8,8 @@ Called by analysis.py, which writes the result to market.json ('hist').
 import json, os, re
 import samecar, tracked
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+# same car, although power or model years in the two databases differ (checked by hand, 1 Jan 2027)
+SAME = {'BMW|Z3 M Coupe|1998-2002': 'BMW|Z3 M Coupé|1997-2000', 'BMW|8 Series 840Ci|1992-1999': 'BMW|840 Ci|1993-1996', 'Toyota|Supra Turbo|1993-2002': 'Toyota|Supra Coupé|1993-2002'}
 name = lambda k: '|'.join(str(k).split('|')[:3])
 
 
@@ -27,6 +29,7 @@ def build(H, T, skip):
         cn = next((nm(t) for t in R if not t['ca']), None); ca = next((nm(t) for t in R if t['ca']), None)
         if cn: own[d['c']] = cn
         if cn and ca: pair[cn] = ca
+    for c, a in SAME.items(): pair.setdefault(c, a)
     back = {}                                                 # adverts are kept under the Carnomics row when there is one
     for c, a in pair.items(): back.setdefault(a, c)
     home = lambda k: back.get(k, k)

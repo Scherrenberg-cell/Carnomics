@@ -98,7 +98,7 @@ def adverts(H):
     except Exception: W = []
     D = {d['c']: d for d in TRACK}
     for x in W:
-        if x.get('km') is None or x.get('new'): continue                       # new cars without registration are left out, as before
+        if x['c'] not in D or x.get('km') is None or x.get('new'): continue                       # new cars without registration are left out, as before
         k = (x['c'], x['y'], x['km']); o = out.get(k); d = D[x['c']]
         ok = o['ok'] if o else not (d['not'] and re.search(d['not'], x['t'].lower()))
         out[k] = {'c': x['c'], 'p': x['p'], 'km': x['km'], 'y': x['y'], 'cc': x['cc'], 'ok': ok,
