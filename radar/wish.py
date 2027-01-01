@@ -82,8 +82,9 @@ def classify(path, t, y, new, kw, cc, auto):
         if re.search(r'\bs2?\b|928 ?s\b|4[.,]7', s) or (kw and kw >= 215): return 'p928s', g, odd
         return 'p928', g if y <= 1982 else 'medium', odd
     if path.endswith('/supra'):
+        # from 1994 on it is the Mk4, also when the advert gives the engine of the Mk3 (2,954 cc, 235 hp): seen on the photos of all three such cars
         if not 1994 <= y <= 1998: return None, None, 'not built 1994-1998'
-        if re.search(r'a90|\bgr\b', s) or (cc and cc < 2960): return None, None, 'other Supra generation'
+        if re.search(r'a90|\bgr\b', s): return None, None, 'other Supra generation'
         if re.search(r'turbo|gte|na\+t|twin|fast', s) or (kw and kw >= 200):
             note = odd or ('Japanese version, 280 hp' if kw and 200 <= kw <= 210 else 'more power than standard' if kw and kw > 250 else None); return 'supratt', 'medium' if note else 'high', note
         return 'suprana', g, odd
