@@ -108,6 +108,18 @@
 "resolved": "removed from \"Not in Carnomics database yet\" (29 Dec 2026)",
 "t": "Please remove because outside 10-100k range"
 },
+"cand:Citroën|C5 V6": {
+"d": "2027-01-01",
+"m": "1a2d0ba4c580f196",
+"r": "",
+"t": "The C5 is a totally different type than the XM. On top it is a rare luxury V6 version. Please assess differently."
+},
+"cand:Citroën|CV SPECIAL": {
+"d": "2027-01-01",
+"m": "1a2d0bc9292ec3e1",
+"r": "",
+"t": "This a very special and well-restored/adapted 4x4 version with an upgraded 90 hp engine."
+},
 "cand:Clenet|SERIE VOLLEDIG": {
 "d": "2026-12-27",
 "m": "1a2bc5d03b52b9d7",
@@ -197,6 +209,12 @@
 "resolved": "ignored, approved by the user in the work session of 31 Dec 2026: Classic-Analytics values the S 320 (W220) well below EUR 10,000",
 "t": ""
 },
+"cand:Mini|1300 INNOCENTI": {
+"d": "2027-01-01",
+"m": "1a2d0b8462bdfa87",
+"r": "",
+"t": "This is a special Innocenti version"
+},
 "cand:Mini|CLASSIC": {
 "d": "2026-12-27",
 "m": "1a2bc5e48858d9c9",
@@ -252,6 +270,12 @@
 "r": "add",
 "resolved": "added to the Carnomics database 28 Dec 2026",
 "t": "The 1976 Puma GTE Tubarão is one of the most distinctive and collectible Brazilian sports cars ever made—a lightweight, fiberglass-bodied coupe heavily inspired by 1960s Italian GT designs (especially the Lamborghini Miura and Ferrari 275 GTB), built on simple, bulletproof air-cooled Volkswagen mechanicals. Typical EU value (late 2026): driver €15,000–20,000; good EU-registered €21,000–29,000; con"
+},
+"cand:Renault|SUPER": {
+"d": "2027-01-01",
+"m": "1a2d0b70065f428a",
+"r": "",
+"t": "This is standard Renault 5"
 },
 "cand:Smart|CROSSBLADE NR": {
 "d": "2026-12-30",
@@ -381,6 +405,14 @@
 "resolved": "Voisin 4x4 conversion, not the factory 2 CV Sahara: no longer valued as a normal 2CV; no reliable value available (31 Dec 2026)",
 "t": "This is the rare 4x4 version"
 },
+"https://links.autoscout24.com/a/zc/333/7af83e2299be4bd1be7f7f07a015dc6d/4089edcff03842d7be09a5f20baec530": {
+"d": "2027-01-01",
+"m": "1a2d0921463082fc",
+"r": "",
+"resolved": "removed from the Deal Radar (01 Jan 2027)",
+"t": "This a right-handed car. Please remove",
+"x": true
+},
 "https://links.autoscout24.com/a/zc/333/7af83e2299be4bd1be7f7f07a015dc6d/8ed9a3bfd7a94ce7add971339b266014": {
 "d": "2026-12-30",
 "m": "1a2c88b7ecd9069c",
@@ -417,6 +449,12 @@
 "resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before",
 "t": "Why is the Classic-Analytics value so low. In the CA database the value is about 70k€"
 },
+"https://www.2dehands.be/v/auto-s/oldtimers/m2481680777-lancia-fulvia-monte-carlo-bj-1974": {
+"d": "2027-01-01",
+"m": "1a2d0b19ba20b4bb",
+"r": "",
+"t": "This a special Monte Carlo version which has a higher value. Might need a seperate valuation The car is better than condition 2."
+},
 "https://www.2dehands.be/v/auto-s/oldtimers/m2482264181-citroen-2cv-burton-cabriolet-bj-1990": {
 "d": "2026-12-30",
 "m": "1a2c8b85587fa77d",
@@ -424,6 +462,12 @@
 "resolved": "removed from the Deal Radar (31 Dec 2026)",
 "t": "Restomod. Please remove",
 "x": true
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482273594-mercedes-benz-380-sl-r107-roadster-red-beige-leder-1985": {
+"d": "2027-01-01",
+"m": "1a2d0b2d72b4b19c",
+"r": "",
+"t": "American version in a high 2.5 condition."
 },
 "https://www.2dehands.be/v/auto-s/oldtimers/m2482313848-pontiac-formula-firebird-bj-1978-automaat": {
 "d": "2026-12-30",
@@ -487,6 +531,12 @@
 "resolved": "removed from the Deal Radar (31 Dec 2026)",
 "t": "US car. Please remove",
 "x": true
+},
+"https://www.carandclassic.com/l/C2127023": {
+"d": "2027-01-01",
+"m": "1a2d0ad821775a87",
+"r": "",
+"t": "This car is in new pristine condition"
 },
 "https://www.carandclassic.com/l/C2177498": {
 "d": "2026-12-27",
@@ -563,6 +613,12 @@
 "t": "Special version. So ignore.",
 "x": true
 },
+"https://www.carandclassic.com/l/C2242535": {
+"d": "2027-01-01",
+"m": "1a2d097e624fe81d",
+"r": "",
+"t": "This car is fully restored to a concourse state"
+},
 "https://www.carandclassic.com/l/C2244489": {
 "d": "2026-12-27",
 "m": "1a2bc592ecd353b5",
@@ -577,6 +633,12 @@
 "r": "",
 "resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before",
 "t": "There is also a Classic Analytics valuation for the Alfa Romeo SZ"
+},
+"https://www.classicdriver.com/en/car/bmw/z3/1997/1132467": {
+"d": "2027-01-01",
+"m": "1a2d09cd228c5df9",
+"r": "",
+"t": "The condition is 2. Looks pretty good based on pictures."
 },
 "https://www.classicdriver.com/en/car/bmw/z3/1998/1142253": {
 "d": "2026-12-27",
