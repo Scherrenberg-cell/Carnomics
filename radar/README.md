@@ -97,9 +97,8 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
   checked by hand; look at the example adverts before adding a model.
 - Proposals only (62 models 10% or more off). Nothing is applied until the user agrees. The BMW 318is (E36) would rise above EUR 10,000 and then enter the radar: the user wants it out, so ask first.
 
-## Accepting or rejecting proposals in the app (user's request, 31 Dec 2026, v351)
+## Applying proposals (v351-v352)
 
-- Tab "Carnomics vs Classic-Analytics": Accept / Reject per proposal (or all undecided ones in a list), with an optional remark. Kept in the user's browser and mailed with the remarks; the block has a line
-  `Decision: accept|reject|undo EUR <value>`. `remarks.py` stores `dec` and `p` in `remarks.json`; a rejection without text is resolved at once.
-- Work session: `python3 radar/apply_proposals.py --dry`, then without `--dry`. An accepted proposal with a remark is skipped until its key is given as an argument: read the remark first. Then raise the version, run `weigh.py`,
-  `update_radar.py`, `analysis.py`, test and commit. The daily task only records decisions; it never changes the database.
+- The Accept / Reject buttons of v351 were removed on the user's request (1 Jan 2027); he decides in the chat. Record his decision in `remarks.json` (`var:make|model|<Classic-Analytics name or empty>`: `dec` = accept, `p` = value), then
+  `python3 radar/apply_proposals.py --dry`, and without `--dry` (needs `NODE_PATH=$(npm root -g)`). Then raise the version, run `weigh.py`, `update_radar.py`, `analysis.py`, test and commit. The daily task never applies values.
+- All 62 proposals of v350 were applied in v352 (user's OK, 1 Jan 2027). The BMW 318is (E36) stays out of the radar (`OUT` in `update_radar.py`).

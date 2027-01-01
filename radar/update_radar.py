@@ -292,9 +292,10 @@ def main(mail_dir):
         u = x.get('u')
         return bool((PHO.get(u) or {}).get('a') or (DET.get(u) or {}).get('auction') or (REM.get(u) or {}).get('r') == 'auction'
                     or AUCTION.search(' '.join(str(x.get(k) or '') for k in ('t', 'sn', 'loc'))))
+    OUT = {'BMW|318is Coupé (E36)'}      # models the user wants out of the radar whatever their value (30 Dec 2026; the value went above EUR 10,000 on 1 Jan 2027)
     # adverts the user asked to ignore (remark marked 'x': gone, restomod, RHD, no real price) stay in the history only
     live = [x for x in H if (x.get('last') or x.get('seen') or '9999') >= cutoff and not (REM.get(x.get('u')) or {}).get('x') and not x.get('dup') and not x.get('gone')
-            and x.get('cc') in EU_CC and not auction(x)]   # sold/removed: history and analysis only
+            and x.get('cc') in EU_CC and not auction(x) and '|'.join((x.get('k') or '').split('|')[:2]) not in OUT]   # sold/removed: history and analysis only
     radar = {'updated': datetime.date.today().strftime('%d %b %Y'),
              'source': 'Old Cars Data (Car & Classic) and AutoScout24 / mobile.de / Classic Driver saved-search alerts',
              'listings': live}

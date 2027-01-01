@@ -633,6 +633,42 @@
 "t": "This is one-off racing version. Please remove",
 "x": true
 },
+"var:Alfa Romeo|147 GTA|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 23000,
+"r": "",
+"resolved": "accepted value EUR 23,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Alfa Romeo|75 3.0 V6|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 23500,
+"r": "",
+"resolved": "accepted value EUR 23,500 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Alfa Romeo|Giulietta Spider|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 55000,
+"r": "",
+"resolved": "accepted value EUR 55,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Alfa Romeo|Giulietta TI|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 17700,
+"r": "",
+"resolved": "accepted value EUR 17,700 applied (01 Jan 2027)",
+"t": ""
+},
 "var:Alfa Romeo|SZ|75 2.5 V6 (1986-1989)": {
 "d": "2026-12-30",
 "m": "1a2c8aa3e170d5de",
@@ -640,12 +676,300 @@
 "resolved": "fixed 31 Dec 2026: linked to the Classic-Analytics S.Z. (ES 30), EUR 68,000 in condition 2; the name with dots was not recognised before",
 "t": "In CA is should be match with the Alfa Romeo SZ"
 },
+"var:Alfa Romeo|Spider 1750|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 43900,
+"r": "",
+"resolved": "accepted value EUR 43,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Alfa Romeo|Spider 2000|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 23400,
+"r": "",
+"resolved": "accepted value EUR 23,400 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Alfa Romeo|Spider Series 4|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 22000,
+"r": "",
+"resolved": "accepted value EUR 22,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Aston Martin|DB7 Vantage|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 38500,
+"r": "",
+"resolved": "accepted value EUR 38,500 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Audi|A6 C5|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 3800,
+"r": "",
+"resolved": "accepted value EUR 3,800 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|318is Coupé (E36)|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 11300,
+"r": "",
+"resolved": "accepted value EUR 11,300 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|502|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 33700,
+"r": "",
+"resolved": "accepted value EUR 33,700 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E30 318i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 11800,
+"r": "",
+"resolved": "accepted value EUR 11,800 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E34 520i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 9300,
+"r": "",
+"resolved": "accepted value EUR 9,300 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E34 525i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 11300,
+"r": "",
+"resolved": "accepted value EUR 11,300 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E36 316i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 6800,
+"r": "",
+"resolved": "accepted value EUR 6,800 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E36 318i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 9100,
+"r": "",
+"resolved": "accepted value EUR 9,100 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E36 320i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 10100,
+"r": "",
+"resolved": "accepted value EUR 10,100 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E36 328i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 12000,
+"r": "",
+"resolved": "accepted value EUR 12,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:BMW|E46 330i|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 11500,
+"r": "",
+"resolved": "accepted value EUR 11,500 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Citroën|2CV AZ|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 12000,
+"r": "",
+"resolved": "accepted value EUR 12,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Citroën|2CV|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 11500,
+"r": "",
+"resolved": "accepted value EUR 11,500 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Citroën|DS Pallas|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 32600,
+"r": "",
+"resolved": "accepted value EUR 32,600 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Citroën|Méhari|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 17000,
+"r": "",
+"resolved": "accepted value EUR 17,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Ferrari|308 GTSi|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 76100,
+"r": "",
+"resolved": "accepted value EUR 76,100 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Ferrari|308 GTS|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 86700,
+"r": "",
+"resolved": "accepted value EUR 86,700 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Ferrari|456M GTA|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 71600,
+"r": "",
+"resolved": "accepted value EUR 71,600 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Ferrari|F355 GTS|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 143700,
+"r": "",
+"resolved": "accepted value EUR 143,700 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Ferrari|F430 Spider|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 118600,
+"r": "",
+"resolved": "accepted value EUR 118,600 applied (01 Jan 2027)",
+"t": ""
+},
 "var:Fiat|124 Spider|124 US-Spider Injection (1976-1981)": {
 "d": "2026-12-30",
 "m": "1a2c8b45944d11c4",
 "r": "",
 "resolved": "1976-1982 US cars are now valued only with the Classic-Analytics US-Spider Injection (31 Dec 2026)",
 "t": "The CA and Carnomics models are from a different time period. This is a US model with injection. Time period is aligned with CA"
+},
+"var:Fiat|500 F|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 6200,
+"r": "",
+"resolved": "accepted value EUR 6,200 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Fiat|Panda 4x4|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 7800,
+"r": "",
+"resolved": "accepted value EUR 7,800 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Lancia|Appia|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 8000,
+"r": "",
+"resolved": "accepted value EUR 8,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Lancia|Fulvia Coupe|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 15400,
+"r": "",
+"resolved": "accepted value EUR 15,400 applied (01 Jan 2027)",
+"t": ""
+},
+"var:MG|Midget|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 12200,
+"r": "",
+"resolved": "accepted value EUR 12,200 applied (01 Jan 2027)",
+"t": ""
+},
+"var:MG|RV8|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 27100,
+"r": "",
+"resolved": "accepted value EUR 27,100 applied (01 Jan 2027)",
+"t": ""
+},
+"var:MG|TD|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 21900,
+"r": "",
+"resolved": "accepted value EUR 21,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:MG|TF|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 6400,
+"r": "",
+"resolved": "accepted value EUR 6,400 applied (01 Jan 2027)",
+"t": ""
 },
 "var:Maserati|Biturbo Si|Biturbo Spider (1985-1987)": {
 "d": "2026-12-30",
@@ -659,6 +983,78 @@
 "m": "1a2c8aff00c9d7e9",
 "r": "same",
 "resolved": "same car: Carnomics value set equal to Classic-Analytics (31 Dec 2026)",
+"t": ""
+},
+"var:Mercedes-Benz|C215 CL 55 AMG|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 26100,
+"r": "",
+"resolved": "accepted value EUR 26,100 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Mercedes-Benz|R230 SL55 AMG|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 38900,
+"r": "",
+"resolved": "accepted value EUR 38,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Mercedes-Benz|W124 200E|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 8000,
+"r": "",
+"resolved": "accepted value EUR 8,000 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Mercedes-Benz|W180 220 S|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 40800,
+"r": "",
+"resolved": "accepted value EUR 40,800 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Mini|Cooper R50|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 2900,
+"r": "",
+"resolved": "accepted value EUR 2,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Mini|Cooper R56|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 3200,
+"r": "",
+"resolved": "accepted value EUR 3,200 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Mini|Cooper S R53|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 5200,
+"r": "",
+"resolved": "accepted value EUR 5,200 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Porsche|356 A Cabriolet|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 141300,
+"r": "",
+"resolved": "accepted value EUR 141,300 applied (01 Jan 2027)",
 "t": ""
 },
 "var:Porsche|911 996|911 GT3 (996) (1999-2002)": {
@@ -681,5 +1077,167 @@
 "r": "",
 "resolved": "no Carrera 3.2 Cabrio in Classic-Analytics: that value is removed; only a real Speedster matches the Speedster (31 Dec 2026)",
 "t": "The CA comparison is not correct. It should be a regular Porsche 911 Carrera 3.2 cabrio. If not present in CA, please discard the CA value"
+},
+"var:Porsche|911 GT3 996|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 95900,
+"r": "",
+"resolved": "accepted value EUR 95,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Porsche|911 T 2.4|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 86800,
+"r": "",
+"resolved": "accepted value EUR 86,800 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Porsche|911 Targa 2.4|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 82900,
+"r": "",
+"resolved": "accepted value EUR 82,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Renault|Clio 16V|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 11100,
+"r": "",
+"resolved": "accepted value EUR 11,100 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Rolls-Royce|Corniche|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 62900,
+"r": "",
+"resolved": "accepted value EUR 62,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Rolls-Royce|Silver Shadow|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 20900,
+"r": "",
+"resolved": "accepted value EUR 20,900 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Subaru|Impreza Turbo 2000|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 26300,
+"r": "",
+"resolved": "accepted value EUR 26,300 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Triumph|Spitfire Mk3|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 14600,
+"r": "",
+"resolved": "accepted value EUR 14,600 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Triumph|Spitfire Mk4|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 10600,
+"r": "",
+"resolved": "accepted value EUR 10,600 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Triumph|TR7|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 6700,
+"r": "",
+"resolved": "accepted value EUR 6,700 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volkswagen|Beetle 1600|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 11200,
+"r": "",
+"resolved": "accepted value EUR 11,200 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volkswagen|Beetle Cabriolet|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 15800,
+"r": "",
+"resolved": "accepted value EUR 15,800 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volkswagen|Golf Mk1|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 6500,
+"r": "",
+"resolved": "accepted value EUR 6,500 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volkswagen|Golf Mk2|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 4400,
+"r": "",
+"resolved": "accepted value EUR 4,400 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volkswagen|Golf Mk3|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 2600,
+"r": "",
+"resolved": "accepted value EUR 2,600 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volkswagen|Golf Mk4|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 2500,
+"r": "",
+"resolved": "accepted value EUR 2,500 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volkswagen|Type 2 T2 Bus|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 24200,
+"r": "",
+"resolved": "accepted value EUR 24,200 applied (01 Jan 2027)",
+"t": ""
+},
+"var:Volvo|P1800 ES|": {
+"d": "2027-01-01",
+"dec": "accept",
+"m": "chat 1 Jan 2027: user accepted all 62",
+"p": 26600,
+"r": "",
+"resolved": "accepted value EUR 26,600 applied (01 Jan 2027)",
+"t": ""
 }
 }
