@@ -1338,6 +1338,10 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.classicdriver.com/en/car/abarth/formula-2000/1985/1142869": {
+"d": "2027-01-01",
+"s": "online"
+},
 "https://www.classicdriver.com/en/car/alfa-romeo/166/2005/1140820": {
 "d": "2026-12-30",
 "s": "online"
@@ -1451,12 +1455,28 @@
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.classicdriver.com/en/car/lancia/delta/1992/1141387": {
+"d": "2027-01-01",
+"s": "online"
+},
 "https://www.classicdriver.com/en/car/lancia/delta/1995/1142576": {
 "d": "2026-12-30",
 "s": "online"
 },
+"https://www.classicdriver.com/en/car/land-rover/range-rover/1982/1053009": {
+"d": "2027-01-01",
+"s": "online"
+},
+"https://www.classicdriver.com/en/car/land-rover/range-rover/1993/478897": {
+"d": "2027-01-01",
+"s": "online"
+},
 "https://www.classicdriver.com/en/car/land-rover/range-rover/1995/1140865": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.classicdriver.com/en/car/maserati/quattroporte/1999/1129591": {
+"d": "2027-01-01",
 "s": "online"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
@@ -1465,6 +1485,10 @@
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/c-class/1994/1139095": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.classicdriver.com/en/car/mercedes-benz/e-class/1983/1142834": {
+"d": "2027-01-01",
 "s": "online"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/e-class/1986/1101840": {
@@ -1541,6 +1565,14 @@
 },
 "https://www.classicdriver.com/en/car/porsche/944/1988/1140870": {
 "d": "2026-12-30",
+"s": "online"
+},
+"https://www.classicdriver.com/en/car/renault/alpine/1987/1142781": {
+"d": "2027-01-01",
+"s": "online"
+},
+"https://www.classicdriver.com/en/car/rover/820/1994/1142734": {
+"d": "2027-01-01",
 "s": "online"
 },
 "https://www.classicdriver.com/en/car/subaru/impreza/1999/1140897": {

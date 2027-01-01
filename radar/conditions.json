@@ -2519,6 +2519,18 @@
 "d": "2026-12-30",
 "r": "EUR 25k work 2022-23, 37,000 km, fresh cambelt"
 },
+"https://www.classicdriver.com/en/car/land-rover/range-rover/1982/1053009": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "first paint, unrestored, inspection records since 1986, last 2024"
+},
+"https://www.classicdriver.com/en/car/land-rover/range-rover/1993/478897": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "renovated 2016-2017 including rust removal, documented service, 225,000 km"
+},
 "https://www.classicdriver.com/en/car/land-rover/range-rover/1995/1140865": {
 "c": null,
 "cf": "low",
@@ -2530,6 +2542,12 @@
 "cf": "low",
 "d": "2027-01-01",
 "r": "nothing that differs from the default"
+},
+"https://www.classicdriver.com/en/car/maserati/quattroporte/1999/1129591": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "22,000 km, full history from new, timing belt service 2025, inspection 2026"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
 "c": 2.0,
