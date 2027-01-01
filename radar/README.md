@@ -109,3 +109,13 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
   (`carnomics_beside` in `update_radar.py`: `samecar.same`, plus the hand-checked pairs in `BESIDE`), or null when Carnomics does not have that car. A row of another version is never shown.
 - The verdict and ratings are unchanged: Classic-Analytics, or Carnomics when `v` = `CN`.
 - Values in all Deal Radar tabs are rounded with `fmtEURValuation`, as in the rest of the app; asking prices, costs and market values stay exact.
+
+## Wish list: current offers (user's request, 1 Jan 2027, v354)
+
+- My Wish List > *Current offers* (`renderWishOffers` in index.html) shows all adverts of the cars on the wish list: `radar.json` plus `wish.json`, the complete AutoScout24 offering (EU only)
+  of the S2000, Integra Type R DC2, Emira 2.0 and Ferrari 456. The filters and limits of the Deal Radar (EUR 10,000, 100,000 km, build years) do not apply there.
+- `wish.py links | js | apply FILE`: read all result pages of a model in the browser, then `apply`. A full reading replaces the offers of that model, so sold cars disappear; afterwards run `analysis.py`.
+- Value: the Carnomics row at the advert's mileage and condition. Letter: price at home against that value (A 15%+ below, B 5-15% below, C to 10% above, D to 25% above, E more). It is not the Purchase rating,
+  which also counts value growth and keeping costs (an S2000 82% above its value got a C there).
+- The wish list itself lives in the user's browser. `?wishadd=s2000,emira,integra,f456` adds these cars once on the device where the link is opened; nothing is added for other visitors.
+- `tracked.py` follows the Ferrari 456 in four versions (`f456`: M from title or year >= 1998, automatic from title or gearbox) and counts the adverts of `wish.json`.

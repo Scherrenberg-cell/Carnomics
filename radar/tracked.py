@@ -33,14 +33,31 @@ TRACK = [
      'mkre': r'lotus', 're': r'^(?!.*(v6|3[.,]5)).*\bemira\b.*(\bse\b|\b40[056] ?(cv|ps|hp|pk))', 'y': (2024, 2028), 'not': None, 'need': FOUR},
     {'c': 'emira20', 'mk': 'Lotus', 'md': 'Emira 2.0 (360-365 hp)', 'rows': [('Lotus', 'Emira 4-Cylinder')], 'kms': [2000, 10000, 25000], 'all': True, 'start': '2026-12-31',
      'mkre': r'lotus', 're': r'^(?!.*(v6|3[.,]5)).*\bemira\b', 'y': (2022, 2028), 'not': r'\b420\b|1 of 12|type 25', 'need': FOUR},
+] + [
+    # added 1 Jan 2027 at the user's request; full AutoScout24 offering read that day (wish.json). Four versions with their own values: f456() tells them apart.
+    {'c': c, 'mk': 'Ferrari', 'md': md, 'rows': rows, 'kms': [30000, 60000, 90000], 'all': True, 'start': '2027-01-01', 'f456': True,
+     'mkre': r'ferrari', 're': r'\b456\s?(m|gta?)?\b', 'y': (1992, 2005), 'not': TUNED}
+    for c, md, rows in (('f456gt', '456 GT (manual)', [('Ferrari', '456 GT', True), ('Ferrari', '456 GT', False)]),
+                        ('f456gta', '456 GTA (automatic)', [('Ferrari', '456 GTA', False)]),
+                        ('f456mgt', '456M GT (manual)', [('Ferrari', '456 M GT', True), ('Ferrari', '456M GT', False)]),
+                        ('f456mgta', '456M GTA (automatic)', [('Ferrari', '456M GTA', False)]))
 ]
+M456 = re.compile(r'\bm[ -]?gta?\b|456 ?m\b|\bgta? m\b|^m\b|\bm \*')
+
+
+def f456(t, y, auto=False):
+    """Version of a 456: M from the title or the year (the 456M came in 1998), automatic from the title or the gearbox."""
+    m = y >= 1998; a = auto or bool(re.search(r'gta\b|automat', t))
+    return 'f456' + ('m' if m else '') + 'gt' + ('a' if a else '')
 KM = [10000, 30000, 50000, 70000, 100000, 130000, 170000]
 
 
 def which(x):
     t = ((x.get('mk') or '') + ' ' + (x.get('t') or '')).lower()
     for d in TRACK:
-        if re.search(d['mkre'], t) and re.search(d['re'], t) and d['y'][0] <= (x.get('y') or 0) <= d['y'][1]: return d
+        if re.search(d['mkre'], t) and re.search(d['re'], t) and d['y'][0] <= (x.get('y') or 0) <= d['y'][1]:
+            if d.get('f456') and f456(t, x['y'], (x.get('tr') or '').lower().startswith('auto')) != d['c']: continue
+            return d
     return None
 
 
@@ -77,6 +94,15 @@ def adverts(H):
             and not (d.get('need') and not re.search(d['need'], (x.get('t') or '').lower()))
         out[k] = {'c': d['c'], 'p': x['p'], 'km': x['km'], 'y': x['y'], 'cc': x.get('cc') or (o or {}).get('cc'), 'ok': ok,
                   'first': min(o['first'], x['first']) if o else x['first'], 'last': max(o['last'], x['last']) if o else x['last']}
+    try: W = json.load(open(os.path.join(HERE, 'wish.json')))['offers']        # complete AutoScout24 readings for the wish list (wish.py)
+    except Exception: W = []
+    D = {d['c']: d for d in TRACK}
+    for x in W:
+        if x.get('km') is None or x.get('new'): continue                       # new cars without registration are left out, as before
+        k = (x['c'], x['y'], x['km']); o = out.get(k); d = D[x['c']]
+        ok = o['ok'] if o else not (d['not'] and re.search(d['not'], x['t'].lower()))
+        out[k] = {'c': x['c'], 'p': x['p'], 'km': x['km'], 'y': x['y'], 'cc': x['cc'], 'ok': ok,
+                  'first': min(o['first'], x['first']) if o else x['first'], 'last': max(o['last'], x['last']) if o else x['last']}
     return list(out.values())
 
 
@@ -88,7 +114,7 @@ def build(H, T, today=None):
             lo = (day - datetime.timedelta(days=WINDOW)).isoformat()
             return [r for r in L if r['ok'] and lo <= r['last'] and r['first'] <= day.isoformat()]
         R = at(today); f = fit(R)
-        rows = [next((t for t in T if (t['mk'], t['md']) == k), None) for k in d['rows']]
+        rows = [next((t for t in T if (t['mk'], t['md']) == k[:2] and (len(k) < 3 or bool(t['ca']) == k[2])), None) for k in d['rows']]
         # one point per month end since the start, plus today: usual asking price at the middle mileage
         trend, m = [], datetime.date(2026, 12, 31)
         while m < today:
