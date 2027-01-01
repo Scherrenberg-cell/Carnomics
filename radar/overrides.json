@@ -79,5 +79,27 @@
   "main": "Maserati|Biturbo Spider|1985-1987"
  },
  "https://www.2dehands.be/v/auto-s/rover/m2481739336-rover-mini-british-open-1-3i-bj-1994": "Mini|1.3i|1993-2000",
- "https://www.carandclassic.com/l/C2234520": "Toyota|Land Cruiser 45 Pick-up|1963-1984"
+ "https://www.carandclassic.com/l/C2234520": "Toyota|Land Cruiser 45 Pick-up|1963-1984",
+ "https://www.2dehands.be/v/auto-s/oldtimers/m2481680777-lancia-fulvia-monte-carlo-bj-1974": {
+  "main": "Lancia|Fulvia Coupe|1965-1976",
+  "cond": 1.5
+ },
+ "https://www.2dehands.be/v/auto-s/oldtimers/m2482273594-mercedes-benz-380-sl-r107-roadster-red-beige-leder-1985": {
+  "main": "Mercedes-Benz|R107 380SL|1980-1985",
+  "cond": 2.5
+ },
+ "https://www.carandclassic.com/l/C2127023": {
+  "main": "Jaguar|Daimler Double Six 6.0 (XJ81)|1993-1994",
+  "cond": 1
+ },
+ "https://www.carandclassic.com/l/C2242535": {
+  "main": "Toyota|Land Cruiser 40 Series|1960-1984",
+  "cond": 1
+ },
+ "https://www.classicdriver.com/en/car/bmw/z3/1997/1132467": {
+  "main": "BMW|M Roadster|1997-2000",
+  "ca": "keep",
+  "cond": 2,
+  "cn": "BMW|Z3 M|1996-2002"
+ }
 }

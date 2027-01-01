@@ -96,6 +96,26 @@ def classify(path, t, y, new, kw, cc, auto):
     return 'emira20', 'medium' if sp else g, sp
 
 
+def removed():
+    """Adverts the user removed from the Deal Radar (remarks.json, x): AutoScout24 id, and year, mileage and price of the same car."""
+    load = lambda f: json.load(open(os.path.join(HERE, f)))
+    try: R, H = load('remarks.json'), load('history.json')['listings']
+    except Exception: return set()
+    out = set()
+    for x in H:
+        if not (R.get(x['u']) or {}).get('x'): continue
+        m = re.search(r'listing-images/([0-9a-f-]{36})', x.get('img') or '')
+        if m: out.add(m.group(1))
+        if x.get('km'): out.add((x['y'], x['km'], x['p']))
+    return out
+
+
+def clean(W):
+    no = removed(); ok = lambda o: not (o['u'][-36:] in no or (o['y'], o.get('km'), o['p']) in no)
+    for k in ('offers', 'past'): W[k] = [o for o in W.get(k, []) if ok(o)]
+    return W
+
+
 def apply(path):
     today = datetime.date.today().isoformat(); old = json.load(open(OUT)) if os.path.exists(OUT) else {'read': {}, 'offers': []}
     pages, lines, cur = {}, {}, None
@@ -141,6 +161,7 @@ def apply(path):
         if gone(o): P[o['u']] = {k: o[k] for k in ('u', 't', 'y', 'km', 'p', 'cc', 'c', 'cf', 'kc', 'new', 'first', 'last') if k in o}
     old['past'] = [o for u, o in P.items() if u not in live and not (o.get('km') and (o['c'], o['y'], o['km']) in same)]
     old['offers'] = [o for o in old['offers'] if not gone(o)] + out
+    old = clean(old)
     json.dump(old, open(OUT, 'w'), ensure_ascii=False, indent=0)
     import collections
     print('read in full:', full, '| not complete:', [p for p in pages if p not in full])

@@ -194,7 +194,9 @@ def choose_values(H, DET):
         x.pop('nv', None)
         if not r and o != 'none':
             c, s, cf = best(q)
-            if c:
+            # only when the name has something in common, apart from the engine: a C5 V6 is no XM V6 (user's remark, 1 Jan 2027)
+            tk = lambda s: set(re.findall(r'[a-z0-9]+', norm(s))) - {'v6', 'v8', 'v12', '16v', '24v', 'turbo', 'cabrio', 'coupe', 'exclusive', 'automatic'}
+            if c and tk(title) & (tk(c['md']) - tk(c['mk'])):
                 w = samecar.fits(title, y, info, c)
                 x['nv'] = c['mk'] + ' ' + c['md'] + ' (' + c['y'] + ')' + (': ' + w.strip('~') if w else '')
         elif not r: x['nv'] = 'set by you: not one of the models in the database'
