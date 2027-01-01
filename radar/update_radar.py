@@ -131,6 +131,18 @@ CN_FIRST = {}
 for _r in T:
     if not _r.get('ca') and (VERIFIED.get(_r['mk'] + '|' + _r['md'] + '|' + _r['y']) or {}).get('use') == 'CN' and partner(_r): CN_FIRST.setdefault(partner(_r)['i'], []).append(_r)
 
+# The Carnomics value next to Classic-Analytics in the app (user's request, 1 Jan 2027, v353): only when it is the same car. samecar.same() is strict
+# on power and model years; these pairs (Carnomics, Classic-Analytics) are the same car although their data differ, checked by hand.
+BESIDE = {('Silver Shadow II', 'Silver Shadow II'), ('Silver Spirit', 'Silver Spirit'), ('456M GT', '456 M GT'), ('308 GTS', '308 GTS'), ('RX-8', 'RX-8'), ('XM V6', 'XM V6'),
+          ('Range Rover Classic', 'Range Rover'), ('W123 230E', '230 E'), ('Spider Series 4', 'Spider 2.0'), ('XJS V12', 'XJ-S'), ('XJS Convertible', 'XJ-S 5.3 Convertible'),
+          ('405 Mi16', '405 MI 16'), ('Integra Type R DC2', 'Integra Type-R'), ('Delta HF Integrale 16V', 'Delta HF Integrale 16V'), ('W201 190E 2.3-16 Cosworth', '190 E 2.3 16'),
+          ('E46 M3 SMG', 'M3 (E46)'), ('2CV', '2 CV 6'), ('Golf Rallye G60', 'Golf Rallye'), ('Golf GTI Mk1', 'Golf I GTI, GLI')}
+def carnomics_beside(ca, cn, year):
+    if cn and (samecar.same(cn, ca) or (cn['md'], ca['md']) in BESIDE): return cn
+    L = [c for c in BYMAKE_ALL.get(ca['mk'], []) if not c.get('ca') and samecar.same(c, ca)]
+    near = lambda c: (samecar.row_years(c)[0] <= (year or 0) <= samecar.row_years(c)[1] + 1, -abs(c['b'] - ca['b']))
+    return max(L, key=near) if L else None
+
 def choose_values(H, DET):
     try: O = json.load(open(os.path.join(HERE, 'overrides.json')))
     except Exception: O = {}
@@ -176,6 +188,8 @@ def choose_values(H, DET):
         old = x.get('k')
         x['k'], x['cf'], x['i'] = mkey(r), conf, r['i'] if r else None
         x['v'] = None if not r else 'CA' if r.get('ca') else 'CN'; n[x['v']] += 1
+        # kcs: the Carnomics row of this same car, shown next to the Classic-Analytics value (None: Carnomics does not have it)
+        x['kcs'] = mkey(carnomics_beside(r, cn[0], y)) if x['v'] == 'CA' else x['k'] if x['v'] == 'CN' else None
         # why there is no value: the nearest model that did not fit, for the list the user evaluates
         x.pop('nv', None)
         if not r and o != 'none':

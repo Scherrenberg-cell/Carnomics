@@ -102,3 +102,10 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 - The Accept / Reject buttons of v351 were removed on the user's request (1 Jan 2027); he decides in the chat. Record his decision in `remarks.json` (`var:make|model|<Classic-Analytics name or empty>`: `dec` = accept, `p` = value), then
   `python3 radar/apply_proposals.py --dry`, and without `--dry` (needs `NODE_PATH=$(npm root -g)`). Then raise the version, run `weigh.py`, `update_radar.py`, `analysis.py`, test and commit. The daily task never applies values.
 - All 62 proposals of v350 were applied in v352 (user's OK, 1 Jan 2027). No model is kept out by name: the EUR 10,000 floor on the value is the only rule (user, 1 Jan 2027); the BMW 318is (E36) is therefore back.
+
+## Carnomics next to Classic-Analytics (user's request, 1 Jan 2027, v353)
+
+- The Price comparison tab shows the Carnomics value next to the Classic-Analytics value for every advert, not only when Classic-Analytics is off the market. `kcs` in `radar.json` is the Carnomics row of the same car
+  (`carnomics_beside` in `update_radar.py`: `samecar.same`, plus the hand-checked pairs in `BESIDE`), or null when Carnomics does not have that car. A row of another version is never shown.
+- The verdict and ratings are unchanged: Classic-Analytics, or Carnomics when `v` = `CN`.
+- Values in all Deal Radar tabs are rounded with `fmtEURValuation`, as in the rest of the app; asking prices, costs and market values stay exact.
