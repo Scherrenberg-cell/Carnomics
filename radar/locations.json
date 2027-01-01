@@ -58,6 +58,60 @@
 "how": "photo",
 "why": "Belgian classic plate (O-)"
 },
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/2c409c9a4d7f4258ad80c6293acfc8ab": {
+"cc": "NL",
+"conf": "high",
+"d": "2027-01-01",
+"how": "photo",
+"why": "Dutch yellow number plate"
+},
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/30f393ff300e4b2190fb3cc43ad74b0a": {
+"cc": "NL",
+"conf": "high",
+"d": "2027-01-01",
+"how": "photo",
+"why": "Dutch yellow number plate"
+},
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/5f4b1a61d50048a6a7e0319c69ca5a87": {
+"cc": "NL",
+"conf": "high",
+"d": "2027-01-01",
+"how": "photo",
+"why": "Dutch yellow number plate"
+},
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/66742c958fa0463a9ddda3433cc0865f": {
+"cc": "NL",
+"conf": "high",
+"d": "2027-01-01",
+"how": "photo",
+"why": "Dutch yellow number plate"
+},
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/b76e5d26d0224a1db9732da3415ba462": {
+"cc": null,
+"d": "2027-01-01",
+"how": "photo",
+"why": "nothing shows the country"
+},
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/c630b1626f0c4687b5a1ec956783cc47": {
+"cc": null,
+"d": "2027-01-01",
+"how": "photo",
+"why": "Dutch title only, NL or BE"
+},
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/ca3974375e03441ea84b7a1c13a05870": {
+"cc": "NL",
+"conf": "high",
+"d": "2027-01-01",
+"how": "photo",
+"why": "Dutch yellow number plate"
+},
+"https://links.autoscout24.com/a/zc/333/262749641a194b5f8283f3bd2ef91eaf/e66eccf1bec84b95bc66a0cbd3d9c49c": {
+"cc": "NL",
+"conf": "high",
+"d": "2027-01-01",
+"how": "photo",
+"why": "Dutch yellow number plate"
+},
 "https://links.autoscout24.com/a/zc/333/3a61d1a85f944ce89b91ca5ea68d43e3/0d56160371c2474aad31c3dece11ff9b": {
 "cc": "NL",
 "conf": "high",
@@ -415,6 +469,20 @@
 "loc": "20832 Desio, IT",
 "sl": "private",
 "why": "advert page"
+},
+"https://links.autoscout24.com/a/zc/333/6e4c6aa860da4277acfd846bb6b19144/1f9dd0fa01534a6f915eb9d1ba1a4b86": {
+"cc": "FR",
+"d": "2027-01-01",
+"how": "page",
+"loc": "26000 Valence, FR",
+"why": "stated on the advert page"
+},
+"https://links.autoscout24.com/a/zc/333/6e4c6aa860da4277acfd846bb6b19144/564811dc2ea84ad9a81f46a4cd72fada": {
+"cc": "BE",
+"conf": "high",
+"d": "2027-01-01",
+"how": "photo",
+"why": "Belgian number plate"
 },
 "https://links.autoscout24.com/a/zc/333/7af83e2299be4bd1be7f7f07a015dc6d/00863125164a4768866da802ed385692": {
 "cc": "DE",

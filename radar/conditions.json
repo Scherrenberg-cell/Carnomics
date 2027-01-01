@@ -545,6 +545,12 @@
 "d": "2026-12-31",
 "r": "major overhaul, appraisal, partly repainted, differential sweats, selector fault"
 },
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbU1vUdH73IJE0F8GAZaT7I4z37x3xV1HGgIS1TZdp2u9XxgxONxomFrzplMLZrQ0SWJlDS5UX77WJMyivySX5c3QaXABzYQFdrzbUSwFaW9AEig": {
+"c": null,
+"cf": "low",
+"d": "2027-01-01",
+"r": "nothing that differs from the default"
+},
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbUk3It7L2bgsUoPZwuaGEsqiIGoJm6TdPQswuT-A9ohh-cWYa7pifSbPkCGCywMiNJmUR-C6-y88LG3TuZHr8zsQybCltPQA02p389ZAqsx2Slg": {
 "c": 2.0,
 "cf": "high",
@@ -566,7 +572,7 @@
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbUloH61bkf8o2qtzOMoxZZrymRGC_EWSa9649hgXmGe7xngTdfVIOBZk3TIKz-ZnN-k6yBDhMnUCCwGeChd1a7400v7wVQJJUfrmhW_GFTQzhCg": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbUloH8sZmxGazKgDovhyMftHFczePzOiHvGeyRaCHZFuwa49No7bAeblL_WCRRC-uw4pp2HYqwoySsBppsMS9BQUQGYvJHAPYhL0KaEkssp9bLQ": {
@@ -578,13 +584,13 @@
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbUloHtoPlsp31jP5vTgFMbmf-PGd7iiXyeqWGTUXDCPjRXwaNMJraOruBw-h33-h5DFluJ1RsO2XXUv4nzeqIygrU3ANMsAaLUjwYy5nvXLx8xg": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbUloHvm8bRyqIsVOw8B2GFd3AeCOiYywI7ejieaELbOB3VZyP2lvMy-hfOUWB0I1fhop3KKLIzXYRQT8BuJi_cgluN6RYheZWO1Kpz44NrY0Q5A": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDcsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGbUloHxTUglWL3bI0j_PGM60z5mSjRFy7v3VLrnZt9wJobbSILdUSkAjwkGaOem-w1Cf_BPhWf0s_Ni-cXdXaZrEmUVgc7Dj4qxiHPCg4Okvq2zg": {
@@ -598,6 +604,24 @@
 "cf": "medium",
 "d": "2026-12-31",
 "r": "stamped book, dealer services 2024/2025, 265,000 km, tidy photos"
+},
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDgsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGdB6Ad0si6s5OeNY1kclAKbP-KyHeVDEPn2izKx0G35GZ_Aq6putl0VQM4Vee50m-UrObhgdNaGzTdffkB9suKZIN2TTBS26OHbnjjiDNDrWb2Gg": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "2 owners, service book, new inspection, 194,000 km"
+},
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDgsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGdB6Ad_m0PQlMyEj8GDXWXGNemBdS8_xiAHu_1pRsu1icf9l9964G-c8dqGcRR5FEfTllbZLhl5ry6r2df11k-zYFKiI_eJVOkXdH-GWnIvaQI4g": {
+"c": 3.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "220,000 km, full history, age-related signs of use"
+},
+"https://click.news.mobile.de/?qs=ABp7ImQiOjUxMDgsInQiOjcwMTEsInMiOjUxfQAzAAAAAAGdB6AdvPNr5jcdoklSJdrSGZArM4ayxViivj_fV6fZ72hVf8ds-Sda6jPWoyWazVXGjJZW86cd94FfXDLhxSPUzrlmzexe2aBuxYEJXzn--l6eFQ": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "second owner for 31 years, accident-free, new inspection, paint measured"
 },
 "https://links.autoscout24.com/a/click?_t=cfc70070b01d4e948b32018f9d164d7b&_m=c6188f7a12c946c78d4840352e004425&_e=LKYkf8X090YM4a_pgikZ_XmWuOel9vN9xjnfia1h032g31FUO7sxw6DUBZVwJe0f3fxToUVQ8vf9V_rLKD8jB6jcunx9tNHs7UsVSAuvaZFU6z1Yuauit19Ln4zH2cRiRo0O5nf4I4Jw3NlmdzQ9wPDpsqYRVDemp2gZzKdIZjt7yPF6b93wj1xdO_w1V3gnpsWpnky8UE-bk4Ozi1qXPE_PJ_KDnUAjb9i01OvkY9YpIHkujp3vopjkeT62V3cE9QBvLh34cc4sMF9DJ8mH6O3kSZYJMhI6KfEelb4dSPPBmFrQxTtt3Tn-Q8CUvIE55riTetuA6oha3DHIyeJPAuJvqdXS8buAJeGA0A_5I73deOkrdPQ7xLkDmivrTiXl0GlWRTbAG_rsCUzxHA5vE_q0niRCqE25mJIgx_rge4BJFnx9N209LaYVK0CaUGj0wwGZVXD8AmnwsBxPfroC-MvezuzZx1qCxbol4C7mlcSkHTQ2QTu5ElAL5crKkuZEDlK3t2n2DRKAZiwvTSEYPQ%3D%3D": {
 "c": null,
@@ -754,6 +778,18 @@
 "cf": "medium",
 "d": "2026-12-30",
 "r": "title: first owner, new TÜV"
+},
+"https://links.autoscout24.com/a/zc/333/3f71933416cd40498bc737a19389897c/971f731ebe334aabb61f16149eac9720": {
+"c": 2.0,
+"cf": "high",
+"d": "2027-01-01",
+"r": "3 owners, about 90% original paint, new inspection and brakes, bumpers resprayed"
+},
+"https://links.autoscout24.com/a/zc/333/3f71933416cd40498bc737a19389897c/fd064809341244678189f3e830f00e47": {
+"c": null,
+"cf": "low",
+"d": "2027-01-01",
+"r": "nothing that differs from the default"
 },
 "https://links.autoscout24.com/a/zc/333/41432a9129c349db9407edae9c1785f9/29c09bf235a04cc29ccc89daeeb20dc5": {
 "c": null,
@@ -1103,6 +1139,12 @@
 "d": "2026-12-31",
 "r": "H registration, tidy in photos, 243,000 km, no history stated"
 },
+"https://links.autoscout24.com/a/zc/333/92e6c26f43714518ae9ee73ab23b82ec/ef66afc045714cdcbfd0212b6bb800ac": {
+"c": 3.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "repainted once, good overall condition, last service 11/2021"
+},
 "https://links.autoscout24.com/a/zc/333/b6934431e91a491b8c46ac4fbe66b6ea/05ef20736475488d9db12e4250dc31d7": {
 "c": null,
 "cf": "low",
@@ -1307,11 +1349,29 @@
 "d": "2026-12-31",
 "r": "28,600 km, complete scanned service history and Carfax, but 16 owners"
 },
+"https://www.2dehands.be/v/auto-s/audi/m2482155224-audi-100-avant-2-2-e-5-cilinder-schuifdak-2e-eigenaar": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "2nd owner, largely restored, inspected and serviced, 189,000 km"
+},
 "https://www.2dehands.be/v/auto-s/bmw/m2481760915-bmw-z3-2-8i-6-cilinder-manueel-montrealblue-zetelverwarmi": {
 "c": 3.0,
 "cf": "medium",
 "d": "2026-12-31",
 "r": "technically good, cosmetic attention needed, 232,000 km"
+},
+"https://www.2dehands.be/v/auto-s/bmw/m2481844675-bmw-e36-325i": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "inspection until 09/2028, coilovers and non-original wheels"
+},
+"https://www.2dehands.be/v/auto-s/bmw/m2481891397-bmw-318i-cabrio-facelift-in-originele-staat-type-e30": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "passed inspection without remarks, original"
 },
 "https://www.2dehands.be/v/auto-s/bmw/m2481996339-bmw-320i-e36-cabrio-facelift-hardtop-1ste-eigenaar-gekeurd": {
 "c": 2.5,
@@ -1355,11 +1415,35 @@
 "d": "2026-12-31",
 "r": "nothing that differs from the default (title only, no photo)"
 },
+"https://www.2dehands.be/v/auto-s/bmw/m2482937786-e36-328i-manueel-hardtop-nieuwe-softtop-oldtimer": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "no rust, service book, new soft top, 222,000 km"
+},
+"https://www.2dehands.be/v/auto-s/bmw/m2482940423-blw-e34-525-ix-touring-oldtimer-1992": {
+"c": 3.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "ex-project, restarted after standing, small jobs still to finish"
+},
+"https://www.2dehands.be/v/auto-s/chevrolet/m2482841323-zeldzame-corvette-c4-cabrio-showroom-staat": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "original, 56,250 km, maintained; no documents named"
+},
 "https://www.2dehands.be/v/auto-s/citroen/m2482647699-citroen-2cv-azka": {
 "c": null,
 "cf": "low",
 "d": "2026-12-31",
 "r": "nothing that differs from the default (title only, no photo)"
+},
+"https://www.2dehands.be/v/auto-s/citroen/m2482952260-citroen-c5-3-0-v6-exclusive": {
+"c": null,
+"cf": "low",
+"d": "2027-01-01",
+"r": "nothing that differs from the default"
 },
 "https://www.2dehands.be/v/auto-s/donkervoort/m2482115600-donkervoort-d8-235e-bj-2003": {
 "c": 2.5,
@@ -1511,6 +1595,36 @@
 "d": "2026-12-31",
 "r": "nothing that differs from the default (title only, no photo)"
 },
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482903042-mercedes-380-sl": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "2 owners, inspection without remarks, 277,000 km"
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482954401-citroen-2-cv-6": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "galvanised chassis, repainted a few years ago, new interior"
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482958387-citroen-2-cv-6-special-4x4-1085cc-en-90pk": {
+"c": 3.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "recent APK, dealer states room for improvement"
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482959454-citroen-ak400-54-000km-origineel": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "very original and hardly any rust, but dents and touched-up paint"
+},
+"https://www.2dehands.be/v/auto-s/oldtimers/m2482995903-chevrolet-camaro-bj-1978-automaat": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "2 owners, no rust, inspected for sale; real mileage unclear"
+},
 "https://www.2dehands.be/v/auto-s/overige-auto-s/m2482057605-acura-legend-2-7-v6-luxury-bj-1989-automaat": {
 "c": 2.0,
 "cf": "medium",
@@ -1540,6 +1654,12 @@
 "cf": "medium",
 "d": "2026-12-31",
 "r": "first owner, limited edition, 128,000 km, no further condition facts"
+},
+"https://www.2dehands.be/v/auto-s/porsche/m2482854549-porsche-911-993-c2-manueel-full-history-belg": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "full history with 23 stamps, EUR 7,500 maintenance December 2026"
 },
 "https://www.2dehands.be/v/auto-s/rover/m2481739336-rover-mini-british-open-1-3i-bj-1994": {
 "c": 2.0,
@@ -2294,7 +2414,7 @@
 "https://www.classicdriver.com/en/car/chevrolet/corvette/2005/1141732": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://www.classicdriver.com/en/car/dmc/dmc-12/1981/1142238": {
@@ -2408,7 +2528,7 @@
 "https://www.classicdriver.com/en/car/maserati/biturbo/1989/1121981": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://www.classicdriver.com/en/car/mercedes-benz/190/1985/1142232": {
@@ -2531,6 +2651,42 @@
 "d": "2026-12-31",
 "r": "service books and history present, no damage"
 },
+"https://www.marktplaats.nl/v/auto-s/bmw/m2481988075-bmw-3-serie-cabrio-320i-nap-topstaat-soft-hard-top-bbs-vel": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "3 owners, dealer maintained, no damage, mileage verified"
+},
+"https://www.marktplaats.nl/v/auto-s/bmw/m2482147342-bmw-3-serie-cabrio-318i-executive-origineel-nl-2de-eigen": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "2nd owner, no damage, service books, original Dutch car"
+},
+"https://www.marktplaats.nl/v/auto-s/bmw/m2482836725-bmw-520ia-exclusive-edition-11-2003-1e-eigenaar-exclu": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "first owner, 92,772 km, inspection until November 2027"
+},
+"https://www.marktplaats.nl/v/auto-s/bmw/m2482864552-bmw-3-serie-compact-325ti-executive-71346km-youngtimer": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "71,346 km, invoices present, paint and interior very good"
+},
+"https://www.marktplaats.nl/v/auto-s/bmw/m2482956158-bmw-3-serie-coupe-330ci-i-incl-btw-i-m-pakket-i-youngtimer": {
+"c": null,
+"cf": "low",
+"d": "2027-01-01",
+"r": "nothing that differs from the default"
+},
+"https://www.marktplaats.nl/v/auto-s/ferrari/m2482884616-ferrari-360-modena-manual": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "full service history, no accident damage, 49,000 km"
+},
 "https://www.marktplaats.nl/v/auto-s/jaguar/m2481849871-jaguar-xk8-4-0-v8-convertible-unieke-kleurstelling-izgst": {
 "c": 2.5,
 "cf": "medium",
@@ -2588,13 +2744,37 @@
 "https://www.marktplaats.nl/v/auto-s/mercedes-benz/m2482708962-mercedes-benz-sl-klasse-500-youngtimer-stoelverwarming": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
+"r": "nothing that differs from the default"
+},
+"https://www.marktplaats.nl/v/auto-s/mercedes-benz/m2482776250-mercedes-benz-e-klasse-e-55-amg-51814km-youngtimer": {
+"c": 2.0,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "51,814 km shown by service book, paint and interior very good"
+},
+"https://www.marktplaats.nl/v/auto-s/mercedes-benz/m2482792976-mercedes-sl-klasse-560-sl-1986-cabrio-hardtop-airco-automaat": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "rust-free, original service books, 218,000 km"
+},
+"https://www.marktplaats.nl/v/auto-s/mercedes-benz/m2482801624-mercedes-w124-300-te-4-matic-automaat-7-pers-leer-airco-schu": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "major service and new APK, specialist history, 256,000 km"
+},
+"https://www.marktplaats.nl/v/auto-s/mercedes-benz/m2482937379-mercedes-benz-sl-klasse-500-apple-carplay": {
+"c": null,
+"cf": "low",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://www.marktplaats.nl/v/auto-s/porsche/m2481783683-porsche-911-cabrio-3-6-carrera-4-youngtimer-triptronic-bose": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://www.marktplaats.nl/v/auto-s/porsche/m2481844130-porsche-911-3-6-coupe-993-x51-wls-a-z-documented-sunr": {
@@ -2615,10 +2795,22 @@
 "d": "2026-12-31",
 "r": "Classic Data grade 2, engine overhaul 2020, accident-free, rust-free underside"
 },
+"https://www.marktplaats.nl/v/auto-s/porsche/m2482787062-porsche-911-3-4-coupe-automaat": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "dealer maintained with service books, 191,000 km"
+},
+"https://www.marktplaats.nl/v/auto-s/porsche/m2482882101-porsche-911-3-6-turbo": {
+"c": 2.5,
+"cf": "medium",
+"d": "2027-01-01",
+"r": "full service history, condition stated as good, 95,000 km"
+},
 "https://www.marktplaats.nl/v/auto-s/volkswagen/m2481835789-volkswagen-golf-3-2-vr6-r32-4motion-handgeschakelde-collecti": {
 "c": null,
 "cf": "low",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "r": "nothing that differs from the default"
 },
 "https://www.marktplaats.nl/v/auto-s/volvo/m2482053303-volvo-v70-2-5-r-geartronic-top-staat": {
