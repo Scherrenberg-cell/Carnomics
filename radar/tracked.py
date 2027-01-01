@@ -94,7 +94,7 @@ def adverts(H):
             and not (d.get('need') and not re.search(d['need'], (x.get('t') or '').lower()))
         out[k] = {'c': d['c'], 'p': x['p'], 'km': x['km'], 'y': x['y'], 'cc': x.get('cc') or (o or {}).get('cc'), 'ok': ok,
                   'first': min(o['first'], x['first']) if o else x['first'], 'last': max(o['last'], x['last']) if o else x['last']}
-    try: W = json.load(open(os.path.join(HERE, 'wish.json')))['offers']        # complete AutoScout24 readings for the wish list (wish.py)
+    try: W = json.load(open(os.path.join(HERE, 'wish.json'))); W = W.get('past', []) + W['offers']        # complete AutoScout24 readings for the wish list (wish.py)
     except Exception: W = []
     D = {d['c']: d for d in TRACK}
     for x in W:

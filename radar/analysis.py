@@ -20,7 +20,7 @@ The reference ratio uses only adverts whose value is REF_MIN or more: the saved 
 EUR 10,000, so for cheaper models only the dearest examples are seen and their ratio is biased upwards.
 """
 import json, os, re, statistics as st, datetime, unicodedata
-import tracked
+import tracked, past_offers
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 KM = [10000, 30000, 50000, 70000, 100000, 130000, 170000]
 MIN_MODEL, MIN_CAND, MIN_REVIEW = 2, 2, 3
@@ -318,12 +318,15 @@ def main():
             'n30': len(q30), 'ratio30': round(st.median(q30), 2) if q30 else None,
             'ratio_gone': round(st.median([x['p'] / f3 for x, f3, d in gone_rows if f3]), 2) if any(f3 for x, f3, d in gone_rows) else None,
             'ratio_online': round(st.median(live_q), 2) if live_q else None}
+    def no_price(x):
+        rm = REMARKS.get(x.get('u')) or {}
+        return is_auction(x) or photo_wrong(x) or is_project(x) or bool(rm.get('x') or rm.get('nm')) or rm.get('r') in NOT_MARKET or (PHOTOS.get(x.get('u')) or {}).get('c') == 'special'
     res = {'updated': datetime.date.today().strftime('%d %b %Y'), 'adverts': len(H), 'gone': gone,
            'matched': sum(1 for r in rows if r[1]), 'ratio_all': round(gq, 2) if gq else None, 'cond': COND, 'cond_adjusted': n_adj,
            'ref_min': REF_MIN, 'n_ref': len(refq), 'auctions': n_auc, 'limits': {'min_value': MIN_VALUE, 'max_km': MAX_KM, 'left_out': n_lim},
            'ratio_raw': round(st.median(allq), 2) if allq else None,
            'ratio_ca': round(st.median(caq), 2) if caq else None, 'ratio_cn': round(st.median(cnq), 2) if cnq else None,
-           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'checks': checks, 'cnonly': cnonly, 'pairs': pairs, 'values': {k: sum(1 for x in H if not x.get('gone') and x.get('v') == k) for k in ('CA', 'CN')}, 'tracked': tracked.build(H, T)}
+           'sources': out_s, 'models': out_models, 'candidates': out_c, 'gaps': gaps, 'review': review, 'verify': verify, 'checks': checks, 'cnonly': cnonly, 'pairs': pairs, 'values': {k: sum(1 for x in H if not x.get('gone') and x.get('v') == k) for k in ('CA', 'CN')}, 'hist': past_offers.build(H, T, no_price), 'tracked': tracked.build(H, T)}
     json.dump(res, open(os.path.join(ROOT, 'market.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"adverts {len(H)}, models with {MIN_MODEL}+ adverts {len(out_models)}, "
           f"candidate types {len(out_c)}, price gaps {len(gaps)}, review {len(review)}, verify {len(verify)}, "

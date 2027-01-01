@@ -2,8 +2,8 @@
 """Current offers for the cars of the user's wish list (radar/wish.json; user's request, 1 Jan 2027, v354).
 
 The tab My Wish List > Current offers shows every advert of a car on the wish list: the adverts of the Deal Radar (radar.json) plus
-the complete AutoScout24 offering read here (EU countries only, never GB). A full reading replaces the offers of a model, so cars
-that were sold or removed disappear.
+the complete AutoScout24 offering read here (EU countries only, never GB). A full reading replaces the offers of a model; cars
+that were sold or removed move to 'past' (without photo) and keep counting in the averages of Side by side.
 
   python3 radar/wish.py links            the result page of every model (add &page=2, 3, ... up to the number of pages)
   python3 radar/wish.py js               the JavaScript that turns a result page into one line per advert
@@ -85,6 +85,11 @@ def apply(path):
             seen[k] = out[-1]
         old['read'][p] = today
     cs = {c for p in full for c in codes(p)}
+    live = {o['u'] for o in out}; same = {(o['c'], o['y'], o.get('km')) for o in out}      # offers that disappeared are kept in 'past' (v357): past_offers.py and tracked.py count them
+    P = {o['u']: o for o in old.get('past', [])}
+    for o in old['offers']:
+        if o['c'] in cs: P[o['u']] = {k: o[k] for k in ('u', 't', 'y', 'km', 'p', 'cc', 'c', 'cf', 'kc', 'new', 'first', 'last') if k in o}
+    old['past'] = [o for u, o in P.items() if u not in live and not (o.get('km') and (o['c'], o['y'], o['km']) in same)]
     old['offers'] = [o for o in old['offers'] if o['c'] not in cs] + out
     json.dump(old, open(OUT, 'w'), ensure_ascii=False, indent=0)
     import collections
