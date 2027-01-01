@@ -125,7 +125,7 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 - `past_offers.py` (called by `analysis.py`) writes `hist` to `market.json`: adverts that are no longer among today's offers, per car (`a`), and which Carnomics and Classic-Analytics rows are the same car (`p`).
   Sources: `history.json`, `tracked_base.json` and `past` in `wish.json`. `wish.py apply` moves offers that disappeared to `past`, so history grows from 30 Dec 2026 on. The app adds today's offers itself.
 - Side by side compares average and median asking price and mileage with both database values at that mileage (`wishCompareHTML` in index.html).
-- Most interesting offers: average of price at home against value and asking price against the usual price at that mileage (Theil-Sen line, from 5 offers). Unknown mileage, uncertain version, modified, project and new cars are left out.
+- The three most interesting offers per car (v357) were removed again in v359 at the user's request; *Current offers* ranks the adverts.
 - Ferrari 456 mileage factors (`K456` in index.html = `k` in `table.json`, all six rows): 56 adverts, four versions with their own level. -4.9% per 10,000 km up to 70,000 km, half of that above, flat from 200,000 km.
   The fall is at low mileage; above about 80,000 km prices hardly fall in these adverts, so a flat curve fitted slightly better (leave-one-out error 0.132 against 0.137; one straight line 0.145) but is not plausible. One car at EUR 190,000 was left out of the fit.
   Base values and condition factors did not change.
@@ -135,4 +135,4 @@ Daily order: `python3 radar/update_radar.py MAIL_DIR`, `python3 radar/photos.py 
 - Added: Honda CR-X VTi and del Sol VTi, BMW Z1, Z8, Z3 M roadster and coupe, 840/850 (E31), Porsche 928, Toyota Supra 1994-1998 (`?wishadd=crx,z1,z8,z3m,e31,p928,supra`).
   `wish.py` reads their offering (`MORE`): `links` gives the four daily models plus the two others read longest ago, so each is refreshed about every four days; `links all` gives all. `classify` decides the version.
 - They are not tracked models in the market analysis. `past_offers.SAME` holds three pairs of database rows that are the same car although power or years differ.
-- Side by side leaves adverts 40% or more below the usual price out of the most interesting offers.
+- v359: the first tab of My Wish List is called *My favorites*; its columns asking price and vs value were removed (user's request).
